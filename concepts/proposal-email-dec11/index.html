@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Proposal email: 3 options</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --canvas: #EEF0F3; --paper: #FFFFFF; --ink: #1C2126; --muted: #5F6873;
+    --line: #DDE1E6; --accent: #395DCE; --accent-ink: #FFFFFF; --soft: #F4F6F9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --canvas: #121417; --paper: #1D2125; --ink: #F2F4F6; --muted: #A7AFB8; --line: #343A41; --soft: #23282E; --accent: #5C7DE6; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--canvas); color: var(--ink); font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-text-size-adjust: 100%; }
+  main { max-width: 720px; margin: 0 auto; padding: 28px 16px 64px; }
+  h1 { font: 700 32px/1.15 Georgia, "Times New Roman", serif; letter-spacing: -0.4px; margin: 0 0 12px; }
+  h2 { font: 700 25px/1.2 Georgia, "Times New Roman", serif; letter-spacing: -0.3px; margin: 0 0 6px; }
+  h3 { font-size: 16px; line-height: 1.3; margin: 26px 0 8px; }
+  p { margin: 0 0 14px; }
+  a { color: inherit; }
+  .lede { color: var(--muted); max-width: 60ch; }
+  .jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 8px; padding: 0; list-style: none; }
+  .jump a { display: block; padding: 10px 16px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); text-decoration: none; font-weight: 600; font-size: 15px; }
+  section { background: var(--paper); border-radius: 18px; padding: 26px 20px 28px; margin: 22px 0 0; }
+  .idea { color: var(--muted); margin-bottom: 18px; }
+  .inbox { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin: 0 0 16px; font-size: 15px; line-height: 1.4; }
+  .inbox b { display: block; }
+  .inbox span { color: var(--muted); display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+  .tabs button { font: inherit; font-size: 14px; font-weight: 600; padding: 9px 13px; border-radius: 10px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; min-height: 40px; }
+  .tabs button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .tabs button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .frame { background: var(--soft); border-radius: 14px; padding: 12px; text-align: center; }
+  .frame img { display: block; margin: 0 auto; max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
+  .frame img.phone { width: 390px; }
+  .frame img.desktop { width: 680px; }
+  .open { display: inline-block; margin: 14px 0 0; padding: 12px 18px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); font-weight: 700; text-decoration: none; }
+  ol, ul { margin: 0 0 14px; padding-left: 22px; }
+  li { margin: 0 0 6px; }
+  .pre { color: var(--muted); }
+  .pick { border: 2px solid var(--accent); }
+  .strip { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 14px; }
+  .tile { border-radius: 12px; padding: 18px 12px 10px; text-align: center; font-size: 13px; line-height: 1.35; }
+  .tile img { max-width: 100%; height: auto; display: block; margin: 0 auto 10px; }
+  .tile.dark { background: #16191C; color: #A7AFB8; }
+  .tile.photo { background: #16191C url("assets/hero.jpg") center/cover; color: #FFFFFF; }
+  .tile.light { background: #FFFFFF; color: #5F6873; border: 1px solid #DDE1E6; }
+  .note { font-size: 14px; color: var(--muted); }
+  @media (min-width: 640px) { section { padding: 32px 32px 34px; } .strip { grid-template-columns: repeat(4, 1fr); } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Proposal email: 3 options</h1>
+  <p class="lede">Each one tells the customer their proposal is ready and gives them one button to open it. No prices and no package list in any of them. The logo sits straight on the background with no box. Tap the buttons under each option to see it on a phone, on a computer, and in dark mode.</p>
+  <ul class="jump">
+    <li><a href="#a">A. Short note</a></li>
+    <li><a href="#b">B. Branded card</a></li>
+    <li><a href="#c">C. Photo banner</a></li>
+    <li><a href="#bare">Any company</a></li>
+  </ul>
+
+  <section id="a">
+    <h2>A. Short note from the rep</h2>
+    <p class="idea">Reads like the rep typed it. No card, no banner, one button.</p>
+    <div class="inbox"><b>Braiden Smith</b><b>Your interior painting proposal, Dana</b><span>It is ready whenever you are. One link, a few minutes to look over.</span></div>
+    <div class="viewer" data-name="a-note"></div>
+    <a class="open" href="a-note.html">Open the real email page</a>
+    <h3>Subject line options</h3>
+    <ol>
+      <li>Your interior painting proposal, Dana</li>
+      <li>Dana, your proposal from KB Painting &amp; Refinishing</li>
+      <li>Proposal for 1482 SW Heron Cove Ln</li>
+    </ol>
+    <p class="pre">Preview line: It is ready whenever you are. One link, a few minutes to look over.</p>
+  </section>
+
+  <section id="b" class="pick">
+    <h2>B. Branded card with the rep</h2>
+    <p class="idea">My pick. Logo up top, the rep's face and a line in their words, one big button, two trust lines, and what happens next.</p>
+    <div class="inbox"><b>Braiden Smith</b><b>Your proposal from KB Painting &amp; Refinishing is ready</b><span>Braiden put it together for you. Open it on your phone or computer.</span></div>
+    <div class="viewer" data-name="b-card"></div>
+    <a class="open" href="b-card.html">Open the real email page</a>
+    <h3>Subject line options</h3>
+    <ol>
+      <li>Your proposal from KB Painting &amp; Refinishing is ready</li>
+      <li>Dana, your interior painting proposal is ready</li>
+      <li>Braiden at KB Painting &amp; Refinishing sent your proposal</li>
+    </ol>
+    <p class="pre">Preview line: Braiden put it together for you. Open it on your phone or computer.</p>
+  </section>
+
+  <section id="c">
+    <h2>C. Photo banner</h2>
+    <p class="idea">The company's banner photo across the top with the logo floating on it, a big headline, one button.</p>
+    <div class="inbox"><b>Braiden Smith</b><b>Dana, your proposal is ready</b><span>Interior painting at 1482 SW Heron Cove Ln. Tap to look it over.</span></div>
+    <div class="viewer" data-name="c-hero"></div>
+    <a class="open" href="c-hero.html">Open the real email page</a>
+    <h3>Subject line options</h3>
+    <ol>
+      <li>Dana, your proposal is ready</li>
+      <li>Your interior painting proposal is here</li>
+      <li>KB Painting &amp; Refinishing has your proposal ready</li>
+    </ol>
+    <p class="pre">Preview line: Interior painting at 1482 SW Heron Cove Ln. Tap to look it over.</p>
+    <p class="note">The photo here is a stand-in from kbpainting.com. The real email would use the banner uploaded in company settings.</p>
+  </section>
+
+  <section id="bare">
+    <h2>Same email, any company</h2>
+    <p class="idea">Option B for a made-up company that has filled in almost nothing: no rep photo, no reviews, no expiry date, a different brand color, and a flat dark logo.</p>
+    <div class="viewer" data-name="b-card-bare"></div>
+    <a class="open" href="b-card-bare.html">Open the real email page</a>
+    <h3>How the logo floats on any background</h3>
+    <p>The email uses a see-through copy of the logo with a thin light edge added around it. No box, and a dark logo still shows on a dark screen.</p>
+    <div class="strip">
+      <div class="tile dark"><img src="assets/standin-dark-logo-raw.png" width="200" alt="Dark logo with no edge on a dark background, nearly invisible">Dark logo as uploaded, on dark</div>
+      <div class="tile dark"><img src="assets/standin-dark-logo-halo.png" width="200" alt="Dark logo with a light edge on a dark background, readable">With the light edge, on dark</div>
+      <div class="tile light"><img src="assets/standin-dark-logo-halo.png" width="200" alt="Dark logo with a light edge on a white background">With the light edge, on white</div>
+      <div class="tile photo"><img src="assets/logo.png" width="150" alt="KB Painting and Refinishing logo on a photo">On a photo</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What you are looking at</h2>
+    <ul>
+      <li>Nothing was sent to anyone. These are pages and screenshots only.</li>
+      <li>Dana and the address are made up. The KB name, logo, phone and review count are demo values. The live email fills these from each company's settings.</li>
+      <li>"Dark, Gmail iPhone" is my imitation of how Gmail flips colors on an iPhone. "Dark, Apple Mail" uses the dark colors written into the email. Neither is a real phone test.</li>
+      <li>Outlook on Windows was not tested. The emails carry the standard Outlook fallbacks for the button and the banner.</li>
+      <li>The link in the button is a placeholder.</li>
+    </ul>
+  </section>
+</main>
+
+<script>
+  const MODES = [
+    ['phone-light', 'Phone', 'phone'],
+    ['phone-gmail-dark', 'Dark, Gmail iPhone', 'phone'],
+    ['phone-dark', 'Dark, Apple Mail', 'phone'],
+    ['desktop-light', 'Computer', 'desktop'],
+    ['desktop-dark', 'Computer, dark', 'desktop'],
+  ];
+  for (const viewer of document.querySelectorAll('.viewer')) {
+    const name = viewer.dataset.name;
+    const tabs = document.createElement('div');
+    tabs.className = 'tabs';
+    const frame = document.createElement('div');
+    frame.className = 'frame';
+    const img = document.createElement('img');
+    img.loading = 'lazy';
+    frame.append(img);
+    const show = (key, label, kind, button) => {
+      img.src = `shots/${name}-${key}.png`;
+      img.className = kind;
+      img.alt = `Option ${name}: ${label}`;
+      for (const b of tabs.children) b.setAttribute('aria-pressed', String(b === button));
+    };
+    MODES.forEach(([key, label, kind], i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = label;
+      b.addEventListener('click', () => show(key, label, kind, b));
+      tabs.append(b);
+      if (i === 0) show(key, label, kind, b);
+    });
+    viewer.append(tabs, frame);
+  }
+</script>
+</body>
+</html>
