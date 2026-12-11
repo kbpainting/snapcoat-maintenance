@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sales Appointments in the Today menu</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f4f5f7; color: #16181d; }
+  main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 24px; margin: 0 0 8px; }
+  h2 { font-size: 18px; margin: 32px 0 12px; }
+  p, li { color: #3d4350; }
+  .note { background: #fff; border: 1px solid #dfe2e8; border-radius: 12px; padding: 14px 16px; }
+  .phones { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 340px)); gap: 16px; }
+  figure { margin: 0; }
+  figcaption { font-size: 13px; color: #5b6270; margin-top: 6px; }
+  img { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid #dfe2e8; }
+  .wide { display: grid; gap: 16px; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #0e1016; color: #eef0f4; }
+    p, li { color: #b9bfcc; }
+    .note { background: #171a22; border-color: #2a2f3b; }
+    img { border-color: #2a2f3b; }
+    figcaption { color: #8f97a6; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Sales Appointments in the Today menu</h1>
+  <p>Left menu, development site, December 11 2026. Test logins and invented data only; the appointment list is empty in these pictures.</p>
+  <div class="note">
+    <p style="margin:0 0 8px"><strong>Before:</strong> the Sales Appointments page could only be opened from the Sales menu.</p>
+    <p style="margin:0 0 8px"><strong>Now:</strong> Today has a second link to the same page, "Sales Appointments", under its own Appointments heading. The Sales menu keeps its Appointments link, in the same place.</p>
+    <p style="margin:0">Open the page from Today and the menu stays in Today with the link lit. Open it from Sales and the menu stays in Sales. Both links are for the same people.</p>
+  </div>
+
+  <h2>Desktop: the Today menu</h2>
+  <div class="wide">
+    <figure><img src="desktop-today-menu-light.png" alt="Today menu on desktop, light theme: Time Sheets, then Appointments with Sales Appointments"><figcaption>Light theme. Time Sheets stays first; the new link is below it.</figcaption></figure>
+    <figure><img src="desktop-today-menu-dark.png" alt="Today menu on desktop, dark theme"><figcaption>Dark theme</figcaption></figure>
+  </div>
+
+  <h2>Desktop: opened from Today</h2>
+  <div class="wide">
+    <figure><img src="desktop-opened-from-today-light.png" alt="Sales Appointments page opened from Today, light theme, the Today link lit"><figcaption>Light theme. The page is open and the menu is still on Today.</figcaption></figure>
+    <figure><img src="desktop-opened-from-today-dark.png" alt="Sales Appointments page opened from Today, dark theme"><figcaption>Dark theme</figcaption></figure>
+  </div>
+
+  <h2>Desktop: the Sales menu is unchanged</h2>
+  <div class="wide">
+    <figure><img src="desktop-sales-menu-light.png" alt="Sales menu on desktop, light theme, Appointments lit on the same page"><figcaption>Light theme. Same page, the Sales link lit, same order as before.</figcaption></figure>
+    <figure><img src="desktop-sales-menu-dark.png" alt="Sales menu on desktop, dark theme"><figcaption>Dark theme</figcaption></figure>
+  </div>
+
+  <h2>Desktop: keyboard</h2>
+  <div class="wide">
+    <figure><img src="desktop-keyboard-focus-light.png" alt="The new link with the keyboard focus ring"><figcaption>Tab reaches the link with the same focus ring as its neighbours; Enter opens the page.</figcaption></figure>
+  </div>
+
+  <h2>Phone (390 wide)</h2>
+  <div class="phones">
+    <figure><img src="phone-today-menu-light.png" alt="Today menu in the phone drawer, light theme"><figcaption>Today, light theme</figcaption></figure>
+    <figure><img src="phone-today-menu-dark.png" alt="Today menu in the phone drawer, dark theme"><figcaption>Today, dark theme</figcaption></figure>
+    <figure><img src="phone-page-light.png" alt="Sales Appointments page on a phone after the tap, light theme"><figcaption>After the tap: the drawer closes, the page is open (light)</figcaption></figure>
+    <figure><img src="phone-page-dark.png" alt="Sales Appointments page on a phone after the tap, dark theme"><figcaption>After the tap (dark)</figcaption></figure>
+    <figure><img src="phone-sales-menu-light.png" alt="Sales menu in the phone drawer, light theme, Appointments lit"><figcaption>Sales menu, unchanged (light)</figcaption></figure>
+    <figure><img src="phone-sales-menu-dark.png" alt="Sales menu in the phone drawer, dark theme, Appointments lit"><figcaption>Sales menu, unchanged (dark)</figcaption></figure>
+  </div>
+
+  <h2>A salesperson without Time Sheets</h2>
+  <p>Today used to show only for people with Time Sheets. With the new link it shows for everyone who has the Sales Appointments page, holding just this link.</p>
+  <div class="wide">
+    <figure><img src="desktop-salesperson-light.png" alt="A salesperson's menu on desktop: Today holds only Sales Appointments"><figcaption>Salesperson test login, desktop, light theme</figcaption></figure>
+  </div>
+  <div class="phones" style="margin-top:16px">
+    <figure><img src="phone-salesperson-dark.png" alt="A salesperson's menu on a phone: Today holds only Sales Appointments"><figcaption>Salesperson test login, phone, dark theme</figcaption></figure>
+  </div>
+
+  <h2>Who sees the new link</h2>
+  <ul>
+    <li>Admins and salespeople: yes, the same people who see Appointments in the Sales menu.</li>
+    <li>Project managers: no (they do not have the Sales menu or this page).</li>
+    <li>Painters in the Field app: no menu at all; the address sends them back to their own projects.</li>
+  </ul>
+</main>
+</body>
+</html>
