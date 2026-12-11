@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Customer emails, proposed redesign</title>
+<style>
+  :root { --ink:#1C2126; --muted:#5F6873; --line:#E2E5E9; --canvas:#EEF0F3; --paper:#FFFFFF; --panel:#F5F6F8; }
+  @media (prefers-color-scheme: dark) { :root { --ink:#F2F4F6; --muted:#A7AFB8; --line:#343A41; --canvas:#121417; --paper:#1D2125; --panel:#262B31; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--canvas); color:var(--ink); font:16px/1.55 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+  .wrap { max-width:1120px; margin:0 auto; padding:28px 18px 80px; }
+  h1 { font:700 34px/1.15 Georgia, 'Times New Roman', serif; letter-spacing:-0.4px; margin:0 0 10px; }
+  h2 { font:700 26px/1.2 Georgia, 'Times New Roman', serif; margin:56px 0 4px; }
+  h3 { font-size:19px; line-height:1.3; margin:0 0 8px; }
+  p { margin:0 0 10px; }
+  .lede { color:var(--muted); max-width:760px; }
+  nav { display:flex; flex-wrap:wrap; gap:8px; margin:20px 0 0; }
+  nav a { padding:8px 14px; border-radius:999px; background:var(--paper); color:var(--ink); text-decoration:none; font-weight:600; font-size:14px; }
+  .rules { background:var(--paper); border-radius:16px; padding:22px 24px; margin:26px 0 0; }
+  .rules h2 { margin:0 0 12px; font-size:22px; }
+  .rules ol { margin:0; padding-left:22px; }
+  .rules li { margin:0 0 7px; }
+  .blurb { color:var(--muted); margin-bottom:18px; }
+  .mock { background:var(--paper); border-radius:16px; padding:22px 24px; margin:0 0 18px; }
+  .covers, .subject { font-size:15px; }
+  .why { color:var(--muted); font-size:15px; }
+  .links a { font-weight:700; color:var(--ink); }
+  .links span { color:var(--muted); font-size:14px; margin-left:10px; }
+  .shots { display:flex; gap:14px; overflow-x:auto; padding:14px 0 4px; align-items:flex-start; }
+  .shots a { flex:0 0 auto; text-decoration:none; color:var(--muted); font-size:13px; text-align:center; }
+  .shots img { display:block; border-radius:10px; border:1px solid var(--line); margin-bottom:6px; height:auto; }
+  .shots .ph img { width:200px; }
+  .shots .dt img { width:300px; }
+  @media (max-width:560px) { .shots .ph img { width:170px; } .shots .dt img { width:250px; } h1 { font-size:28px; } }
+  footer { color:var(--muted); font-size:14px; margin-top:44px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Customer emails, proposed redesign</h1>
+  <p class="lede">Every email a company's customer gets, redrawn on the same system as the new proposal email. 13 layouts and 9 variants. Mockups only: nothing here is built or sent. Customers, addresses, crew names and two of the three companies are invented.</p>
+  <nav><a href="#proposal">Proposal lifecycle</a><a href="#money">Money</a><a href="#scheduling">Scheduling</a><a href="#trust">Trust and reviews</a><a href="#forms">Forms and previews</a><a href="#notes">Notes and follow-up</a><a href="../proposal-email-c-fix-dec11/">The proposal email (already live)</a></nav>
+
+  <div class="rules">
+    <h2>The system in ten lines</h2>
+    <ol>
+      <li>One shell for every email: light paper card, 600 wide, full width on a phone.</li>
+      <li>The logo floats with no tile behind it. No logo means the company name in type, never the platform logo.</li>
+      <li>A designed banner is shown whole, never cropped, and only on milestone emails. Money emails and notes show the logo only.</li>
+      <li>One serif headline that says what happened, with the customer's first name.</li>
+      <li>One button per email, in the company's brand colour, tall enough for a thumb.</li>
+      <li>Facts go in one details card (when, where, who, how much). No stacks of coloured boxes.</li>
+      <li>Amounts only where money is the point: invoices, receipts, a discount. Everything else links to the page.</li>
+      <li>A real person closes every email: photo if there is one, name, phone, and reply goes to them.</li>
+      <li>Short, warm, direct copy. No emoji, no long dashes, nothing a contractor would not say out loud.</li>
+      <li>Built for dark mode, Outlook and small phones from the start. Drip emails carry an unsubscribe line.</li>
+    </ol>
+  </div>
+
+  <section id="proposal">
+    <h2>Proposal lifecycle</h2>
+    <p class="blurb">Signed copy, change orders, price changes. The shipped proposal-is-ready email is the reference for all of it.</p>
+    <article class="mock" id="proposal-signed">
+      <header>
+        <h3>Signed proposal copy</h3>
+        <p class="covers"><b>Replaces:</b> Signed confirmation at signing, &quot;send signed copy&quot; from the rep, resend from the customer page, old confirmation route</p>
+        <p class="subject"><b>Subject:</b> Dana, your signed proposal is saved<br><b>Preview line:</b> Thank you. Here is your copy and what happens next.</p>
+        <p class="why">No totals, no labor hours. The signed page and the attached PDF carry the numbers.</p>
+        <p class="links"><a href="proposal-signed.html">Open the email</a> <span>KB Painting &amp; Refinishing</span></p>
+      </header>
+      <div class="shots">
+        <a href="shots/proposal-signed-phone-light.png" class="ph"><img loading="lazy" src="shots/proposal-signed-phone-light.png" alt="Signed proposal copy: Phone, light"><span>Phone, light</span></a>
+        <a href="shots/proposal-signed-phone-dark.png" class="ph"><img loading="lazy" src="shots/proposal-signed-phone-dark.png" alt="Signed proposal copy: Phone, dark (Gmail style)"><span>Phone, dark (Gmail style)</span></a>
+        <a href="shots/proposal-signed-desktop-light.png" class="dt"><img loading="lazy" src="shots/proposal-signed-desktop-light.png" alt="Signed proposal copy: Desktop, light"><span>Desktop, light</span></a>
+        <a href="shots/proposal-signed-desktop-dark.png" class="dt"><img loading="lazy" src="shots/proposal-signed-desktop-dark.png" alt="Signed proposal copy: Desktop, dark (Apple Mail style)"><span>Desktop, dark (Apple Mail style)</span></a>
+      </div>
+    </article>
+    <article class="mock" id="change-order">
+      <header>
+        <h3>Change order request</h3>
+        <p class="covers"><b>Replaces:</b> Change order sent or resent to the customer, revised proposal that needs a new signature</p>
+        <p class="subject"><b>Subject:</b> Dana, one change to your project needs your OK<br><b>Preview line:</b> Garage ceiling added, hallway closet removed. Review and approve.</p>
+        <p class="why">Default shows what changed in words and keeps the numbers on the signing page.</p>
+        <p class="links"><a href="change-order.html">Open the email</a> <span>KB Painting &amp; Refinishing</span></p>
+      </header>
+      <div class="shots">
+        <a href="shots/change-order-phone-light.png" class="ph"><img loading="lazy" src="shots/change-order-phone-light.png" alt="Change order request: Phone, light"><span>Phone, light</span></a>
+        <a href="shots/change-order-phone-dark.png" class="ph"><img loading="lazy" src="shots/change-order-phone-dark.png" alt="Change order request: Phone, dark (Gmail style)"><span>Phone, dark (Gmail style)</span></a>
+        <a href="shots/change-order-desktop-light.png" class="dt"><img loading="lazy" src="shots/change-order-desktop-light.png" alt="Change order request: Desktop, light"><span>Desktop, light</span></a>
+        <a href="shots/change-order-desktop-dark.png" class="dt"><img loading="lazy" src="shots/change-order-desktop-dark.png" alt="Change order request: Desktop, dark (Apple Mail style)"><span>Desktop, dark (Apple Mail style)</span></a>
+      </div>
+    </article>
+    <article class="mock" id="change-order-numbers">
+      <header>
+        <h3>Change order request, with the numbers</h3>
+        <p class="covers"><b>Replaces:</b> Same email if the owner wants the price change shown in the email</p>
+        <p class="subject"><b>Subject:</b> Dana, one change to your project needs your OK<br><b>Preview line:</b> Garage ceiling added, hallway closet removed. Review and approve.</p>
+        <p class="why">Three rows only: current total, this change, new total.</p>
+        <p class="links"><a href="change-order-numbers.html">Open the email</a> <span>KB Painting &amp; Refinishing</span></p>
+      </header>
+      <div class="shots">
+        <a href="shots/change-order-numbers-phone-light.png" class="ph"><img loading="lazy" src="shots/change-order-numbers-phone-light.png" alt="Change order request, with the numbers: Phone, light"><span>Phone, light</span></a>
+        <a href="shots/change-order-numbers-phone-dark.png" class="ph"><img loading="lazy" src="shots/change-order-numbers-phone-dark.png" alt="Change order request, with the numbers: Phone, dark (Gmail style)"><span>Phone, dark (Gmail style)</span></a>
+        <a href="shots/change-order-numbers-desktop-light.png" class="dt"><img loading="lazy" src="shots/change-order-numbers-desktop-light.png" alt="Change order request, with the numbers: Desktop, light"><span>Desktop, light</span></a>
+        <a href="shots/change-order-numbers-desktop-dark.png" class="dt"><img loading="lazy" src="shots/change-order-numbers-desktop-dark.png" alt="Change order request, with the numbers: Desktop, dark (Apple Mail style)"><span>Desktop, dark (Apple Mail style)</span></a>
+      </div>
+    </article>
+    <article class="mock" id="price-drop">
+      <header>
+        <h3>Discount applied to a proposal</h3>
+        <p class="covers"><b>Replaces:</b> Limited-time discount email sent from a lead</p>
+        <p class="subject"><b>Subject:</b> KB Painting &amp; Refinishing: $500.00 off your proposal, good until December 20<br><b>Preview line:</b> Was $8,420.00, now $7,920.00. Locked in until December 20, 2026.</p>
+        <p class="why">Keeps the owner-approved expiry sentence word for word. The amounts are the message, so they stay.</p>
+        <p class="links"><a href="price-drop.html">Open the email</a> <span>KB Painting &amp; Refinishing</span></p>
+      </header>
+      <div class="shots">
+        <a href="shots/price-drop-phone-light.png" class="ph"><img loading="lazy" src="shots/price-drop-phone-light.png" alt="Discount applied to a proposal: Phone, light"><span>Phone, light</span></a>
+        <a href="shots/price-drop-phone-dark.png" class="ph"><img loading="lazy" src="shots/price-drop-phone-dark.png" alt="Discount applied to a proposal: Phone, dark (Gmail style)"><span>Phone, dark (Gmail style)</span></a>
+        <a href="shots/price-drop-desktop-light.png" class="dt"><img loading="lazy" src="shots/price-drop-desktop-light.png" alt="Discount applied to a proposal: Desktop, light"><span>Desktop, light</span></a>
+        <a href="shots/price-drop-desktop-dark.png" class="dt"><img loading="lazy" src="shots/price-drop-desktop-dark.png" alt="Discount applied to a proposal: Desktop, dark (Apple Mail style)"><span>Desktop, dark (Apple Mail style)</span></a>
+      </div>
+    </article>
+  </section>
+  <section id="money">
+    <h2>Money</h2>
+    <p class="blurb">Invoices, reminders and receipts. The only family where amounts belong in the email.</p>
+    <article class="mock" id="invoice">
+      <header>
+        <h3>Invoice</h3>
+        <p class="covers"><b>Replaces:</b> Invoice sent from the invoice screen, the builder, or a company group</p>
+        <p class="subject"><b>Subject:</b> Invoice INV-2291 from KB Painting &amp; Refinishing<br><b>Preview line:</b> $4,530.00 due January 5. Pay online in about a minute.</p>
+        <p class="why">Balance first, then three rows. The PDF stays attached.</p>
+        <p class="links"><a href="invoice.html">Open the email</a> <span>KB Painting &amp; Refinishing</span></p>
+      </header>
+      <div class="shots">
+        <a href="shots/invoice-phone-light.png" class="ph"><img loading="lazy" src="shots/invoice-phone-light.png" alt="Invoice: Phone, light"><span>Phone, light</span></a>
+        <a href="shots/invoice-phone-dark.png" class="ph"><img loading="lazy" src="shots/invoice-phone-dark.png" alt="Invoice: Phone, dark (Gmail style)"><span>Phone, dark (Gmail style)</span></a>
+        <a href="shots/invoice-desktop-light.png" class="dt"><img loading="lazy" src="shots/invoice-desktop-light.png" alt="Invoice: Desktop, light"><span>Desktop, light</span></a>
+        <a href="shots/invoice-desktop-dark.png" class="dt"><img loading="lazy" src="shots/invoice-desktop-dark.png" alt="Invoice: Desktop, dark (Apple Mail style)"><span>Desktop, dark (Apple Mail style)</span></a>
+      </div>
+    </article>
+    <article class="mock" id="invoice-reminder">
+      <header>
+        <h3>Payment reminder</h3>
+        <p class="covers"><b>Replaces:</b> Reminder sent from the invoice screen</p>
+        <p class="subject"><b>Subject:</b> Reminder: invoice INV-2291 has a balance of $4,530.00<br><b>Preview line:</b> It was due January 5. Pay online in about a minute.</p>
+        <p class="why">Same layout, one honest sentence, a way out if they already paid.</p>
+        <p class="links"><a href="invoice-reminder.html">Open the email</a> <span>KB Painting &amp; Refinishing</span></p>
+      </header>
+      <div class="shots">
+        <a href="shots/invoice-reminder-phone-light.png" class="ph"><img loading="lazy" src="shots/invoice-reminder-phone-light.png" alt="Payment reminder: Phone, light"><span>Phone, light</span></a>
+        <a href="shots/invoice-reminder-phone-dark.png" class="ph"><img loading="lazy" src="shots/invoice-reminder-phone-dark.png" alt="Payment reminder: Phone, dark (Gmail style)"><span>Phone, dark (Gmail style)</span></a>
+        <a href="shots/invoice-reminder-desktop-light.png" class="dt"><img loading="lazy" src="shots/invoice-reminder-desktop-light.png" alt="Payment reminder: Desktop, light"><span>Desktop, light</span></a>
+        <a href="shots/invoice-reminder-desktop-dark.png" class="dt"><img loading="lazy" src="shots/invoice-reminder-desktop-dark.png" alt="Payment reminder: Desktop, dark (Apple Mail style)"><span>Desktop, dark (Apple Mail style)</span></a>
+      </div>
+    </article>
+    <article class="mock" id="receipt">
+      <header>
+        <h3>Payment receipt</h3>
+        <p class="covers"><b>Replaces:</b> Receipt after any payment: card, bank, cash or check, deposit or final</p>
+        <p class="subject"><b>Subject:</b> Receipt for your $4,530.00 payment<br><b>Preview line:</b> Thank you, Dana. Invoice INV-2291 is paid in full.</p>
+        <p class="why">Amount, how, when, what is left. Paid in full gets a plain label, not a banner.</p>
+        <p class="links"><a href="receipt.html">Open the email</a> <span>KB Painting &amp; Refinishing</span></p>
+      </header>
+      <div class="shots">
+        <a href="shots/receipt-phone-light.png" class="ph"><img loading="lazy" src="shots/receipt-phone-light.png" alt="Payment receipt: Phone, light"><span>Phone, light</span></a>
+        <a href="shots/receipt-phone-dark.png" class="ph"><img loading="lazy" src="shots/receipt-phone-dark.png" alt="Payment receipt: Phone, dark (Gmail style)"><span>Phone, dark (Gmail style)</span></a>
+        <a href="shots/receipt-desktop-light.png" class="dt"><img loading="lazy" src="shots/receipt-desktop-light.png" alt="Payment receipt: Desktop, light"><span>Desktop, light</span></a>
+        <a href="shots/receipt-desktop-dark.png" class="dt"><img loading="lazy" src="shots/receipt-desktop-dark.png" alt="Payment receipt: Desktop, dark (Apple Mail style)"><span>Desktop, dark (Apple Mail style)</span></a>
+      </div>
+    </article>
+    <article class="mock" id="receipt-balance">
+      <header>
+        <h3>Receipt with a balance left, company with no banner, photo or reviews</h3>
+        <p class="covers"><b>Replaces:</b> Same receipt for a deposit, shown for a company that has only a logo</p>
+        <p class="subject"><b>Subject:</b> Receipt for your $2,317.50 payment<br><b>Preview line:</b> Thank you, Dana. $4,500.00 is left on invoice INV-0318.</p>
+        <p class="why">Card fee gets its own row when there is one.</p>
+        <p class="links"><a href="receipt-balance.html">Open the email</a> <span>Harbor Line Painting Co.</span></p>
+      </header>
+      <div class="shots">
+        <a href="shots/receipt-balance-phone-light.png" class="ph"><img loading="lazy" src="shots/receipt-balance-phone-light.png" alt="Receipt with a balance left, company with no banner, photo or reviews: Phone, light"><span>Phone, light</span></a>
+        <a href="shots/receipt-balance-phone-dark.png" class="ph"><img loading="lazy" src="shots/receipt-balance-phone-dark.png" alt="Receipt with a balance left, company with no banner, photo or reviews: Phone, dark (Gmail style)"><span>Phone, dark (Gmail style)</span></a>
+        <a href="shots/receipt-balance-desktop-light.png" class="dt"><img loading="lazy" src="shots/receipt-balance-desktop-light.png" alt="Receipt with a balance left, company with no banner, photo or reviews: Desktop, light"><span>Desktop, light</span></a>
+        <a href="shots/receipt-balance-desktop-dark.png" class="dt"><img loading="lazy" src="shots/receipt-balance-desktop-dark.png" alt="Receipt with a balance left, company with no banner, photo or reviews: Desktop, dark (Apple Mail style)"><span>Desktop, dark (Apple Mail style)</span></a>
+      </div>
+    </article>
+  </section>
+  <section id="scheduling">
+    <h2>Scheduling</h2>
+    <p class="blurb">Estimate booked, reminders, project start. One details card answers when, where and who.</p>
+    <article class="mock" id="appointment">
+      <header>
+        <h3>Estimate booked</h3>
+        <p class="covers"><b>Replaces:</b> Appointment scheduled, rescheduled, non-sales visits, on-my-way notices</p>
+        <p class="subject"><b>Subject:</b> Dana, your estimate is set for Tuesday, December 15<br><b>Preview line:</b> Tuesday, December 15 at 10:00 AM with Braiden.</p>
+        <p class="why">The card is built from the appointment itself. The sentence above it is the company's own template text.</p>
+        <p class="links"><a href="appointment.html">Open the email</a> <span>KB Painting &amp; Refinishing</span></p>
+      </header>
+      <div class="shots">
+        <a href="shots/appointment-phone-light.png" class="ph"><img loading="lazy" src="shots/appointment-phone-light.png" alt="Estimate booked: Phone, light"><span>Phone, light</span></a>
+        <a href="shots/appointment-phone-dark.png" class="ph"><img loading="lazy" src="shots/appointment-phone-dark.png" alt="Estimate booked: Phone, dark (Gmail style)"><span>Phone, dark (Gmail style)</span></a>
+        <a href="shots/appointment-desktop-light.png" class="dt"><img loading="lazy" src="shots/appointment-desktop-light.png" alt="Estimate booked: Desktop, light"><span>Desktop, light</span></a>
+        <a href="shots/appointment-desktop-dark.png" class="dt"><img loading="lazy" src="shots/appointment-desktop-dark.png" alt="Estimate booked: Desktop, dark (Apple Mail style)"><span>Desktop, dark (Apple Mail style)</span></a>
+      </div>
+    </article>
+    <article class="mock" id="appointment-reminder">
+      <header>
+        <h3>Reminder, company with no banner, photo or reviews</h3>
+        <p class="covers"><b>Replaces:</b> Appointment reminders (a week, a day, an hour before), job start reminders</p>
+        <p class="subject"><b>Subject:</b> See you tomorrow at 10:00 AM, Dana<br><b>Preview line:</b> Your estimate with Maya is tomorrow, Tuesday, December 15.</p>
+        <p class="why">Shorter on purpose. Same card.</p>
+        <p class="links"><a href="appointment-reminder.html">Open the email</a> <span>Harbor Line Painting Co.</span></p>
+      </header>
+      <div class="shots">
+        <a href="shots/appointment-reminder-phone-light.png" class="ph"><img loading="lazy" src="shots/appointment-reminder-phone-light.png" alt="Reminder, company with no banner, photo or reviews: Phone, light"><span>Phone, light</span></a>
+        <a href="shots/appointment-reminder-phone-dark.png" class="ph"><img loading="lazy" src="shots/appointment-reminder-phone-dark.png" alt="Reminder, company with no banner, photo or reviews: Phone, dark (Gmail style)"><span>Phone, dark (Gmail style)</span></a>
+        <a href="shots/appointment-reminder-desktop-light.png" class="dt"><img loading="lazy" src="shots/appointment-reminder-desktop-light.png" alt="Reminder, company with no banner, photo or reviews: Desktop, light"><span>Desktop, light</span></a>
+        <a href="shots/appointment-reminder-desktop-dark.png" class="dt"><img loading="lazy" src="shots/appointment-reminder-desktop-dark.png" alt="Reminder, company with no banner, photo or reviews: Desktop, dark (Apple Mail style)"><span>Desktop, dark (Apple Mail style)</span></a>
+      </div>
+    </article>
+    <article class="mock" id="appointment-es">
+      <header>
+        <h3>Estimate booked, Spanish</h3>
+        <p class="covers"><b>Replaces:</b> Shows the same layout holding Spanish. There is no customer language setting today, see decisions.</p>
+        <p class="subject"><b>Subject:</b> Dana, su estimado es el martes 15 de diciembre<br><b>Preview line:</b> Martes 15 de diciembre a las 10:00 AM con Braiden.</p>
+        <p class="why">Translation shown is a sample and needs a native read before it ships.</p>
+        <p class="links"><a href="appointment-es.html">Open the email</a> <span>KB Painting &amp; Refinishing, Spanish</span></p>
+      </header>
+      <div class="shots">
+        <a href="shots/appointment-es-phone-light.png" class="ph"><img loading="lazy" src="shots/appointment-es-phone-light.png" alt="Estimate booked, Spanish: Phone, light"><span>Phone, light</span></a>
+        <a href="shots/appointment-es-phone-dark.png" class="ph"><img loading="lazy" src="shots/appointment-es-phone-dark.png" alt="Estimate booked, Spanish: Phone, dark (Gmail style)"><span>Phone, dark (Gmail style)</span></a>
+        <a href="shots/appointment-es-desktop-light.png" class="dt"><img loading="lazy" src="shots/appointment-es-desktop-light.png" alt="Estimate booked, Spanish: Desktop, light"><span>Desktop, light</span></a>
+        <a href="shots/appointment-es-desktop-dark.png" class="dt"><img loading="lazy" src="shots/appointment-es-desktop-dark.png" alt="Estimate booked, Spanish: Desktop, dark (Apple Mail style)"><span>Desktop, dark (Apple Mail style)</span></a>
+      </div>
+    </article>
+    <article class="mock" id="project-scheduled">
+      <header>
+        <h3>Project start date</h3>
+        <p class="covers"><b>Replaces:</b> Project scheduled, awaiting scheduling, project delayed or moved</p>
+        <p class="subject"><b>Subject:</b> Dana, your project starts Monday, January 11<br><b>Preview line:</b> Crew arrives between 8:00 and 8:30 AM. Three things to do before then.</p>
+        <p class="why">Replaces the long &quot;contract and details&quot; page with the four facts people look for.</p>
+        <p class="links"><a href="project-scheduled.html">Open the email</a> <span>KB Painting &amp; Refinishing</span></p>
+      </header>
+      <div class="shots">
+        <a href="shots/project-scheduled-phone-light.png" class="ph"><img loading="lazy" src="shots/project-scheduled-phone-light.png" alt="Project start date: Phone, light"><span>Phone, light</span></a>
+        <a href="shots/project-scheduled-phone-dark.png" class="ph"><img loading="lazy" src="shots/project-scheduled-phone-dark.png" alt="Project start date: Phone, dark (Gmail style)"><span>Phone, dark (Gmail style)</span></a>
+        <a href="shots/project-scheduled-desktop-light.png" class="dt"><img loading="lazy" src="shots/project-scheduled-desktop-light.png" alt="Project start date: Desktop, light"><span>Desktop, light</span></a>
+        <a href="shots/project-scheduled-desktop-dark.png" class="dt"><img loading="lazy" src="shots/project-scheduled-desktop-dark.png" alt="Project start date: Desktop, dark (Apple Mail style)"><span>Desktop, dark (Apple Mail style)</span></a>
+      </div>
+    </article>
+    <article class="mock" id="welcome-aboard">
+      <header>
+        <h3>Welcome after the job is sold, company with no banner, photo or reviews</h3>
+        <p class="covers"><b>Replaces:</b> Job sold welcome and next steps</p>
+        <p class="subject"><b>Subject:</b> Welcome aboard, Dana<br><b>Preview line:</b> Thank you for choosing us. Here is what happens from here.</p>
+        <p class="why">Same blocks, no date yet.</p>
+        <p class="links"><a href="welcome-aboard.html">Open the email</a> <span>Harbor Line Painting Co.</span></p>
+      </header>
+      <div class="shots">
+        <a href="shots/welcome-aboard-phone-light.png" class="ph"><img loading="lazy" src="shots/welcome-aboard-phone-light.png" alt="Welcome after the job is sold, company with no banner, photo or reviews: Phone, light"><span>Phone, light</span></a>
+        <a href="shots/welcome-aboard-phone-dark.png" class="ph"><img loading="lazy" src="shots/welcome-aboard-phone-dark.png" alt="Welcome after the job is sold, company with no banner, photo or reviews: Phone, dark (Gmail style)"><span>Phone, dark (Gmail style)</span></a>
+        <a href="shots/welcome-aboard-desktop-light.png" class="dt"><img loading="lazy" src="shots/welcome-aboard-desktop-light.png" alt="Welcome after the job is sold, company with no banner, photo or reviews: Desktop, light"><span>Desktop, light</span></a>
+        <a href="shots/welcome-aboard-desktop-dark.png" class="dt"><img loading="lazy" src="shots/welcome-aboard-desktop-dark.png" alt="Welcome after the job is sold, company with no banner, photo or reviews: Desktop, dark (Apple Mail style)"><span>Desktop, dark (Apple Mail style)</span></a>
+      </div>
+    </article>
+  </section>
+  <section id="trust">
+    <h2>Trust and reviews</h2>
+    <p class="blurb">Project wrap-up and the review ask.</p>
+    <article class="mock" id="review-request">
+      <header>
+        <h3>Review request</h3>
+        <p class="covers"><b>Replaces:</b> Completion survey, review request after the project or after final payment</p>
+        <p class="subject"><b>Subject:</b> Dana, how did we do?<br><b>Preview line:</b> One minute of your time helps a local company more than anything.</p>
+        <p class="why">One ask, one button, and a private way to raise a problem first.</p>
+        <p class="links"><a href="review-request.html">Open the email</a> <span>KB Painting &amp; Refinishing</span></p>
+      </header>
+      <div class="shots">
+        <a href="shots/review-request-phone-light.png" class="ph"><img loading="lazy" src="shots/review-request-phone-light.png" alt="Review request: Phone, light"><span>Phone, light</span></a>
+        <a href="shots/review-request-phone-dark.png" class="ph"><img loading="lazy" src="shots/review-request-phone-dark.png" alt="Review request: Phone, dark (Gmail style)"><span>Phone, dark (Gmail style)</span></a>
+        <a href="shots/review-request-desktop-light.png" class="dt"><img loading="lazy" src="shots/review-request-desktop-light.png" alt="Review request: Desktop, light"><span>Desktop, light</span></a>
+        <a href="shots/review-request-desktop-dark.png" class="dt"><img loading="lazy" src="shots/review-request-desktop-dark.png" alt="Review request: Desktop, dark (Apple Mail style)"><span>Desktop, dark (Apple Mail style)</span></a>
+      </div>
+    </article>
+    <article class="mock" id="project-complete">
+      <header>
+        <h3>Project complete, thank you</h3>
+        <p class="covers"><b>Replaces:</b> Project completed thank-you, closed and paid thank-you</p>
+        <p class="subject"><b>Subject:</b> That is a wrap, Dana. Thank you.<br><b>Preview line:</b> A few notes to keep your new paint looking right.</p>
+        <p class="why">The care notes and warranty line come from the company's settings and are left out when empty.</p>
+        <p class="links"><a href="project-complete.html">Open the email</a> <span>KB Painting &amp; Refinishing</span></p>
+      </header>
+      <div class="shots">
+        <a href="shots/project-complete-phone-light.png" class="ph"><img loading="lazy" src="shots/project-complete-phone-light.png" alt="Project complete, thank you: Phone, light"><span>Phone, light</span></a>
+        <a href="shots/project-complete-phone-dark.png" class="ph"><img loading="lazy" src="shots/project-complete-phone-dark.png" alt="Project complete, thank you: Phone, dark (Gmail style)"><span>Phone, dark (Gmail style)</span></a>
+        <a href="shots/project-complete-desktop-light.png" class="dt"><img loading="lazy" src="shots/project-complete-desktop-light.png" alt="Project complete, thank you: Desktop, light"><span>Desktop, light</span></a>
+        <a href="shots/project-complete-desktop-dark.png" class="dt"><img loading="lazy" src="shots/project-complete-desktop-dark.png" alt="Project complete, thank you: Desktop, dark (Apple Mail style)"><span>Desktop, dark (Apple Mail style)</span></a>
+      </div>
+    </article>
+  </section>
+  <section id="forms">
+    <h2>Forms and previews</h2>
+    <p class="blurb">Something the customer has to open and finish: colors, sign-off, color previews.</p>
+    <article class="mock" id="form-colors">
+      <header>
+        <h3>Color selection needed</h3>
+        <p class="covers"><b>Replaces:</b> Color form request (and the older color and sheen request if it ever returns)</p>
+        <p class="subject"><b>Subject:</b> Dana, pick your paint colors before we start<br><b>Preview line:</b> It takes a couple of minutes on your phone.</p>
+        <p class="why">Says why it matters and how long it takes. No &quot;Action needed&quot; in the subject.</p>
+        <p class="links"><a href="form-colors.html">Open the email</a> <span>KB Painting &amp; Refinishing</span></p>
+      </header>
+      <div class="shots">
+        <a href="shots/form-colors-phone-light.png" class="ph"><img loading="lazy" src="shots/form-colors-phone-light.png" alt="Color selection needed: Phone, light"><span>Phone, light</span></a>
+        <a href="shots/form-colors-phone-dark.png" class="ph"><img loading="lazy" src="shots/form-colors-phone-dark.png" alt="Color selection needed: Phone, dark (Gmail style)"><span>Phone, dark (Gmail style)</span></a>
+        <a href="shots/form-colors-desktop-light.png" class="dt"><img loading="lazy" src="shots/form-colors-desktop-light.png" alt="Color selection needed: Desktop, light"><span>Desktop, light</span></a>
+        <a href="shots/form-colors-desktop-dark.png" class="dt"><img loading="lazy" src="shots/form-colors-desktop-dark.png" alt="Color selection needed: Desktop, dark (Apple Mail style)"><span>Desktop, dark (Apple Mail style)</span></a>
+      </div>
+    </article>
+    <article class="mock" id="form-signoff">
+      <header>
+        <h3>Completion sign-off</h3>
+        <p class="covers"><b>Replaces:</b> Project completion form</p>
+        <p class="subject"><b>Subject:</b> Dana, take a look and sign off on your project<br><b>Preview line:</b> Walk through it, list anything that needs a touch-up, then sign.</p>
+        <p class="why">Same layout. The punch-list sentence is the part people need.</p>
+        <p class="links"><a href="form-signoff.html">Open the email</a> <span>Harbor Line Painting Co.</span></p>
+      </header>
+      <div class="shots">
+        <a href="shots/form-signoff-phone-light.png" class="ph"><img loading="lazy" src="shots/form-signoff-phone-light.png" alt="Completion sign-off: Phone, light"><span>Phone, light</span></a>
+        <a href="shots/form-signoff-phone-dark.png" class="ph"><img loading="lazy" src="shots/form-signoff-phone-dark.png" alt="Completion sign-off: Phone, dark (Gmail style)"><span>Phone, dark (Gmail style)</span></a>
+        <a href="shots/form-signoff-desktop-light.png" class="dt"><img loading="lazy" src="shots/form-signoff-desktop-light.png" alt="Completion sign-off: Desktop, light"><span>Desktop, light</span></a>
+        <a href="shots/form-signoff-desktop-dark.png" class="dt"><img loading="lazy" src="shots/form-signoff-desktop-dark.png" alt="Completion sign-off: Desktop, dark (Apple Mail style)"><span>Desktop, dark (Apple Mail style)</span></a>
+      </div>
+    </article>
+    <article class="mock" id="color-preview">
+      <header>
+        <h3>Color previews ready</h3>
+        <p class="covers"><b>Replaces:</b> Color rendering share</p>
+        <p class="subject"><b>Subject:</b> Dana, your color previews are ready<br><b>Preview line:</b> See 2 color options on a photo of your own home.</p>
+        <p class="why">The picture is the email. First preview shown, the rest are behind the button.</p>
+        <p class="links"><a href="color-preview.html">Open the email</a> <span>KB Painting &amp; Refinishing</span></p>
+      </header>
+      <div class="shots">
+        <a href="shots/color-preview-phone-light.png" class="ph"><img loading="lazy" src="shots/color-preview-phone-light.png" alt="Color previews ready: Phone, light"><span>Phone, light</span></a>
+        <a href="shots/color-preview-phone-dark.png" class="ph"><img loading="lazy" src="shots/color-preview-phone-dark.png" alt="Color previews ready: Phone, dark (Gmail style)"><span>Phone, dark (Gmail style)</span></a>
+        <a href="shots/color-preview-desktop-light.png" class="dt"><img loading="lazy" src="shots/color-preview-desktop-light.png" alt="Color previews ready: Desktop, light"><span>Desktop, light</span></a>
+        <a href="shots/color-preview-desktop-dark.png" class="dt"><img loading="lazy" src="shots/color-preview-desktop-dark.png" alt="Color previews ready: Desktop, dark (Apple Mail style)"><span>Desktop, dark (Apple Mail style)</span></a>
+      </div>
+    </article>
+  </section>
+  <section id="notes">
+    <h2>Notes and follow-up</h2>
+    <p class="blurb">Anything a person at the company writes: follow-ups, drips, replies, a company's own templates.</p>
+    <article class="mock" id="note-followup">
+      <header>
+        <h3>Follow-up note from the rep</h3>
+        <p class="covers"><b>Replaces:</b> Proposal follow-ups, new lead drip, past-client notes, rejected-proposal thank-you, AI assistant replies by email, an email a rep types in the chat</p>
+        <p class="subject"><b>Subject:</b> Any questions on your proposal, Dana?<br><b>Preview line:</b> I wanted to make sure it made it to you.</p>
+        <p class="why">Reads like a person wrote it because a person did. Drip emails get the unsubscribe line.</p>
+        <p class="links"><a href="note-followup.html">Open the email</a> <span>KB Painting &amp; Refinishing</span></p>
+      </header>
+      <div class="shots">
+        <a href="shots/note-followup-phone-light.png" class="ph"><img loading="lazy" src="shots/note-followup-phone-light.png" alt="Follow-up note from the rep: Phone, light"><span>Phone, light</span></a>
+        <a href="shots/note-followup-phone-dark.png" class="ph"><img loading="lazy" src="shots/note-followup-phone-dark.png" alt="Follow-up note from the rep: Phone, dark (Gmail style)"><span>Phone, dark (Gmail style)</span></a>
+        <a href="shots/note-followup-desktop-light.png" class="dt"><img loading="lazy" src="shots/note-followup-desktop-light.png" alt="Follow-up note from the rep: Desktop, light"><span>Desktop, light</span></a>
+        <a href="shots/note-followup-desktop-dark.png" class="dt"><img loading="lazy" src="shots/note-followup-desktop-dark.png" alt="Follow-up note from the rep: Desktop, dark (Apple Mail style)"><span>Desktop, dark (Apple Mail style)</span></a>
+      </div>
+    </article>
+    <article class="mock" id="note-custom">
+      <header>
+        <h3>A company's own template in the shell</h3>
+        <p class="covers"><b>Replaces:</b> Any automation template a company wrote or edited, test email from settings</p>
+        <p class="subject"><b>Subject:</b> Thanks for reaching out to Harbor Line Painting Co.<br><b>Preview line:</b> Here is what to expect and how to reach us.</p>
+        <p class="why">Their words are untouched. The shell supplies the logo, type, button and footer.</p>
+        <p class="links"><a href="note-custom.html">Open the email</a> <span>Harbor Line Painting Co.</span></p>
+      </header>
+      <div class="shots">
+        <a href="shots/note-custom-phone-light.png" class="ph"><img loading="lazy" src="shots/note-custom-phone-light.png" alt="A company's own template in the shell: Phone, light"><span>Phone, light</span></a>
+        <a href="shots/note-custom-phone-dark.png" class="ph"><img loading="lazy" src="shots/note-custom-phone-dark.png" alt="A company's own template in the shell: Phone, dark (Gmail style)"><span>Phone, dark (Gmail style)</span></a>
+        <a href="shots/note-custom-desktop-light.png" class="dt"><img loading="lazy" src="shots/note-custom-desktop-light.png" alt="A company's own template in the shell: Desktop, light"><span>Desktop, light</span></a>
+        <a href="shots/note-custom-desktop-dark.png" class="dt"><img loading="lazy" src="shots/note-custom-desktop-dark.png" alt="A company's own template in the shell: Desktop, dark (Apple Mail style)"><span>Desktop, dark (Apple Mail style)</span></a>
+      </div>
+    </article>
+    <article class="mock" id="note-bare">
+      <header>
+        <h3>Company with nothing uploaded</h3>
+        <p class="covers"><b>Replaces:</b> No logo, no banner, no rep photo, no reviews, pale brand colour</p>
+        <p class="subject"><b>Subject:</b> Still thinking about your painting project?<br><b>Preview line:</b> No pressure. Here if you want to pick it back up.</p>
+        <p class="why">Company name in type. Never the platform logo.</p>
+        <p class="links"><a href="note-bare.html">Open the email</a> <span>Northside Coatings</span></p>
+      </header>
+      <div class="shots">
+        <a href="shots/note-bare-phone-light.png" class="ph"><img loading="lazy" src="shots/note-bare-phone-light.png" alt="Company with nothing uploaded: Phone, light"><span>Phone, light</span></a>
+        <a href="shots/note-bare-phone-dark.png" class="ph"><img loading="lazy" src="shots/note-bare-phone-dark.png" alt="Company with nothing uploaded: Phone, dark (Gmail style)"><span>Phone, dark (Gmail style)</span></a>
+        <a href="shots/note-bare-desktop-light.png" class="dt"><img loading="lazy" src="shots/note-bare-desktop-light.png" alt="Company with nothing uploaded: Desktop, light"><span>Desktop, light</span></a>
+        <a href="shots/note-bare-desktop-dark.png" class="dt"><img loading="lazy" src="shots/note-bare-desktop-dark.png" alt="Company with nothing uploaded: Desktop, dark (Apple Mail style)"><span>Desktop, dark (Apple Mail style)</span></a>
+      </div>
+    </article>
+    <article class="mock" id="lead-received">
+      <header>
+        <h3>Request received</h3>
+        <p class="covers"><b>Replaces:</b> Lead form and smart form confirmation, including its plain fallback</p>
+        <p class="subject"><b>Subject:</b> We got your request, Dana<br><b>Preview line:</b> Someone from our team will call you within one business day.</p>
+        <p class="why">Says what they sent us and when they hear back. The promise comes from the form's own settings.</p>
+        <p class="links"><a href="lead-received.html">Open the email</a> <span>Harbor Line Painting Co.</span></p>
+      </header>
+      <div class="shots">
+        <a href="shots/lead-received-phone-light.png" class="ph"><img loading="lazy" src="shots/lead-received-phone-light.png" alt="Request received: Phone, light"><span>Phone, light</span></a>
+        <a href="shots/lead-received-phone-dark.png" class="ph"><img loading="lazy" src="shots/lead-received-phone-dark.png" alt="Request received: Phone, dark (Gmail style)"><span>Phone, dark (Gmail style)</span></a>
+        <a href="shots/lead-received-desktop-light.png" class="dt"><img loading="lazy" src="shots/lead-received-desktop-light.png" alt="Request received: Desktop, light"><span>Desktop, light</span></a>
+        <a href="shots/lead-received-desktop-dark.png" class="dt"><img loading="lazy" src="shots/lead-received-desktop-dark.png" alt="Request received: Desktop, dark (Apple Mail style)"><span>Desktop, dark (Apple Mail style)</span></a>
+      </div>
+    </article>
+  </section>
+  <footer>
+    <p>Dark screenshots: the phone one imitates Gmail on iPhone, which recolours emails itself. The desktop one uses the email's own dark styles, the way Apple Mail does. Neither is a real inbox.</p>
+  </footer>
+</div>
+</body>
+</html>
