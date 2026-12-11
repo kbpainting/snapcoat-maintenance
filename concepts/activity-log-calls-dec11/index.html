@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Activity Log: incoming and outgoing calls</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f4f5f7; color: #16181d; }
+  main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 24px; margin: 0 0 8px; }
+  h2 { font-size: 18px; margin: 32px 0 12px; }
+  p, li { color: #3d4350; }
+  .note { background: #fff; border: 1px solid #dfe2e8; border-radius: 12px; padding: 14px 16px; }
+  .phones { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 390px)); gap: 16px; }
+  figure { margin: 0; }
+  figcaption { font-size: 13px; color: #5b6270; margin-top: 6px; }
+  img { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid #dfe2e8; }
+  .wide { display: grid; gap: 16px; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #0e1016; color: #eef0f4; }
+    p, li { color: #b9bfcc; }
+    .note { background: #171a22; border-color: #2a2f3b; }
+    img { border-color: #2a2f3b; }
+    figcaption { color: #8f97a6; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Activity Log: incoming and outgoing calls</h1>
+  <p>Sales appointment page, development site, December 11 2026. Every name, number and call on this page is invented test data.</p>
+  <div class="note">
+    <p style="margin:0 0 8px"><strong>Before:</strong> the log only listed incoming calls. An outgoing call never appeared.</p>
+    <p style="margin:0"><strong>Now:</strong> every call with the customer is a row, newest first: which way it went, how long it lasted, and whether nobody picked up. A call with a recording has a Recording link that opens the call details.</p>
+  </div>
+
+  <h2>Phone (390 wide)</h2>
+  <div class="phones">
+    <figure><img src="activity-log-390-dark.png" alt="Activity Log on a phone, dark theme, showing outgoing, incoming, missed and no answer calls"><figcaption>Dark theme</figcaption></figure>
+    <figure><img src="activity-log-390-light.png" alt="Activity Log on a phone, light theme, showing outgoing, incoming, missed and no answer calls"><figcaption>Light theme</figcaption></figure>
+  </div>
+
+  <h2>Desktop</h2>
+  <div class="wide">
+    <figure><img src="activity-log-1440-dark.png" alt="Activity Log on desktop, dark theme"><figcaption>Dark theme</figcaption></figure>
+    <figure><img src="activity-log-1440-light.png" alt="Activity Log on desktop, light theme"><figcaption>Light theme</figcaption></figure>
+  </div>
+
+  <h2>What the five test calls are</h2>
+  <ul>
+    <li>Outgoing call, 4:07, with a recording</li>
+    <li>Incoming call, 3:12, answered by a team member, with the note Call IQ saved for it (one row, not two)</li>
+    <li>Incoming call nobody picked up (Missed)</li>
+    <li>Outgoing call the customer did not pick up (No Answer)</li>
+    <li>Outgoing call, 0:48, saved three times by the phone system (still one row)</li>
+  </ul>
+</main>
+</body>
+</html>
