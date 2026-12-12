@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Active and inactive subcontractors: screens</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --canvas: #EEF0F3; --paper: #FFFFFF; --ink: #1C2126; --muted: #5F6873;
+    --line: #DDE1E6; --soft: #F4F6F9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --canvas: #121417; --paper: #1D2125; --ink: #F2F4F6; --muted: #A7AFB8; --line: #343A41; --soft: #23282E; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--canvas); color: var(--ink); font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width: 1080px; margin: 0 auto; padding: 28px 16px 64px; }
+  h1 { font-size: 30px; line-height: 1.15; letter-spacing: -0.4px; margin: 0 0 12px; }
+  h2 { font-size: 22px; line-height: 1.2; margin: 0 0 6px; }
+  p { margin: 0 0 14px; }
+  .lede { color: var(--muted); max-width: 68ch; }
+  section { background: var(--paper); border-radius: 18px; padding: 24px 20px 26px; margin: 22px 0 0; }
+  .idea { color: var(--muted); max-width: 70ch; margin-bottom: 18px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; align-items: start; }
+  figure { margin: 0; background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 8px; }
+  figcaption { font-size: 14px; line-height: 1.35; color: var(--muted); padding: 8px 2px 0; }
+  figure a { display: block; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Active and inactive subcontractors</h1>
+  <p class="lede">Screens from the development site. The subcontractor, its email address and the job are invented test data; other records on the development site were left out of the pictures. Office screens are shown at desktop width and at phone width (390), in light and in dark. The subcontractor portal is shown at phone width. Tap a picture to open it full size.</p>
+
+  <section>
+    <h2>1. The switch on the Subcontractors list</h2>
+    <p class="idea">Every subcontractor card has an Active switch. It saves the moment it is pressed. A subcontractor that is switched off gets an Inactive badge under the name, and the row turns amber.</p>
+    <div class="grid" data-shots="list-inactive-desktop-light|Inactive (desktop, light);list-inactive-desktop-dark|Inactive (desktop, dark);list-inactive-390-light|Inactive (phone, light);list-inactive-390-dark|Inactive (phone, dark);list-active-desktop-light|Active (desktop, light);list-active-desktop-dark|Active (desktop, dark);list-active-390-light|Active (phone, light);list-active-390-dark|Active (phone, dark)"></div>
+  </section>
+
+  <section>
+    <h2>2. The same switch in Edit Subcontractor</h2>
+    <p class="idea">The edit window carries the switch at the top with the full explanation. It saves on its own, so it also works for a subcontractor whose profile is not finished.</p>
+    <div class="grid" data-shots="edit-dialog-inactive-desktop-light|Desktop, light;edit-dialog-inactive-desktop-dark|Desktop, dark;edit-dialog-inactive-390-light|Phone, light;edit-dialog-inactive-390-dark|Phone, dark"></div>
+  </section>
+
+  <section>
+    <h2>3. Crew picker on a job</h2>
+    <p class="idea">An inactive subcontractor is not offered when a crew is picked. The first four pictures are the picker while the test subcontractor is inactive; the last one is the same picker after it was switched back on.</p>
+    <div class="grid" data-shots="crew-picker-inactive-desktop-light|Inactive: not offered (desktop, light);crew-picker-inactive-desktop-dark|Inactive: not offered (desktop, dark);crew-picker-inactive-390-light|Inactive: not offered (phone, light);crew-picker-inactive-390-dark|Inactive: not offered (phone, dark);crew-picker-active-desktop-light|Active again: offered (desktop, light)"></div>
+  </section>
+
+  <section>
+    <h2>4. Subcontractor portal: sign-in refused</h2>
+    <p class="idea">An inactive subcontractor who signs in with email and password, or opens the portal link, sees this notice. Nothing about the account is removed.</p>
+    <div class="grid" data-shots="portal-signin-refused-390-light|Email and password (light);portal-signin-refused-390-dark|Email and password (dark);portal-link-refused-390-light|Portal link (light);portal-link-refused-390-dark|Portal link (dark)"></div>
+  </section>
+
+  <section>
+    <h2>5. Subcontractor portal: already signed in</h2>
+    <p class="idea">A phone that was signed in before the subcontractor was switched off is sent back to the sign-in screen with the same notice the next time the portal is opened.</p>
+    <div class="grid" data-shots="portal-session-refused-390-light|Light;portal-session-refused-390-dark|Dark"></div>
+  </section>
+</main>
+<script>
+  document.querySelectorAll('[data-shots]').forEach(function (grid) {
+    grid.getAttribute('data-shots').split(';').forEach(function (entry) {
+      var parts = entry.split('|');
+      var fig = document.createElement('figure');
+      var link = document.createElement('a');
+      link.href = parts[0] + '.png';
+      var img = document.createElement('img');
+      img.src = parts[0] + '.png';
+      img.alt = parts[1];
+      img.loading = 'lazy';
+      link.appendChild(img);
+      var cap = document.createElement('figcaption');
+      cap.textContent = parts[1];
+      fig.appendChild(link);
+      fig.appendChild(cap);
+      grid.appendChild(fig);
+    });
+  });
+</script>
+</body>
+</html>
