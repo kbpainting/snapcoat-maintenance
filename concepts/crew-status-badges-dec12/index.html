@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Crew status on the Project Pipeline and Project Calendar</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f4f5f7; color: #16181d; }
+  main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 24px; margin: 0 0 8px; }
+  h2 { font-size: 18px; margin: 32px 0 12px; }
+  p, li { color: #3d4350; }
+  .note { background: #fff; border: 1px solid #dfe2e8; border-radius: 12px; padding: 14px 16px; }
+  .phones { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 340px)); gap: 16px; align-items: start; }
+  figure { margin: 0; }
+  figcaption { font-size: 13px; color: #5b6270; margin-top: 6px; }
+  img { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid #dfe2e8; }
+  .wide { display: grid; gap: 16px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #dfe2e8; vertical-align: top; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #0e1016; color: #eef0f4; }
+    p, li { color: #b9bfcc; }
+    .note { background: #171a22; border-color: #2a2f3b; }
+    img { border-color: #2a2f3b; }
+    figcaption { color: #8f97a6; }
+    th, td { border-color: #2a2f3b; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Crew status on the Project Pipeline and Project Calendar</h1>
+  <p>Development site, December 12 2026. Test login and invented data only: every customer, crew and amount in these pictures was made up for the test and has since been removed.</p>
+  <div class="note">
+    <p style="margin:0 0 8px"><strong>Before:</strong> neither screen said which jobs had a crew or an employee on them, or whether the crew had accepted.</p>
+    <p style="margin:0 0 8px"><strong>Now:</strong> every job card and every calendar block says who is on it and what the crew answered. A row of six counts sits above both screens; pressing a count shows only those jobs.</p>
+    <p style="margin:0">Office roles only. Painters, subcontractors and customers see nothing new.</p>
+  </div>
+
+  <h2>What each mark means</h2>
+  <div class="note">
+    <table>
+      <tr><th>Mark</th><th>Meaning</th></tr>
+      <tr><td>Unassigned (orange, dashed)</td><td>Sold or scheduled, and nobody is on it yet. Not shown on finished jobs.</td></tr>
+      <tr><td>Crew assigned (indigo)</td><td>A crew is on it; no work order has gone to them.</td></tr>
+      <tr><td>Employee name (purple)</td><td>One of your employees is on it.</td></tr>
+      <tr><td>Awaiting acceptance (amber)</td><td>The work order was sent; the crew has not answered.</td></tr>
+      <tr><td>Accepted (green)</td><td>The crew accepted the work order.</td></tr>
+      <tr><td>Declined (red)</td><td>The crew declined; the job needs someone else. The details say who and why.</td></tr>
+      <tr><td>In progress (blue) / Completed (teal)</td><td>The crew started, or finished, the job.</td></tr>
+      <tr><td>A star after a crew name</td><td>An older assignment made for the customer, not for one job. It is shown on each of that customer's jobs, marked, never as one job's own.</td></tr>
+    </table>
+  </div>
+
+  <h2>Project Pipeline, desktop</h2>
+  <div class="wide">
+    <figure><img src="pipeline-1440-light-en.png" alt="Project Pipeline with the Crew status row and pills on each card" loading="lazy"><figcaption>The Crew status row above the board, and the pills on each card. Light.</figcaption></figure>
+    <figure><img src="pipeline-awaiting-1440-light-en.png" alt="Project Pipeline narrowed to jobs awaiting crew acceptance" loading="lazy"><figcaption>"Awaiting crew acceptance" pressed: only those two jobs stay. "Show all jobs" clears it.</figcaption></figure>
+    <figure><img src="pipeline-details-1440-light-en.png" alt="Crew status details on a declined job" loading="lazy"><figcaption>Tapping the pills opens the details: who declined, and the reason they gave.</figcaption></figure>
+    <figure><img src="pipeline-legend-1440-light-en.png" alt="Crew status legend" loading="lazy"><figcaption>The info button next to "Crew status" opens the legend.</figcaption></figure>
+    <figure><img src="pipeline-1440-dark-es.png" alt="Project Pipeline in dark mode and Spanish" loading="lazy"><figcaption>Dark, Spanish.</figcaption></figure>
+  </div>
+
+  <h2>Project Calendar, desktop</h2>
+  <div class="wide">
+    <figure><img src="calendar-month-jobs-1440-light-en.png" alt="Project Calendar month view with crew marks" loading="lazy"><figcaption>Month: one white mark on each block. The counts cover jobs still ahead.</figcaption></figure>
+    <figure><img src="calendar-week-1440-light-en.png" alt="Project Calendar week view with crew marks" loading="lazy"><figcaption>Week: the mark sits beside the job type, with the crew&#39;s initials or the word. (The text under the bars is an older layout problem of this view, not part of this change.)</figcaption></figure>
+    <figure><img src="calendar-day-1440-light-en.png" alt="Project Calendar day view with crew status" loading="lazy"><figcaption>Day: the name and the answer in words.</figcaption></figure>
+    <figure><img src="calendar-unassigned-1440-light-en.png" alt="Project Calendar narrowed to unassigned jobs" loading="lazy"><figcaption>"Unassigned" pressed: the calendar keeps only the jobs with nobody on them.</figcaption></figure>
+    <figure><img src="calendar-month-jobs-1440-dark-es.png" alt="Project Calendar in dark mode and Spanish" loading="lazy"><figcaption>Dark, Spanish.</figcaption></figure>
+  </div>
+
+  <h2>Phone (390 wide)</h2>
+  <div class="phones">
+    <figure><img src="pipeline-390-light-en.png" alt="Project Pipeline on a phone" loading="lazy"><figcaption>Pipeline, light.</figcaption></figure>
+    <figure><img src="pipeline-awaiting-390-light-en.png" alt="Project Pipeline on a phone, narrowed" loading="lazy"><figcaption>Pipeline, "Awaiting" pressed.</figcaption></figure>
+    <figure><img src="pipeline-390-dark-es.png" alt="Project Pipeline on a phone, dark, Spanish" loading="lazy"><figcaption>Pipeline, dark, Spanish.</figcaption></figure>
+    <figure><img src="calendar-month-390-light-en.png" alt="Project Calendar month on a phone" loading="lazy"><figcaption>Calendar month, light.</figcaption></figure>
+    <figure><img src="calendar-weekly-390-light-en.png" alt="Project Calendar week list on a phone" loading="lazy"><figcaption>Calendar week list.</figcaption></figure>
+    <figure><img src="calendar-daily-390-dark-en.png" alt="Project Calendar day list on a phone, dark" loading="lazy"><figcaption>Calendar day list, dark.</figcaption></figure>
+    <figure><img src="calendar-month-390-dark-es.png" alt="Project Calendar month on a phone, dark, Spanish" loading="lazy"><figcaption>Calendar month, dark, Spanish.</figcaption></figure>
+  </div>
+</main>
+</body>
+</html>
