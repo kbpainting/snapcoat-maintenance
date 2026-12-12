@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Crew acceptance, optional per company: design preview</title>
+<style>
+  body {
+    --bg:#eef1fa; --ink:#141824; --muted:#5d6577; --card:#ffffff; --line:#dfe3ee; --soft:#f4f6fc; --pri:#2f5bea; --pri-ink:#ffffff;
+    --indigo:#4338ca; --indigo-bg:#eef0ff; --indigo-line:#b9bffb;
+    --amber:#b45309; --amber-bg:#fff7e6; --amber-line:#f2c063;
+    --green:#047857; --green-bg:#e8f8f0; --green-line:#7fd3ad;
+    --red:#c81e1e; --red-bg:#fdecec; --red-line:#f0a3a3;
+    --orange:#c2410c; --orange-bg:#fff3ea; --orange-line:#f3a76f;
+    --violet:#6d28d9; --violet-bg:#f4edff; --violet-line:#cdb5fb;
+    --nav:#0f172a; --nav-ink:#e5e9f5; --go:#15803d; --stop:#dc2626;
+    margin:0; background:var(--bg); color:var(--ink);
+    font:16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  body[data-theme=dark] {
+    --bg:#0c0f19; --ink:#edf0f7; --muted:#98a1b5; --card:#171b29; --line:#2b3145; --soft:#1e2333; --pri:#6f93ff; --pri-ink:#0b1020;
+    --indigo:#b4bdff; --indigo-bg:#22264a; --indigo-line:#4a51a8;
+    --amber:#fbbf24; --amber-bg:#35270a; --amber-line:#8a6411;
+    --green:#6ee7b7; --green-bg:#0d3326; --green-line:#1f7a57;
+    --red:#fca5a5; --red-bg:#401717; --red-line:#8f2c2c;
+    --orange:#fdba74; --orange-bg:#3a1e0c; --orange-line:#9a4a17;
+    --violet:#c4b5fd; --violet-bg:#2a1f4a; --violet-line:#5b3fb0;
+    --nav:#060912; --nav-ink:#e5e9f5; --go:#16a34a; --stop:#f87171;
+  }
+  * { box-sizing:border-box; }
+  main { max-width:1080px; margin:0 auto; padding:20px 14px 80px; }
+  h1 { font-size:26px; line-height:1.2; margin:6px 0 8px; }
+  h2 { font-size:20px; margin:44px 0 6px; }
+  h3 { font-size:15px; margin:0 0 8px; }
+  p { margin:0 0 10px; color:var(--muted); }
+  .lead { color:var(--ink); }
+  .tag { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; padding:3px 9px; border-radius:999px; }
+  .tag.all { background:var(--green-bg); color:var(--green); border:1px solid var(--green-line); }
+  .tag.opt { background:var(--violet-bg); color:var(--violet); border:1px solid var(--violet-line); }
+  .note { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
+  .note p:last-child { margin-bottom:0; }
+  .bar { position:sticky; top:0; z-index:20; background:var(--bg); padding:10px 0; border-bottom:1px solid var(--line); display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; }
+  .ctl { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--muted); font-weight:600; }
+  .seg { display:inline-flex; border:1px solid var(--line); border-radius:999px; overflow:hidden; background:var(--card); }
+  .seg button { font:inherit; font-size:13px; font-weight:700; border:0; background:transparent; color:var(--muted); padding:7px 13px; cursor:pointer; }
+  .seg button[aria-pressed=true] { background:var(--pri); color:var(--pri-ink); }
+  button:focus-visible, a:focus-visible, textarea:focus-visible, select:focus-visible { outline:3px solid var(--pri); outline-offset:2px; }
+  body[data-req=off] [data-when=on], body[data-req=on] [data-when=off] { display:none !important; }
+  .ic { width:1em; height:1em; display:inline-block; vertical-align:-.14em; flex:none; }
+  .ic svg { width:100%; height:100%; display:block; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+
+  /* crew status row */
+  .frame { background:var(--soft); border:1px solid var(--line); border-radius:18px; padding:14px; margin-top:12px; }
+  .cap { font-size:13px; color:var(--muted); margin:8px 2px 0; }
+  .rowhead { font-size:12px; font-weight:700; letter-spacing:.06em; color:var(--muted); margin:0 0 8px 2px; text-transform:uppercase; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .chip { display:inline-flex; align-items:center; gap:7px; background:var(--card); border:1px solid var(--line); border-radius:999px; padding:7px 13px; font-size:13px; font-weight:600; color:var(--ink); }
+  .chip b { font-size:15px; }
+  .chip .ic { font-size:16px; }
+  .c-un .ic { color:var(--orange); } .c-crew .ic { color:var(--indigo); } .c-emp .ic { color:var(--violet); }
+  .c-wait .ic { color:var(--amber); } .c-ok .ic { color:var(--green); } .c-no .ic { color:var(--red); }
+  .chip.c-late { border-color:var(--red-line); background:var(--red-bg); color:var(--red); }
+  .board { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:12px; margin-top:14px; }
+  .col { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:10px; }
+  .col > h4 { margin:2px 4px 10px; font-size:13px; display:flex; gap:8px; align-items:center; }
+  .col > h4 span.n { font-size:11px; color:var(--muted); border:1px solid var(--line); border-radius:6px; padding:0 5px; }
+  .job { border:1px solid var(--line); border-left:4px solid var(--pri); border-radius:14px; padding:11px 12px; background:var(--card); margin-bottom:10px; }
+  .job:last-child { margin-bottom:0; }
+  .job .who { font-weight:700; font-size:15px; }
+  .job .type { display:inline-block; margin:6px 0 8px; font-size:11px; font-weight:700; color:var(--amber); background:var(--amber-bg); border:1px solid var(--amber-line); border-radius:6px; padding:1px 7px; }
+  .pill { display:inline-flex; align-items:center; gap:6px; max-width:100%; border-radius:999px; border:1px solid; padding:3px 10px; font-size:12.5px; font-weight:700; line-height:1.35; margin:0 4px 4px 0; }
+  .pill small { font-weight:500; font-size:12px; opacity:.92; }
+  .p-crew { color:var(--indigo); background:var(--indigo-bg); border-color:var(--indigo-line); }
+  .p-wait { color:var(--amber); background:var(--amber-bg); border-color:var(--amber-line); }
+  .p-ok { color:var(--green); background:var(--green-bg); border-color:var(--green-line); }
+  .p-no { color:var(--red); background:var(--red-bg); border-color:var(--red-line); }
+  .p-un { color:var(--orange); background:var(--orange-bg); border-color:var(--orange-line); border-style:dashed; }
+  .p-emp { color:var(--violet); background:var(--violet-bg); border-color:var(--violet-line); }
+  .sub { font-size:12px; color:var(--muted); margin:2px 0 0; }
+  .sub.late { color:var(--red); font-weight:600; }
+
+  /* calendar */
+  .week { display:grid; grid-template-columns:repeat(5, 1fr); gap:4px; }
+  .week .d { font-size:11px; font-weight:700; color:var(--muted); text-align:center; padding:2px 0 6px; }
+  .blk { border-radius:8px; padding:5px 7px; font-size:11.5px; font-weight:700; color:#fff; display:flex; align-items:center; gap:6px; min-width:0; }
+  .blk span.nm { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .b1 { grid-column:1 / span 2; background:#3b82f6; } .b2 { grid-column:1 / span 3; background:#f97316; }
+  .b3 { grid-column:3 / span 3; background:#8b5cf6; } .b4 { grid-column:4 / span 2; background:#0d9488; }
+  .mark { background:#fff; color:#1f2937; border-radius:999px; padding:1px 6px; font-size:10.5px; display:inline-flex; gap:3px; align-items:center; flex:none; }
+  .mark.m-wait { color:#b45309; } .mark.m-ok { color:#047857; } .mark.m-no { color:#c81e1e; } .mark.m-crew { color:#4338ca; } .mark.m-un { color:#c2410c; }
+  .daycards { display:grid; gap:8px; margin-top:12px; }
+  .daycard { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:9px 11px; font-size:13px; }
+  .daycard b { display:block; }
+
+  /* phone */
+  .phones { display:flex; flex-wrap:wrap; gap:22px; align-items:flex-start; margin-top:12px; }
+  .phone { width:340px; max-width:100%; border:9px solid #05070d; border-radius:38px; overflow:hidden; background:var(--card); box-shadow:0 14px 34px rgba(10,16,40,.22); }
+  .ph-top { background:var(--nav); color:var(--nav-ink); padding:14px 16px; display:flex; align-items:center; gap:10px; }
+  .ph-logo { width:34px; height:34px; border-radius:9px; background:linear-gradient(135deg,#6d5efc,#e0468e); flex:none; }
+  .ph-top small { display:block; font-size:11px; opacity:.75; } .ph-top b { font-size:14px; }
+  .ph-body { padding:16px; min-height:430px; }
+  .ph-tabs { background:var(--nav); color:var(--nav-ink); display:grid; grid-template-columns:repeat(5,1fr); font-size:10px; white-space:nowrap; text-align:center; padding:8px 2px 10px; }
+  .ph-tabs div { opacity:.7; } .ph-tabs div.on { opacity:1; font-weight:700; } .ph-tabs .ic { font-size:18px; display:block; margin:0 auto 2px; }
+  .ph-tabs div.lock { opacity:.3; }
+  .badge { display:inline-block; font-size:11.5px; font-weight:700; border-radius:999px; padding:3px 10px; color:#fff; }
+  .bg-amber { background:#d97706; } .bg-blue { background:#2563eb; } .bg-green { background:#15803d; } .bg-red { background:#dc2626; }
+  .ph-h { font-size:19px; font-weight:800; line-height:1.2; margin:8px 0 6px; }
+  .ph-line { font-size:13.5px; color:var(--muted); margin:3px 0; display:flex; gap:7px; align-items:flex-start; }
+  .ph-box { border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin:12px 0; font-size:13px; background:var(--soft); }
+  .ph-box.ask { border-color:var(--amber-line); background:var(--amber-bg); color:var(--amber); font-weight:600; }
+  .btn { display:block; width:100%; font:inherit; font-weight:800; border-radius:13px; border:0; padding:14px; cursor:pointer; text-align:center; }
+  .btn.go { background:var(--go); color:#fff; font-size:16px; letter-spacing:.02em; }
+  .btn.out { background:transparent; border:1.5px solid var(--red-line); color:var(--stop); font-size:14px; margin-top:9px; padding:11px; }
+  .btn.pri { background:var(--pri); color:var(--pri-ink); }
+  .btn.quiet { background:transparent; border:1.5px solid var(--line); color:var(--ink); padding:11px; font-size:14px; }
+  .btn[disabled] { opacity:.45; cursor:not-allowed; }
+  .linkbtn { background:none; border:0; font:inherit; font-size:13.5px; color:var(--muted); text-decoration:underline; cursor:pointer; padding:10px 0 0; display:block; margin:0 auto; }
+  .locked { border:1px dashed var(--line); border-radius:12px; padding:9px 12px; font-size:12.5px; color:var(--muted); margin-top:12px; display:flex; gap:8px; align-items:center; }
+  textarea, select { width:100%; font:inherit; font-size:14px; color:var(--ink); background:var(--card); border:1px solid var(--line); border-radius:10px; padding:9px 10px; }
+  .result { border-radius:14px; padding:18px 14px; text-align:center; font-weight:700; margin-top:6px; }
+  .result.ok { background:var(--green-bg); color:var(--green); border:1px solid var(--green-line); }
+  .result.no { background:var(--red-bg); color:var(--red); border:1px solid var(--red-line); }
+  .result p { color:inherit; font-weight:500; font-size:13px; margin:4px 0 0; }
+  [data-ps] { display:none; } .phone[data-state=ask] [data-ps~=ask], .phone[data-state=reason] [data-ps~=reason], .phone[data-state=accepted] [data-ps~=accepted], .phone[data-state=declined] [data-ps~=declined], .phone[data-state=started] [data-ps~=started] { display:block; }
+  .side { flex:1 1 280px; min-width:0; }
+  .side ul { margin:0; padding-left:18px; color:var(--muted); } .side li { margin-bottom:6px; }
+
+  /* dialog + settings */
+  .two { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:16px; margin-top:12px; align-items:start; }
+  .dlg { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px; box-shadow:0 10px 28px rgba(10,16,40,.14); }
+  .dlg h3 { font-size:17px; display:flex; gap:8px; align-items:center; } .dlg h3 .ic { color:var(--amber); font-size:20px; }
+  .choice { display:flex; gap:10px; align-items:flex-start; border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin:8px 0; cursor:pointer; font-size:14px; }
+  .choice input { margin-top:4px; } .choice small { display:block; color:var(--muted); }
+  .fine { font-size:12px; color:var(--muted); margin:8px 0 0; }
+  .toast { display:none; margin-top:10px; padding:10px 12px; border-radius:10px; background:var(--green-bg); color:var(--green); border:1px solid var(--green-line); font-size:13px; font-weight:600; }
+  .toast.show { display:block; }
+  .set { display:flex; justify-content:space-between; gap:14px; align-items:flex-start; padding:12px 0; border-top:1px solid var(--line); font-size:14px; }
+  .set:first-of-type { border-top:0; } .set small { display:block; color:var(--muted); font-size:12.5px; }
+  .set select { width:auto; min-width:120px; }
+  .sw { flex:none; width:46px; height:27px; border-radius:999px; border:0; background:var(--line); position:relative; cursor:pointer; }
+  .sw::after { content:""; position:absolute; top:3px; left:3px; width:21px; height:21px; border-radius:50%; background:#fff; transition:left .15s; box-shadow:0 1px 3px rgba(0,0,0,.3); }
+  .sw[aria-checked=true] { background:var(--go); } .sw[aria-checked=true]::after { left:22px; }
+
+  /* messages */
+  .msgs { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:14px; margin-top:12px; }
+  .msg { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:12px 14px; }
+  .msg .k { font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin-bottom:8px; }
+  .bubble { background:var(--soft); border:1px solid var(--line); border-radius:16px 16px 16px 4px; padding:10px 12px; font-size:14px; color:var(--ink); }
+  .push { display:flex; gap:10px; align-items:flex-start; background:var(--soft); border:1px solid var(--line); border-radius:14px; padding:10px 12px; font-size:13.5px; }
+  .push .ph-logo { width:28px; height:28px; border-radius:7px; } .push b { display:block; }
+  .ctl .short { display:none; }
+  @media (max-width:520px) { h1 { font-size:22px; } .phone { margin:0 auto; } .ctl .lbl, .ctl .long { display:none; } .ctl .short { display:inline; } .ctl { gap:6px; font-size:12px; } .bar { gap:8px; } .seg button { padding:6px 9px; font-size:12.5px; } }
+  @media (prefers-reduced-motion: reduce) { .sw::after { transition:none; } }
+</style>
+</head>
+<body data-theme="light" data-lang="en" data-req="off">
+<main>
+  <p style="margin:0"><span class="tag opt">Design preview, nothing built</span></p>
+  <h1>Crew acceptance, optional per company</h1>
+  <p class="lead">Mock screens drawn by hand for a decision, December 12 2026. Every company, crew, customer, date and amount here is invented.</p>
+  <div class="note">
+    <p><strong>The idea.</strong> A company chooses whether its crews have to accept a job. It starts <strong>off</strong>: an assigned crew is treated as confirmed, which is how the app is actually used today.</p>
+    <p><strong>Off (default):</strong> the office sees "Assigned", never "Awaiting acceptance". The crew sees the job as upcoming and can start it. A crew can still say it cannot take a job.</p>
+    <p><strong>On (a company's choice):</strong> the crew has to tap Accept or Decline, gets reminders, and the office sees "No response" when the deadline passes.</p>
+    <p>Use the three switches below. They change every screen on this page.</p>
+  </div>
+
+  <div class="bar" role="group" aria-label="Preview controls">
+    <div class="ctl"><span class="long">Crews must accept jobs</span><span class="short">Must accept</span>
+      <span class="seg" role="group" aria-label="Crews must accept jobs"><button data-set="req:off">Off</button><button data-set="req:on">On</button></span></div>
+    <div class="ctl"><span class="lbl">Theme</span>
+      <span class="seg" role="group" aria-label="Theme"><button data-set="theme:light">Light</button><button data-set="theme:dark">Dark</button></span></div>
+    <div class="ctl"><span class="lbl">Language</span>
+      <span class="seg" role="group" aria-label="Language"><button data-set="lang:en">EN</button><button data-set="lang:es">ES</button></span></div>
+  </div>
+
+  <h2>1. Project Pipeline: what the office sees</h2>
+  <p><span class="tag all" data-when="off">Off: everyone, the default</span><span class="tag opt" data-when="on">On: only companies that ask for it</span></p>
+  <p data-when="off">An assigned crew reads <strong>Assigned</strong>. The Awaiting, Accepted and Declined counts are gone from the row. "Accepted" or "Declined" only appears on a job where a crew really tapped it.</p>
+  <p data-when="on">The response counts come back, plus a red <strong>No response</strong> for a crew that let the deadline pass. Each waiting job says when the answer is due.</p>
+
+  <div class="frame">
+    <div class="rowhead"><span data-t="crew_status">Crew status</span></div>
+    <div class="chips">
+      <span class="chip c-un"><i class="ic" data-ic="warn"></i><b>1</b> <span data-t="unassigned"></span></span>
+      <span class="chip c-crew"><i class="ic" data-ic="hat"></i><b>4</b> <span data-t="crew_assigned"></span></span>
+      <span class="chip c-emp"><i class="ic" data-ic="people"></i><b>1</b> <span data-t="employee_assigned"></span></span>
+      <span class="chip c-wait" data-when="on"><i class="ic" data-ic="clock"></i><b>1</b> <span data-t="awaiting_long"></span></span>
+      <span class="chip c-late" data-when="on"><i class="ic" data-ic="alert"></i><b>1</b> <span data-t="no_response"></span></span>
+      <span class="chip c-ok" data-when="on"><i class="ic" data-ic="check"></i><b>1</b> <span data-t="accepted_by_crew"></span></span>
+      <span class="chip c-no"><i class="ic" data-ic="x"></i><b>1</b> <span data-t="declined_by_crew"></span></span>
+    </div>
+    <div class="board">
+      <div class="col">
+        <h4><span class="n">02</span><span data-t="st_scheduled"></span></h4>
+        <div class="job">
+          <div class="who">Rosalind Kettering</div>
+          <span class="type" data-t="interior"></span><br>
+          <span class="pill p-crew" data-when="off"><i class="ic" data-ic="hat"></i>Harbor Ridge Coatings <small>· <span data-t="assigned"></span></small></span>
+          <span class="pill p-wait" data-when="on"><i class="ic" data-ic="clock"></i>Harbor Ridge Coatings <small>· <span data-t="awaiting"></span></small></span>
+          <div class="sub" data-when="on" data-t="due"></div>
+        </div>
+        <div class="job" style="border-left-color:#f97316">
+          <div class="who">Thaddeus Quillfeather</div>
+          <span class="type" data-t="exterior"></span><br>
+          <span class="pill p-crew" data-when="off"><i class="ic" data-ic="hat"></i>Blue Heron Painting <small>· <span data-t="assigned"></span></small></span>
+          <span class="pill p-no" data-when="on"><i class="ic" data-ic="alert"></i>Blue Heron Painting <small>· <span data-t="no_response"></span></small></span>
+          <div class="sub late" data-when="on" data-t="overdue"></div>
+        </div>
+        <div class="job" style="border-left-color:#0d9488">
+          <div class="who">Winifred Larkspur</div>
+          <span class="type" data-t="interior"></span><br>
+          <span class="pill p-no"><i class="ic" data-ic="x"></i><span data-t="declined_by"></span></span>
+          <span class="pill p-un"><i class="ic" data-ic="warn"></i><span data-t="unassigned"></span></span>
+        </div>
+      </div>
+      <div class="col">
+        <h4><span class="n">03</span><span data-t="st_started"></span></h4>
+        <div class="job" style="border-left-color:#8b5cf6">
+          <div class="who">Ignatius Thornbury</div>
+          <span class="type" data-t="cabinets"></span><br>
+          <span class="pill p-ok"><i class="ic" data-ic="check"></i>Copper Finch Finishes <small>· <span data-t="accepted"></span></small></span>
+          <div class="sub" data-t="accepted_note"></div>
+        </div>
+        <div class="job" style="border-left-color:#3b82f6">
+          <div class="who">Cordelia Ashgrove</div>
+          <span class="type" data-t="exterior"></span><br>
+          <span class="pill p-crew"><i class="ic" data-ic="brush"></i>Juniper Vale Painters <small>· <span data-t="in_progress"></span></small></span>
+        </div>
+        <div class="job" style="border-left-color:#64748b">
+          <div class="who">Barnaby Whitlock</div>
+          <span class="type" data-t="interior"></span><br>
+          <span class="pill p-emp"><i class="ic" data-ic="people"></i>Marisol Venn <small>· <span data-t="employee"></span></small></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="cap" data-when="off">For comparison, the build from this morning shows the first two crews as "Awaiting acceptance" forever, because nobody is ever asked to accept. Flip the first switch to On to see that wording, which is then true.</p>
+  <p class="cap" data-when="on">A crew that has an employee (not a subcontractor) never has an accept step. Employees are assigned or not, in both modes.</p>
+
+  <h2>2. Project Calendar</h2>
+  <p data-when="off">One plain crew mark per block. No clock, because nothing is being waited on.</p>
+  <p data-when="on">The mark carries the answer: a clock while waiting, a red alert once the deadline passes, a check when accepted.</p>
+  <div class="frame">
+    <div class="week">
+      <div class="d" data-t="mon"></div><div class="d" data-t="tue"></div><div class="d" data-t="wed"></div><div class="d" data-t="thu"></div><div class="d" data-t="fri"></div>
+      <div class="blk b1"><span class="mark m-crew" data-when="off"><i class="ic" data-ic="hat"></i>HR</span><span class="mark m-wait" data-when="on"><i class="ic" data-ic="clock"></i>HR</span><span class="nm">Kettering</span></div>
+      <div class="blk b2"><span class="mark m-crew" data-when="off"><i class="ic" data-ic="hat"></i>BH</span><span class="mark m-no" data-when="on"><i class="ic" data-ic="alert"></i>BH</span><span class="nm">Quillfeather</span></div>
+      <div class="blk b3"><span class="mark m-ok"><i class="ic" data-ic="check"></i>CF</span><span class="nm">Thornbury</span></div>
+      <div class="blk b4"><span class="mark m-un"><i class="ic" data-ic="warn"></i></span><span class="nm">Larkspur</span></div>
+    </div>
+    <div class="daycards">
+      <div class="daycard"><b>Kettering · <span data-t="interior"></span></b>
+        <span data-when="off">Harbor Ridge Coatings · <span data-t="assigned"></span></span>
+        <span data-when="on">Harbor Ridge Coatings · <span data-t="awaiting"></span> · <span data-t="due"></span></span></div>
+      <div class="daycard"><b>Quillfeather · <span data-t="exterior"></span></b>
+        <span data-when="off">Blue Heron Painting · <span data-t="assigned"></span></span>
+        <span data-when="on" style="color:var(--red);font-weight:600">Blue Heron Painting · <span data-t="no_response"></span> · <span data-t="overdue"></span></span></div>
+    </div>
+  </div>
+
+  <h2>3. The crew's phone</h2>
+  <p data-when="off"><span class="tag all">Off: everyone, the default</span> The job is simply on their schedule. The main button starts the job. A small link lets a crew say it cannot take it, with a reason, which takes them off the job and tells the office. Try the buttons.</p>
+  <p data-when="on"><span class="tag opt">On: only companies that ask for it</span> The job opens on an answer screen. Start, photos and the checklist stay locked until the crew accepts or declines. Declining needs a reason. Try the buttons.</p>
+  <div class="phones">
+    <div class="phone" id="phone" data-state="ask">
+      <div class="ph-top"><div class="ph-logo"></div><div><small>Sample Painting Co</small><b>Harbor Ridge Coatings</b></div></div>
+      <div class="ph-body">
+        <div data-ps="ask reason accepted started">
+          <div data-ps="ask reason"><span class="badge bg-blue" data-when="off" data-t="upcoming"></span><span class="badge bg-amber" data-when="on" data-t="answer_needed"></span></div>
+          <div data-ps="accepted"><span class="badge bg-blue" data-t="accepted"></span></div>
+          <div data-ps="started"><span class="badge bg-green" data-t="in_progress"></span></div>
+          <div class="ph-h">Rosalind Kettering</div>
+          <div class="ph-line"><i class="ic" data-ic="pin"></i>100 Invented Way, Testville</div>
+          <div class="ph-line"><i class="ic" data-ic="cal"></i><span data-t="dates"></span></div>
+          <div class="ph-line"><i class="ic" data-ic="people"></i><span data-t="scope_line"></span></div>
+          <div class="ph-line"><i class="ic" data-ic="dollar"></i><span data-t="pay_line"></span></div>
+        </div>
+
+        <div data-ps="ask">
+          <div data-when="on">
+            <div class="ph-box ask"><span data-t="ask_box"></span></div>
+            <button class="btn go" data-go="accepted" data-t="accept_job"></button>
+            <button class="btn out" data-go="reason" data-t="decline_job"></button>
+            <div class="locked"><i class="ic" data-ic="lock"></i><span data-t="locked"></span></div>
+          </div>
+          <div data-when="off">
+            <div class="ph-box"><span data-t="off_box"></span></div>
+            <button class="btn go" data-go="started" data-t="start_project"></button>
+            <button class="linkbtn" data-go="reason" data-t="cant_take"></button>
+          </div>
+        </div>
+
+        <div data-ps="reason">
+          <div class="ph-box">
+            <h3 data-t="reason_title"></h3>
+            <p style="font-size:13px" data-t="reason_help"></p>
+            <textarea id="reason" rows="3" aria-label="Reason"></textarea>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
+              <button class="btn quiet" data-go="ask" data-t="go_back"></button>
+              <button class="btn" id="confirmDecline" style="background:var(--stop);color:#fff;padding:11px;font-size:14px" disabled data-go="declined" data-t="confirm_decline"></button>
+            </div>
+          </div>
+        </div>
+
+        <div data-ps="accepted">
+          <div class="result ok" style="margin:12px 0"><span data-t="accepted_title"></span><p data-t="accepted_help"></p></div>
+          <button class="btn go" data-go="started" data-t="start_project"></button>
+        </div>
+        <div data-ps="started">
+          <div class="result ok" style="margin-top:12px"><span data-t="started_title"></span><p data-t="started_help"></p></div>
+        </div>
+        <div data-ps="declined">
+          <div class="result no"><span data-t="declined_title"></span><p data-t="declined_help"></p></div>
+        </div>
+        <button class="linkbtn" data-go="ask" data-ps="accepted started declined" data-t="reset"></button>
+      </div>
+      <div class="ph-tabs">
+        <div><i class="ic" data-ic="home"></i><span data-t="tab_home"></span></div>
+        <div><i class="ic" data-ic="cal"></i><span data-t="tab_schedule"></span></div>
+        <div class="on"><i class="ic" data-ic="case"></i><span data-t="tab_wo"></span></div>
+        <div><i class="ic" data-ic="dollar"></i><span data-t="tab_pay"></span></div>
+        <div><i class="ic" data-ic="user"></i><span data-t="tab_profile"></span></div>
+      </div>
+    </div>
+    <div class="side">
+      <div class="note" data-when="off">
+        <h3>Off: what changes for the crew</h3>
+        <ul>
+          <li>The amber "Action needed" label on a new job becomes a blue "Upcoming".</li>
+          <li>START PROJECT is the main button. It already works without accepting first.</li>
+          <li>"Can't take this job?" is the old Reject, made quiet. A reason is still required.</li>
+          <li>The assignment text stops saying "accept".</li>
+        </ul>
+      </div>
+      <div class="note" data-when="on">
+        <h3>On: what changes for the crew</h3>
+        <ul>
+          <li>Accept and Decline sit at the top of the job, not under the whole scope and checklist.</li>
+          <li>The job details stay readable so they can decide. Everything they could do on the job is locked.</li>
+          <li>The server refuses a start on an unanswered job, so the lock cannot be skipped.</li>
+          <li>Jobs sent before the company turned this on are never locked.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h2>4. Only when it is on: the office side</h2>
+  <p><span class="tag opt">Opt-in</span> None of this exists for a company that leaves the setting off. <span data-when="off"><strong>The switch above is Off, so a company like this would never see these.</strong> They are shown here so the pieces can be picked.</span></p>
+  <div class="two">
+    <div class="dlg">
+      <h3><i class="ic" data-ic="alert"></i><span data-t="dlg_title"></span></h3>
+      <p data-t="dlg_body"></p>
+      <label class="choice"><input type="radio" name="how" value="behalf" checked><span><b data-t="dlg_o1"></b><small data-t="dlg_o1s"></small></span></label>
+      <label class="choice"><input type="radio" name="how" value="anyway"><span><b data-t="dlg_o2"></b><small data-t="dlg_o2s"></small></span></label>
+      <textarea id="why" rows="2" aria-label="Reason"></textarea>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
+        <button class="btn quiet" data-t="cancel"></button>
+        <button class="btn pri" id="confirmStart" style="padding:11px;font-size:14px" disabled data-t="dlg_confirm"></button>
+      </div>
+      <p class="fine" data-t="dlg_fine"></p>
+      <div class="toast" id="startToast" data-t="dlg_toast"></div>
+    </div>
+
+    <div class="dlg">
+      <h3 style="display:block" data-t="set_title"></h3>
+      <div class="set">
+        <span><b data-t="set_main"></b><small data-t="set_main_s"></small></span>
+        <button class="sw" id="setSwitch" role="switch" aria-checked="false" aria-label="Crews must accept or decline each job"></button>
+      </div>
+      <div data-when="on">
+        <div class="set"><span><b data-t="set_deadline"></b><small data-t="set_deadline_s"></small></span>
+          <select aria-label="Answer deadline"><option>12 h</option><option selected>24 h</option><option>48 h</option></select></div>
+        <div class="set"><span><b data-t="set_remind"></b><small data-t="set_remind_s"></small></span>
+          <button class="sw" role="switch" aria-checked="true" aria-label="Remind the crew" data-toggle></button></div>
+        <div class="set"><span><b data-t="set_office"></b><small data-t="set_office_s"></small></span>
+          <button class="sw" role="switch" aria-checked="true" aria-label="Tell the office" data-toggle></button></div>
+        <div class="set"><span><b data-t="set_gate"></b><small data-t="set_gate_s"></small></span>
+          <select aria-label="Starting before the crew answers"><option data-t="gate_warn"></option><option data-t="gate_block"></option><option data-t="gate_allow"></option></select></div>
+        <div class="set"><span><b data-t="set_after"></b><small data-t="set_after_s"></small></span>
+          <select aria-label="After the deadline"><option data-t="after_keep"></option><option data-t="after_release"></option></select></div>
+      </div>
+      <p class="fine" data-when="off" data-t="set_off_fine"></p>
+      <p class="fine" data-when="on" data-t="set_on_fine"></p>
+    </div>
+  </div>
+
+  <h2>5. The words the crew and the office get</h2>
+  <p>Short and friendly. Nothing goes out between 9 PM and 8 AM in the company's time zone; a reminder that falls overnight waits for the morning.</p>
+  <div class="msgs">
+    <div class="msg" data-when="off"><div class="k">Text when a crew is put on a job (Off)</div><div class="bubble" data-t="m_assign_off"></div></div>
+    <div class="msg" data-when="on"><div class="k">Text when a crew is put on a job (On)</div><div class="bubble" data-t="m_assign_on"></div></div>
+    <div class="msg" data-when="on"><div class="k">Reminder 1, after 4 working hours</div><div class="bubble" data-t="m_r1"></div></div>
+    <div class="msg" data-when="on"><div class="k">Last reminder, 2 working hours before the deadline</div><div class="bubble" data-t="m_r2"></div></div>
+    <div class="msg" data-when="on"><div class="k">Phone notification to the crew</div><div class="push"><div class="ph-logo"></div><div><b data-t="m_push_t"></b><span data-t="m_push_b"></span></div></div></div>
+    <div class="msg" data-when="on"><div class="k">To the office at the deadline</div><div class="push"><div class="ph-logo"></div><div><b data-t="m_office_t"></b><span data-t="m_office_b"></span></div></div></div>
+  </div>
+  <p class="cap" data-when="off">With the setting off there are no reminders at all: nothing is being waited on.</p>
+
+  <p class="cap" style="margin-top:36px">Design preview only. No real customer, crew, price or message appears on this page, and nothing shown here has been built or sent.</p>
+</main>
+
+<script>
+var ICONS = {
+  warn:'<path d="M12 3 2.5 20h19L12 3z"/><path d="M12 10v4M12 17.2v.3"/>',
+  alert:'<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.3v.3"/>',
+  hat:'<path d="M3 17h18M5 17v-2a7 7 0 0 1 14 0v2M10 8.3V6h4v2.3M2 20h20"/>',
+  people:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5.2a3.2 3.2 0 0 1 0 5.8M18 14.5c1.8.8 3 2.6 3 5.5"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  check:'<circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.7 2.7L16 9.8"/>',
+  x:'<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/>',
+  brush:'<path d="M4 20c2.5 0 4-1.5 4-4l8.5-8.5a2.1 2.1 0 0 0-3-3L5 13c-2.5 0-3 3-1 7z"/>',
+  pin:'<path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  dollar:'<path d="M12 3v18M16.5 7.5c-.8-1.3-2.4-2-4.5-2-2.6 0-4.3 1.2-4.3 3.1 0 4.4 9.1 2 9.1 6.6 0 2-1.9 3.3-4.8 3.3-2.3 0-4.1-.8-5-2.3"/>',
+  lock:'<rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  home:'<path d="M4 11.5 12 4l8 7.5V20h-5.5v-5.5h-5V20H4z"/>',
+  case:'<rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V5h6v2.5M9 7.5v12M15 7.5v12"/>',
+  user:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20.5c0-3.6 3.1-6.5 7-6.5s7 2.9 7 6.5"/>'
+};
+var T = {
+  crew_status:['Crew status','Estado de cuadrillas'],
+  unassigned:['Unassigned','Sin asignar'],
+  crew_assigned:['Crew assigned','Cuadrilla asignada'],
+  employee_assigned:['Employee assigned','Empleado asignado'],
+  awaiting_long:['Awaiting crew acceptance','Esperando aceptación de la cuadrilla'],
+  no_response:['No response','Sin respuesta'],
+  accepted_by_crew:['Accepted by crew','Aceptado por la cuadrilla'],
+  declined_by_crew:['Declined by crew','Rechazado por la cuadrilla'],
+  assigned:['Assigned','Asignada'],
+  awaiting:['Awaiting acceptance','Esperando aceptación'],
+  accepted:['Accepted','Aceptó'],
+  in_progress:['In progress','En curso'],
+  employee:['Employee','Empleado'],
+  declined_by:['Declined by Tidewater Pro Painters','Rechazado por Tidewater Pro Painters'],
+  accepted_note:['The crew tapped Accept on Dec 10','La cuadrilla tocó Aceptar el 10 dic'],
+  due:['answer due Mon 2:00 PM','respuesta antes del lun 2:00 PM'],
+  overdue:['sent 26 working hours ago, past the deadline','enviado hace 26 horas hábiles, plazo vencido'],
+  st_scheduled:['Project Scheduled','Proyecto programado'],
+  st_started:['Project Started','Proyecto iniciado'],
+  interior:['Interior Painting','Pintura interior'],
+  exterior:['Exterior Painting','Pintura exterior'],
+  cabinets:['Cabinet Refinishing','Renovación de gabinetes'],
+  mon:['Mon 14','Lun 14'], tue:['Tue 15','Mar 15'], wed:['Wed 16','Mié 16'], thu:['Thu 17','Jue 17'], fri:['Fri 18','Vie 18'],
+  upcoming:['Upcoming','Próxima'],
+  answer_needed:['Answer needed','Falta su respuesta'],
+  dates:['Mon, Dec 14 to Tue, Dec 15','Lun 14 dic a mar 15 dic'],
+  scope_line:['Interior, crew of 3, about 2 days','Interior, cuadrilla de 3, unos 2 días'],
+  pay_line:['Your pay for this job: $1,850.00 (invented)','Su pago por este trabajo: $1,850.00 (inventado)'],
+  ask_box:['Sample Painting Co needs a yes or no on this job by Mon 2:00 PM.','Sample Painting Co necesita un sí o un no para este trabajo antes del lun 2:00 PM.'],
+  off_box:['You are on this job. It is on your schedule.','Usted está en este trabajo. Ya aparece en su horario.'],
+  accept_job:['ACCEPT JOB','ACEPTAR TRABAJO'],
+  decline_job:['Decline job','Rechazar trabajo'],
+  start_project:['START PROJECT','INICIAR PROYECTO'],
+  cant_take:["Can't take this job?",'¿No puede tomar este trabajo?'],
+  locked:['Start, photos and checklist open once you answer.','Iniciar, fotos y lista se abren cuando responda.'],
+  reason_title:['Why can\'t you take it?','¿Por qué no puede tomarlo?'],
+  reason_help:['The office sees this and puts another crew on the job. This takes it off your schedule.','La oficina verá esto y asignará otra cuadrilla. El trabajo sale de su horario.'],
+  go_back:['Go back','Volver'],
+  confirm_decline:['Decline job','Rechazar trabajo'],
+  accepted_title:['Job accepted','Trabajo aceptado'],
+  accepted_help:['The office has been told. See you Monday.','Ya avisamos a la oficina. Nos vemos el lunes.'],
+  started_title:['Project started','Proyecto iniciado'],
+  started_help:['Rooms, photos and the checklist are open.','Las áreas, las fotos y la lista están abiertas.'],
+  declined_title:['Job declined','Trabajo rechazado'],
+  declined_help:['We let the office know. They will put another crew on it.','Ya avisamos a la oficina. Asignarán otra cuadrilla.'],
+  reset:['Show the first screen again','Volver a la primera pantalla'],
+  tab_home:['Home','Inicio'], tab_schedule:['Schedule','Horario'], tab_wo:['Work Orders','Órdenes'], tab_pay:['Pay','Pagos'], tab_profile:['Profile','Perfil'],
+  dlg_title:['This crew has not accepted yet','Esta cuadrilla aún no ha aceptado'],
+  dlg_body:['Harbor Ridge Coatings was sent the Kettering job on Friday and has not answered. What happened?','Harbor Ridge Coatings recibió el trabajo de Kettering el viernes y no ha respondido. ¿Qué pasó?'],
+  dlg_o1:['They said yes. Accept it for them','Dijeron que sí. Aceptar por ellos'],
+  dlg_o1s:['Marks the job accepted and shows it was the office, not the crew.','Marca el trabajo como aceptado e indica que fue la oficina, no la cuadrilla.'],
+  dlg_o2:['Start anyway, without an answer','Iniciar de todos modos, sin respuesta'],
+  dlg_o2s:['The job starts. The crew still shows "No response".','El trabajo inicia. La cuadrilla sigue en "Sin respuesta".'],
+  cancel:['Cancel','Cancelar'],
+  dlg_confirm:['Confirm','Confirmar'],
+  dlg_fine:['A short reason is required (for example "confirmed by phone"). It is saved with your name and the time. Admins can do this; other roles need an override code.','Se requiere un motivo breve (por ejemplo "confirmado por teléfono"). Se guarda con su nombre y la hora. Los administradores pueden hacerlo; otros roles necesitan un código de autorización.'],
+  dlg_toast:['Saved to the override log with your name, the time and the reason.','Guardado en el registro de autorizaciones con su nombre, la hora y el motivo.'],
+  set_title:['Settings: Crew acceptance','Ajustes: Aceptación de cuadrillas'],
+  set_main:['Crews must accept or decline each job','Las cuadrillas deben aceptar o rechazar cada trabajo'],
+  set_main_s:['Off: a crew you assign is treated as confirmed.','Apagado: la cuadrilla que usted asigna se considera confirmada.'],
+  set_deadline:['Answer deadline','Plazo para responder'],
+  set_deadline_s:['Counted in your working hours only.','Solo cuenta sus horas de trabajo.'],
+  set_remind:['Remind the crew until they answer','Recordar a la cuadrilla hasta que responda'],
+  set_remind_s:['Up to 2 reminders by text and phone notification. Never overnight.','Hasta 2 recordatorios por mensaje y notificación. Nunca de noche.'],
+  set_office:['Tell the office when the deadline passes','Avisar a la oficina cuando venza el plazo'],
+  set_office_s:['Admins and the project manager on the job.','Administradores y el gerente del proyecto.'],
+  set_gate:['Starting a job before the crew answers','Iniciar un trabajo antes de que la cuadrilla responda'],
+  set_gate_s:['Applies to every way a job can be started.','Se aplica a todas las formas de iniciar un trabajo.'],
+  gate_warn:['Ask for a reason','Pedir un motivo'], gate_block:['Admins only','Solo administradores'], gate_allow:['Allow','Permitir'],
+  set_after:['After the deadline','Después del plazo'],
+  set_after_s:['Keeping the crew is the safe choice.','Mantener a la cuadrilla es la opción segura.'],
+  after_keep:['Keep the crew, flag it','Mantener y marcar'], after_release:['Take the crew off','Quitar la cuadrilla'],
+  set_off_fine:['With this off there is nothing else to set. Flip it to see the rest.','Con esto apagado no hay nada más que configurar. Enciéndalo para ver el resto.'],
+  set_on_fine:['Only jobs sent after you turn this on are held to it. Jobs already out are left alone.','Solo aplica a los trabajos enviados después de encenderlo. Los ya enviados no cambian.'],
+  m_assign_off:['Hey Marco, Sample Painting Co put you on a new job: interior painting, Mon Dec 14 to Tue Dec 15 in Testville. Details and your schedule: (link)','Hola Marco, Sample Painting Co te asignó un trabajo nuevo: pintura interior, lun 14 dic a mar 15 dic en Testville. Detalles y tu horario: (enlace)'],
+  m_assign_on:['Hey Marco, Sample Painting Co has a job for you: interior painting, Mon Dec 14 to Tue Dec 15 in Testville. Tap to accept or decline: (link)','Hola Marco, Sample Painting Co tiene un trabajo para ti: pintura interior, lun 14 dic a mar 15 dic en Testville. Toca para aceptar o rechazar: (enlace)'],
+  m_r1:['Hey Marco, quick reminder. We still need a yes or no on the Dec 14 job in Testville. Takes 10 seconds: (link)','Hola Marco, un recordatorio rápido. Todavía necesitamos un sí o un no para el trabajo del 14 dic en Testville. Toma 10 segundos: (enlace)'],
+  m_r2:['Marco, last call on the Dec 14 job in Testville. Please accept or decline by 2:00 PM so we can plan the week: (link)','Marco, último aviso para el trabajo del 14 dic en Testville. Por favor acepta o rechaza antes de las 2:00 PM para poder planear la semana: (enlace)'],
+  m_push_t:['Job waiting on you','Un trabajo espera tu respuesta'],
+  m_push_b:['Interior painting, starts Mon Dec 14. Tap to accept or decline.','Pintura interior, empieza el lun 14 dic. Toca para aceptar o rechazar.'],
+  m_office_t:['No answer from Harbor Ridge Coatings','Harbor Ridge Coatings no ha respondido'],
+  m_office_b:['Kettering job, starts Mon Dec 14. Open it to call them, accept for them, or pick another crew.','Trabajo de Kettering, empieza el lun 14 dic. Ábralo para llamarlos, aceptar por ellos o elegir otra cuadrilla.']
+};
+var body = document.body;
+function paint() {
+  var i = body.dataset.lang === 'es' ? 1 : 0;
+  document.documentElement.lang = i ? 'es' : 'en';
+  document.querySelectorAll('[data-t]').forEach(function (el) {
+    var v = T[el.dataset.t];
+    if (v) el.textContent = v[i];
+  });
+  document.querySelectorAll('[data-set]').forEach(function (b) {
+    var p = b.dataset.set.split(':');
+    b.setAttribute('aria-pressed', String(body.dataset[p[0]] === p[1]));
+  });
+  var sw = document.getElementById('setSwitch');
+  sw.setAttribute('aria-checked', String(body.dataset.req === 'on'));
+  var area = document.getElementById('reason');
+  area.placeholder = i ? 'Motivo (obligatorio)' : 'Reason (required)';
+  document.getElementById('why').placeholder = i ? 'Motivo (obligatorio)' : 'Reason (required)';
+}
+function setPhone(state) {
+  var phone = document.getElementById('phone');
+  phone.dataset.state = state;
+  if (state === 'ask') {
+    document.getElementById('reason').value = '';
+    document.getElementById('confirmDecline').disabled = true;
+  }
+}
+document.querySelectorAll('[data-ic]').forEach(function (el) {
+  el.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[el.dataset.ic] + '</svg>';
+});
+document.addEventListener('click', function (e) {
+  var set = e.target.closest('[data-set]');
+  if (set) {
+    var p = set.dataset.set.split(':');
+    body.dataset[p[0]] = p[1];
+    if (p[0] === 'req') setPhone('ask');
+    paint();
+    return;
+  }
+  var go = e.target.closest('[data-go]');
+  if (go && !go.disabled) { setPhone(go.dataset.go); return; }
+  var tg = e.target.closest('[data-toggle]');
+  if (tg) { tg.setAttribute('aria-checked', String(tg.getAttribute('aria-checked') !== 'true')); return; }
+  if (e.target.id === 'setSwitch') {
+    body.dataset.req = body.dataset.req === 'on' ? 'off' : 'on';
+    setPhone('ask');
+    paint();
+    return;
+  }
+  if (e.target.id === 'confirmStart' && !e.target.disabled) {
+    document.getElementById('startToast').classList.add('show');
+  }
+});
+document.getElementById('reason').addEventListener('input', function (e) {
+  document.getElementById('confirmDecline').disabled = !e.target.value.trim();
+});
+document.getElementById('why').addEventListener('input', function (e) {
+  document.getElementById('confirmStart').disabled = !e.target.value.trim();
+  document.getElementById('startToast').classList.remove('show');
+});
+if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) body.dataset.theme = 'dark';
+var q = new URLSearchParams(location.search);
+['theme', 'lang', 'req'].forEach(function (k) { if (q.get(k)) body.dataset[k] = q.get(k); });
+if (q.get('state')) setPhone(q.get('state'));
+paint();
+</script>
+</body>
+</html>
