@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>SnapCoat on iPhone Duo: concept preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --display:'Bricolage Grotesque','DM Sans',system-ui,sans-serif;
+    --text:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+    --ground:#eef1f7; --ground2:#e2e7f2; --ink:#0b1220; --ink2:#3a465e; --ink3:#566279; --sys:#d5dbe8;
+    --brand:#1f6df6; --brand-ink:#0d4fcf; --brand-soft:rgb(31 109 246 / .1); --on-brand:#ffffff;
+    --good:#0f7a41; --good-soft:rgb(15 122 65 / .12); --warn:#8a4b00; --warn-soft:rgb(196 120 0 / .14);
+    --card:rgb(255 255 255 / .78); --card-solid:#ffffff; --rim:rgb(255 255 255 / .7); --hair:rgb(11 18 32 / .09);
+    --shadow:0 10px 30px rgb(22 38 84 / .13), 0 2px 6px rgb(22 38 84 / .07);
+    --shadow-soft:0 6px 18px rgb(22 38 84 / .07);
+    --accent:linear-gradient(120deg,#2f7bf7,#7b5cfa 55%,#d946a8);
+    --solid:linear-gradient(150deg,#5598ff,#1e5be4);
+    --wash:radial-gradient(120% 60% at 0% 0%, rgb(47 123 247 / .16), transparent 60%), radial-gradient(90% 50% at 100% 12%, rgb(123 92 250 / .13), transparent 62%), radial-gradient(80% 50% at 60% 100%, rgb(217 70 168 / .08), transparent 60%);
+    --frame:linear-gradient(145deg,#d9dce3,#9da3ae 45%,#c9cdd5);
+    --ease:cubic-bezier(.22,1,.36,1);
+    --fold:720ms;
+  }
+  [data-theme=dark] {
+    --ground:#070b16; --ground2:#0b1226; --ink:#f3f6ff; --ink2:#c0c9df; --ink3:#9aa6c2; --sys:#02040a;
+    --brand:#4e90ff; --brand-ink:#9cc0ff; --brand-soft:rgb(78 144 255 / .16); --on-brand:#06102a;
+    --good:#5be08e; --good-soft:rgb(91 224 142 / .14); --warn:#ffc561; --warn-soft:rgb(255 197 97 / .14);
+    --card:rgb(28 37 66 / .66); --card-solid:#141c33; --rim:rgb(255 255 255 / .1); --hair:rgb(243 246 255 / .1);
+    --shadow:0 12px 34px rgb(0 0 0 / .46), 0 2px 6px rgb(0 0 0 / .3);
+    --shadow-soft:0 6px 18px rgb(0 0 0 / .28);
+    --solid:linear-gradient(150deg,#6ea6ff,#3d7bf2);
+    --wash:radial-gradient(120% 60% at 0% 0%, rgb(47 123 247 / .26), transparent 60%), radial-gradient(90% 50% at 100% 12%, rgb(123 92 250 / .2), transparent 62%), radial-gradient(80% 50% at 60% 100%, rgb(217 70 168 / .12), transparent 60%);
+    --frame:linear-gradient(145deg,#565b66,#23262d 45%,#4a4f59);
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--ground); color:var(--ink); font-family:var(--text); font-size:16px; line-height:1.5; }
+  main { max-width:1120px; margin:0 auto; padding:22px 14px 90px; overflow-x:clip; }
+  h1 { font-family:var(--display); font-size:clamp(26px,4.4vw,38px); line-height:1.1; letter-spacing:-.02em; margin:10px 0 10px; }
+  h2 { font-family:var(--display); font-size:22px; letter-spacing:-.01em; margin:46px 0 8px; }
+  p { margin:0 0 10px; color:var(--ink2); }
+  .lead { color:var(--ink); font-size:17px; max-width:62ch; }
+  .tag { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; padding:4px 10px; border-radius:999px; background:var(--warn-soft); color:var(--warn); }
+  button { font:inherit; color:inherit; }
+  button:focus-visible, input:focus-visible { outline:3px solid var(--brand); outline-offset:2px; }
+
+  .bar { position:sticky; top:0; z-index:30; background:var(--ground); padding:10px 0; border-bottom:1px solid var(--hair); display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; margin-top:14px; }
+  .seg { display:inline-flex; flex-wrap:wrap; border:1px solid var(--hair); border-radius:22px; overflow:hidden; background:var(--card-solid); }
+  .seg button { font-size:13px; font-weight:700; border:0; background:transparent; color:var(--ink3); padding:8px 12px; cursor:pointer; min-height:40px; }
+  .seg button[aria-pressed=true] { background:var(--brand); color:var(--on-brand); }
+  .foldbtn { margin-left:auto; border:0; border-radius:999px; background:var(--solid); color:#fff; font-weight:700; font-size:15px; padding:10px 20px; min-height:44px; cursor:pointer; box-shadow:var(--shadow-soft); display:inline-flex; align-items:center; gap:8px; }
+  .foldbtn svg { width:18px; height:18px; }
+  .foldbtn[hidden], .seg[hidden] { display:none; }
+
+  /* ---------- stage and device ---------- */
+  .stage { margin-top:18px; display:flex; gap:22px; align-items:flex-start; justify-content:center; }
+  .stage[data-view=both] { flex-wrap:wrap; }
+  .slot { position:relative; min-width:0; }
+  .slot-label { font-size:13px; font-weight:600; color:var(--ink3); text-align:center; margin-bottom:8px; min-height:40px; }
+  .slot-label b { color:var(--ink); font-weight:700; }
+  .slot-box { position:relative; transition:height var(--fold) var(--ease); }
+  .duo { position:absolute; top:0; left:50%; transform-origin:top center; padding:12px; border-radius:58px; background:var(--frame);
+    box-shadow:0 30px 60px rgb(10 20 50 / .28), 0 8px 18px rgb(10 20 50 / .16), inset 0 0 0 1.5px rgb(255 255 255 / .35);
+    transition:width var(--fold) var(--ease), height var(--fold) var(--ease), transform var(--fold) var(--ease), box-shadow var(--fold) var(--ease); }
+  .duo[data-closed=true] { box-shadow:10px 34px 60px rgb(10 20 50 / .34), 0 8px 18px rgb(10 20 50 / .18), inset 0 0 0 1.5px rgb(255 255 255 / .35), inset 7px 0 0 rgb(0 0 0 / .22); }
+  .screen { position:relative; width:100%; height:100%; border-radius:46px; overflow:hidden; background:var(--sys); color:var(--ink3); }
+  .vp { position:absolute; overflow:hidden; background:var(--ground); color:var(--ink); font-size:15px; line-height:1.4; isolation:isolate; }
+  .vp::before { content:''; position:absolute; inset:0; background:var(--wash); z-index:-1; }
+  .vp, .pane, .chrome { transition:left var(--fold) var(--ease), top var(--fold) var(--ease), width var(--fold) var(--ease), height var(--fold) var(--ease), opacity 400ms ease; }
+  .chrome { position:absolute; overflow:hidden; font-size:11px; font-weight:700; }
+  .strip { display:flex; flex-direction:column; align-items:center; gap:10px; padding-top:16px; }
+  .island { width:22px; height:66px; border-radius:12px; background:#05070c; flex:none; box-shadow:0 0 0 1px rgb(255 255 255 / .14); }
+  .island.h { width:78px; height:22px; }
+  .batt { width:22px; height:10px; border:1.5px solid var(--ink3); border-radius:3px; position:relative; }
+  .batt::after { content:''; position:absolute; inset:1px 6px 1px 1px; background:var(--good); border-radius:1px; }
+  .dotbtn { width:38px; height:38px; border-radius:50%; background:var(--hair); margin-top:4px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; padding:0 30px; }
+  .botbar { display:grid; place-items:center; }
+  .botbar span { display:block; width:58%; max-width:300px; height:34px; border-radius:999px; background:var(--hair); line-height:34px; text-align:center; font-size:12px; }
+  .other { display:grid; place-items:center; text-align:center; background:repeating-linear-gradient(135deg, var(--hair) 0 12px, transparent 12px 24px); font-size:13px; }
+  .foldfx { position:absolute; inset:0; pointer-events:none; z-index:8; opacity:0; transition:opacity 500ms ease; }
+  .foldfx[data-fold=v] { opacity:1; background:linear-gradient(90deg, rgb(0 0 0 / 0) 0, rgb(0 0 0 / .02) 40%, rgb(0 0 0 / .2) calc(50% - 1px), rgb(255 255 255 / .14) calc(50% + 1px), rgb(0 0 0 / .02) 58%, rgb(0 0 0 / 0) 100%); }
+  .foldfx[data-fold=h] { opacity:1; background:linear-gradient(180deg, rgb(0 0 0 / 0) 0, rgb(0 0 0 / .02) 42%, rgb(0 0 0 / .2) calc(50% - 1px), rgb(255 255 255 / .14) calc(50% + 1px), rgb(0 0 0 / .05) 58%, rgb(0 0 0 / .04) 100%); }
+  .foldfx.flash { animation:crease 800ms ease; }
+  @keyframes crease { 0% { box-shadow:inset 0 0 0 0 rgb(31 109 246 / 0); } 40% { box-shadow:inset 0 0 60px 0 rgb(31 109 246 / .28); } 100% { box-shadow:inset 0 0 0 0 rgb(31 109 246 / 0); } }
+
+  .pane { position:absolute; display:flex; flex-direction:column; min-width:0; overflow:hidden; }
+  .pane[data-edge=l] { border-left:1px solid var(--hair); }
+  .pane[data-edge=t] { border-top:1px solid var(--hair); }
+  .pane-head { flex:none; padding:14px 14px 8px; display:flex; align-items:center; gap:9px; min-height:58px; }
+  .pane-head h3 { font-family:var(--display); font-size:20px; line-height:1.1; letter-spacing:-.01em; margin:0; flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .pane-head small { display:block; font-family:var(--text); font-size:12.5px; font-weight:600; color:var(--ink3); letter-spacing:0; margin-top:2px; overflow:hidden; text-overflow:ellipsis; }
+  .pane-body { flex:1; min-height:0; overflow-y:auto; padding:2px 12px 14px; scrollbar-width:none; }
+  .pane-body::-webkit-scrollbar { display:none; }
+  .pane-body:first-child { padding-top:12px; }
+  .dock { flex:none; display:flex; align-items:center; gap:10px; padding:9px 12px 11px; border-top:1px solid var(--hair); background:var(--card); }
+
+  /* ---------- shared app bits ---------- */
+  .card { background:var(--card); border:1px solid var(--rim); border-radius:18px; box-shadow:var(--shadow-soft); padding:12px 14px; }
+  .card + .card, .row + .row { margin-top:9px; }
+  .row { width:100%; text-align:left; display:flex; gap:12px; align-items:flex-start; cursor:pointer; border:1px solid var(--rim); background:var(--card); border-radius:18px; box-shadow:var(--shadow-soft); padding:12px 14px; min-height:48px; }
+  .row[aria-current=true] { border-color:var(--brand); box-shadow:0 0 0 2px var(--brand-soft), var(--shadow-soft); }
+  .grow { flex:1; min-width:0; }
+  .t { font-weight:700; font-size:15.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .s { font-size:13px; color:var(--ink3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .chip { display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:700; padding:3px 9px; border-radius:999px; background:var(--brand-soft); color:var(--brand-ink); white-space:nowrap; }
+  .chip.good { background:var(--good-soft); color:var(--good); }
+  .chip.warn { background:var(--warn-soft); color:var(--warn); }
+  .chip.mute { background:var(--hair); color:var(--ink2); }
+  .btn { border:0; border-radius:14px; background:var(--solid); color:#fff; font-weight:700; font-size:14.5px; padding:0 16px; min-height:44px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:7px; white-space:nowrap; }
+  .btn.ghost { background:var(--card); color:var(--brand-ink); border:1px solid var(--hair); }
+  .btn.sm { min-height:38px; font-size:13.5px; border-radius:12px; padding:0 12px; }
+  .btn svg { width:17px; height:17px; }
+  .iconbtn { width:40px; height:40px; flex:none; border-radius:12px; border:1px solid var(--hair); background:var(--card); display:grid; place-items:center; cursor:pointer; color:var(--ink2); }
+  .iconbtn svg { width:19px; height:19px; }
+  .label { font-size:11.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--ink3); margin:14px 2px 7px; }
+  .label:first-child { margin-top:2px; }
+  .hint { display:flex; gap:8px; align-items:center; font-size:12.5px; font-weight:600; color:var(--brand-ink); background:var(--brand-soft); border-radius:12px; padding:8px 11px; margin-bottom:10px; }
+  .hint svg { width:16px; height:16px; flex:none; }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:0 14px; align-items:start; }
+  .total { flex:1; min-width:0; } .total span { display:block; font-size:11.5px; font-weight:700; color:var(--ink3); } .total b { font-family:var(--display); font-size:21px; }
+
+  /* appointments */
+  .week { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; margin-bottom:10px; }
+  .week.col { grid-template-columns:1fr; gap:5px; margin:0; }
+  .wd { border:0; background:transparent; border-radius:14px; padding:6px 0 7px; text-align:center; cursor:pointer; min-height:54px; }
+  .wd span { display:block; font-size:11px; font-weight:700; color:var(--ink3); }
+  .wd b { display:block; font-size:16px; margin-top:2px; }
+  .week.col .wd { display:flex; align-items:center; gap:8px; min-height:44px; padding:0 12px; text-align:left; }
+  .week.col .wd b { margin:0; }
+  .wd[aria-pressed=true] { background:var(--solid); color:#fff; box-shadow:var(--shadow-soft); }
+  .wd[aria-pressed=true] span { color:rgb(255 255 255 / .85); }
+  .wd.today:not([aria-pressed=true]) b { color:var(--brand); }
+  .appt { display:flex; gap:12px; }
+  .appt .time { width:58px; flex:none; font-size:13px; font-weight:700; color:var(--ink2); padding-top:2px; }
+  .appt .time em { display:block; font-style:normal; font-weight:600; font-size:11.5px; color:var(--ink3); }
+  .appt .acts { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  .appt.next { border-color:var(--brand); box-shadow:0 0 0 2px var(--brand-soft), var(--shadow-soft); }
+  .month { display:grid; grid-template-columns:repeat(7,1fr); gap:5px; }
+  .month .dow { font-size:11.5px; font-weight:700; color:var(--ink3); text-align:center; padding:0 0 3px; }
+  .day { border:1px solid var(--rim); background:var(--card); border-radius:13px; min-height:var(--cell,72px); padding:6px 7px; text-align:left; cursor:pointer; display:flex; flex-direction:column; justify-content:space-between; }
+  .day.out { opacity:.38; }
+  .day b { font-size:14.5px; line-height:1.2; }
+  .day.today b { display:inline-grid; place-items:center; width:25px; height:25px; margin:-3px 0 0 -4px; border-radius:50%; background:var(--brand); color:var(--on-brand); }
+  .day[aria-pressed=true] { border-color:var(--brand); box-shadow:0 0 0 2px var(--brand); }
+  .dots { display:flex; gap:3px; align-items:center; font-size:10.5px; font-weight:700; color:var(--ink3); min-height:8px; }
+  .dots i { width:6px; height:6px; border-radius:50%; background:var(--brand); }
+  .dots i:nth-child(2) { background:#7b5cfa; } .dots i:nth-child(3) { background:#d946a8; }
+
+  /* estimate */
+  .strip-rooms { display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; padding:2px; }
+  .strip-rooms::-webkit-scrollbar { display:none; }
+  .rchip { flex:none; border:1px solid var(--rim); background:var(--card); border-radius:14px; padding:7px 13px; min-height:48px; text-align:left; cursor:pointer; box-shadow:var(--shadow-soft); }
+  .rchip b { display:block; font-size:14px; } .rchip span { font-size:12px; color:var(--ink3); }
+  .rchip[aria-current=true] { border-color:var(--brand); box-shadow:0 0 0 2px var(--brand); }
+  .dims { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .dim { display:block; border:1px solid var(--rim); background:var(--card); border-radius:16px; padding:8px 10px 9px; box-shadow:var(--shadow-soft); cursor:text; }
+  .dim span { display:block; font-size:11.5px; font-weight:700; color:var(--ink3); }
+  .dim div { display:flex; align-items:baseline; gap:4px; }
+  .dim input { width:100%; min-width:0; border:0; background:transparent; color:var(--ink); font:inherit; font-family:var(--display); font-size:24px; font-weight:700; padding:0; outline:0; }
+  .dim em { font-style:normal; font-size:12.5px; color:var(--ink3); font-weight:600; }
+  .dim.active { border-color:var(--brand); box-shadow:0 0 0 2px var(--brand); }
+  .dim.active span { color:var(--brand-ink); }
+  button.dim { text-align:left; cursor:pointer; width:100%; }
+  button.dim b { font-family:var(--display); font-size:24px; }
+  button.dim.active b::after { content:''; display:inline-block; width:2px; height:22px; margin-left:2px; background:var(--brand); vertical-align:-3px; animation:blink 1s steps(2) infinite; }
+  @keyframes blink { 50% { opacity:0; } }
+  .room { display:flex; align-items:center; gap:12px; width:100%; text-align:left; cursor:pointer; border:1px solid var(--rim); background:var(--card); border-radius:16px; padding:9px 12px; min-height:52px; box-shadow:var(--shadow-soft); }
+  .room + .room { margin-top:8px; }
+  .room .price { font-weight:700; font-size:14px; white-space:nowrap; }
+  .room[aria-pressed=false] .t, .room[aria-pressed=false] .price { color:var(--ink3); }
+  .sw { width:42px; height:26px; border-radius:99px; background:var(--hair); position:relative; flex:none; transition:background 200ms; }
+  .sw::after { content:''; position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%; background:#fff; box-shadow:0 1px 3px rgb(0 0 0 / .3); transition:transform 220ms var(--ease); }
+  [aria-pressed=true] > .sw { background:var(--brand); }
+  [aria-pressed=true] > .sw::after { transform:translateX(16px); }
+  .li { display:flex; justify-content:space-between; gap:12px; padding:7px 0; border-bottom:1px solid var(--hair); font-size:14.5px; }
+  .li.sum { border-bottom:0; font-weight:700; font-size:16px; padding:2px 0; align-items:baseline; }
+  .li.sum b { font-family:var(--display); font-size:21px; }
+  .keys { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:10px; }
+  .key { border:1px solid var(--rim); background:var(--card); border-radius:16px; min-height:54px; font-family:var(--display); font-size:22px; font-weight:700; cursor:pointer; box-shadow:var(--shadow-soft); }
+  .key:active { background:var(--brand-soft); }
+
+  /* jobs and inbox */
+  .bar2 { height:7px; border-radius:99px; background:var(--hair); overflow:hidden; margin-top:8px; }
+  .bar2 i { display:block; height:100%; border-radius:99px; background:var(--accent); }
+  .facts { display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:8px; }
+  .fact { background:var(--card); border:1px solid var(--rim); border-radius:16px; padding:9px 12px; }
+  .fact span { display:block; font-size:11.5px; font-weight:700; color:var(--ink3); }
+  .fact b { font-size:15px; }
+  .check { display:flex; gap:10px; align-items:center; width:100%; text-align:left; border:0; background:transparent; padding:9px 2px; cursor:pointer; border-bottom:1px solid var(--hair); min-height:44px; }
+  .check:last-child { border-bottom:0; }
+  .box { width:22px; height:22px; border-radius:7px; border:2px solid var(--ink3); flex:none; display:grid; place-items:center; }
+  .check[aria-pressed=true] .box { background:var(--good); border-color:var(--good); }
+  .check[aria-pressed=true] .box::after { content:''; width:10px; height:5px; border-left:2.5px solid var(--card-solid); border-bottom:2.5px solid var(--card-solid); transform:rotate(-45deg) translateY(-1px); }
+  .check[aria-pressed=true] span { color:var(--ink3); text-decoration:line-through; }
+  .av { width:40px; height:40px; border-radius:50%; flex:none; display:grid; place-items:center; color:#fff; font-weight:700; font-size:13.5px; background:var(--solid); }
+  .unread { display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--brand); }
+  .thread { display:flex; flex-direction:column; gap:8px; padding-top:6px; }
+  .msg { max-width:82%; padding:9px 13px; border-radius:18px; font-size:14.5px; background:var(--card); border:1px solid var(--rim); align-self:flex-start; border-bottom-left-radius:6px; }
+  .msg.mine { align-self:flex-end; background:var(--solid); color:#fff; border-color:transparent; border-bottom-left-radius:18px; border-bottom-right-radius:6px; }
+  .stamp { align-self:center; font-size:11.5px; font-weight:600; color:var(--ink3); margin:4px 0; }
+  .composer { flex:1; min-width:0; min-height:44px; border-radius:14px; border:1px solid var(--hair); background:var(--card-solid); color:var(--ink); font:inherit; font-size:15px; padding:0 13px; }
+
+  /* ---------- page sections ---------- */
+  .kept { margin:14px auto 0; max-width:760px; text-align:center; font-size:14px; font-weight:600; color:var(--ink2); background:var(--card-solid); border:1px solid var(--hair); border-radius:14px; padding:10px 14px; }
+  .kept b { color:var(--brand-ink); }
+  .kept.flash { animation:keptflash 900ms ease; }
+  @keyframes keptflash { 30% { border-color:var(--brand); box-shadow:0 0 0 4px var(--brand-soft); } }
+  .turn { display:none; margin:10px auto 0; text-align:center; font-size:13px; color:var(--ink3); }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; margin-top:12px; }
+  .pcard { background:var(--card-solid); border:1px solid var(--hair); border-radius:16px; padding:14px 16px; }
+  .pcard b { display:block; font-family:var(--display); font-size:17px; margin-bottom:4px; }
+  .pcard p { margin:0; font-size:14.5px; }
+  .tbl { width:100%; border-collapse:collapse; background:var(--card-solid); border:1px solid var(--hair); border-radius:16px; overflow:hidden; margin-top:12px; font-size:14.5px; }
+  .tbl th, .tbl td { text-align:left; vertical-align:top; padding:10px 14px; border-bottom:1px solid var(--hair); }
+  .tbl tr:last-child td { border-bottom:0; }
+  .tbl th { font-size:12px; letter-spacing:.05em; text-transform:uppercase; color:var(--ink3); }
+  .tbl td:first-child { font-weight:700; width:24%; }
+  .v { display:inline-block; font-size:11px; font-weight:800; letter-spacing:.04em; padding:2px 8px; border-radius:999px; background:var(--good-soft); color:var(--good); white-space:nowrap; }
+  .v.a { background:var(--warn-soft); color:var(--warn); }
+  .wrap { overflow-x:auto; }
+  footer { margin-top:40px; font-size:13.5px; color:var(--ink3); border-top:1px solid var(--hair); padding-top:14px; }
+  @media (max-width:700px) { .turn { display:block; } .foldbtn { margin-left:0; width:100%; justify-content:center; order:-1; } .tbl td:first-child { width:32%; } }
+  @media (prefers-reduced-motion:reduce) { :root { --fold:1ms; } .foldfx.flash, .kept.flash, button.dim.active b::after { animation:none; } }
+</style>
+</head>
+<body>
+<main>
+  <span class="tag">Concept only. Invented data. Sizes to be confirmed on the device.</span>
+  <h1>SnapCoat on iPhone Duo</h1>
+  <p class="lead">One task, drawn for the space it has. Closed, the outer screen shows what you can act on now. Open it and the same task gains its context, with your place kept. Press the fold button, try the other positions, and tap around inside the phone: everything in it works.</p>
+
+  <div class="bar" role="toolbar" aria-label="Preview controls">
+    <div class="seg" id="segScene" aria-label="Screen">
+      <button data-scene="appts">Appointments</button><button data-scene="estimate">Estimate</button><button data-scene="jobs">Jobs</button><button data-scene="inbox">Inbox</button>
+    </div>
+    <div class="seg" id="segView" aria-label="View">
+      <button data-view="fold">One phone</button><button data-view="both">Closed and open</button>
+    </div>
+    <div class="seg" id="segTheme" aria-label="Theme">
+      <button data-theme-set="light">Light</button><button data-theme-set="dark">Dark</button>
+    </div>
+    <button class="foldbtn" id="foldBtn" type="button"></button>
+    <div class="seg" id="segCfg" aria-label="Position">
+      <button data-cfg="outerP">Closed</button><button data-cfg="outerL">Closed, sideways</button><button data-cfg="innerP">Open, upright</button><button data-cfg="innerL">Open, wide</button><button data-cfg="book">Book</button><button data-cfg="table">Tabletop</button><button data-cfg="split">Beside another app</button>
+    </div>
+  </div>
+
+  <div class="stage" id="stage" data-view="fold"></div>
+  <p class="kept" id="kept" aria-live="polite"></p>
+  <p class="turn">On a phone, turn it sideways to see the open positions larger, or pinch to zoom.</p>
+
+  <h2>The two flows to build first</h2>
+  <div class="cards">
+    <div class="pcard"><b>Appointments</b><p>Closed: the chosen day's visits as a list. Open: the month appears with that same day marked, beside the list when wide and above it when upright. Tap another day, close the phone, and that day's list is on the outer screen. Browsing other months does not change the chosen day.</p></div>
+    <div class="pcard"><b>Estimate</b><p>Closed: one room's measurements, nothing else. Open: the room list appears beside the editor when wide, or as a short strip above it when upright. The room, the field and a half-typed number such as "12." stay exactly as they were.</p></div>
+    <div class="pcard"><b>Jobs and Inbox</b><p>The same idea on two more screens: a list when closed, the list and the chosen item together when open. Fold while reading and you stay on what you were reading.</p></div>
+  </div>
+
+  <h2>Positions shown</h2>
+  <div class="wrap">
+  <table class="tbl">
+    <tr><th>Position</th><th>Web area, wide x tall</th><th>What the app does</th></tr>
+    <tr><td>Closed</td><td>382 x 618</td><td>One task, primary action in reach.</td></tr>
+    <tr><td>Closed, sideways</td><td>594 x 406</td><td>Wide but shallow: a slim day column or a two column editor, no tall headers.</td></tr>
+    <tr><td>Open, upright</td><td>669 x 902</td><td>Context above the work: month over the day list, a room strip over the editor.</td></tr>
+    <tr><td>Open, wide</td><td>951 x 620</td><td>Two panes side by side.</td></tr>
+    <tr><td>Book</td><td>951 x 620, folded down the middle</td><td>Context on one side of the fold, the thing you are typing in on the other. Nothing sits on the fold.</td></tr>
+    <tr><td>Tabletop</td><td>669 x 902, folded across the middle</td><td>What you are looking at on the upright half, the controls on the flat half.</td></tr>
+    <tr><td>Beside another app</td><td>385 x 609</td><td>Back to one task, even though the phone is open.</td></tr>
+  </table>
+  </div>
+  <p style="margin-top:10px;font-size:14px">Web area sizes are the ones WebKit published for Safari 27.1 on iPhone Duo (large viewport height). They are for Safari: the area SnapCoat's own app gets still has to be measured in Apple's simulator. The grey strips stand in for the system's own controls.</p>
+
+  <h2>What is known about the device</h2>
+  <div class="wrap">
+  <table class="tbl">
+    <tr><th>Item</th><th>Detail</th><th>Source</th></tr>
+    <tr><td>Name and status</td><td>iPhone Duo, Apple's first foldable iPhone. Announced September 9, 2026. On sale since October 23, 2026. Ships with iOS 27.1.</td><td><span class="v">APPLE</span></td></tr>
+    <tr><td>Outer screen</td><td>5.4 inch, 1398 x 2034 pixels. Closed size 84.1 x 117.8 mm.</td><td><span class="v">APPLE</span></td></tr>
+    <tr><td>Inner screen</td><td>7.6 inch, 1878 x 2670 pixels. Open size 164.6 x 117.8 mm.</td><td><span class="v">APPLE</span></td></tr>
+    <tr><td>Web area sizes</td><td>382, 594, 669, 951 and 385 wide, as in the table above.</td><td><span class="v">WEBKIT</span></td></tr>
+    <tr><td>Full screen in points</td><td>Not published. This preview draws 466 x 678 closed and 951 x 669 open, worked out from the published web sizes.</td><td><span class="v a">ASSUMED</span></td></tr>
+    <tr><td>How apps fit</td><td>An app that is not rebuilt with Apple's newest tools sits in the middle of the open screen with empty space around it. Rebuilt with the iOS 27.1 tools it fills both screens. Apple's rule: lay out by the space you have, never by which device it is, because a fold changes the space while the app is running.</td><td><span class="v">APPLE</span></td></tr>
+    <tr><td>Fold line</td><td>Apple gives apps the position of the fold. A page inside an app cannot read it by itself yet, so the app has to pass it to the page. The fold bands drawn here, and their width, are our drawing.</td><td><span class="v">APPLE</span> <span class="v a">ASSUMED</span></td></tr>
+    <tr><td>Room scanning</td><td>The published sensor list has no LiDAR, so on this phone measuring is by hand or from photos.</td><td><span class="v">APPLE</span></td></tr>
+  </table>
+  </div>
+
+  <footer>Design preview. Nothing here is built. Every name, address, message, date, measurement, rate and price is made up. Device frame and system strips are drawn by hand and simplified.</footer>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var STRIP = 84, BEZ = 12, GAP = 28, DIV = 13;
+  var CFG = {
+    outerP: { name: 'Closed', scr: [466, 678], vp: [382, 618], strip: 1, bar: 'b', closed: 1 },
+    outerL: { name: 'Closed, sideways', scr: [678, 466], vp: [594, 406], strip: 1, bar: 'b', closed: 1 },
+    innerP: { name: 'Open, upright', scr: [669, 951], vp: [669, 902], bar: 't' },
+    innerL: { name: 'Open, wide', scr: [951, 669], vp: [951, 620], bar: 't' },
+    book: { name: 'Book, folded down the middle', scr: [951, 669], vp: [951, 620], bar: 't', fold: 'v' },
+    table: { name: 'Tabletop, folded across the middle', scr: [669, 951], vp: [669, 902], bar: 't', fold: 'h' },
+    split: { name: 'Open, beside another app', scr: [951, 669], vp: [385, 609], strip: 1, bar: 'b', split: 1 }
+  };
+  var qs = new URLSearchParams(location.search);
+  var NOW = new Date(); NOW.setHours(0, 0, 0, 0);
+
+  var I = {
+    back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+    fwd: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
+    car: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16V11l2-5h10l2 5v5M3 16h18v3H3zM7 19v1M17 19v1"/></svg>',
+    send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 16-3-6z"/></svg>',
+    open: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M12 4v16"/></svg>',
+    close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="4" width="10" height="16" rx="3"/></svg>',
+    del: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><path d="M21 5H9l-6 7 6 7h12zM17 9l-5 6M12 9l5 6"/></svg>'
+  };
+
+  /* ---------- invented data ---------- */
+  var PEOPLE = ['Dana Whitlock', 'Priya Raman', 'Tom Okafor', 'Elena Marsh', 'Gus Hollander', 'Mei Tanaka', 'Carl Brandt', 'Nora Feld', 'Sam Dupree', 'Ivy Castellan', 'Owen Pratt', 'Lena Voss'];
+  var PLACES = ['14 Juniper Lane, Maple Hollow', '220 Quarry Road, Cedar Point', '8 Lantern Court, Harbor Glen', '71 Wren Street, Maple Hollow', '305 Foxglove Way, Stonebridge', '19 Tannery Row, Cedar Point', '46 Orchard Bend, Harbor Glen', '112 Millrace Drive, Stonebridge', '9 Alder Close, Maple Hollow', '63 Ferry Hill, Cedar Point', '27 Saltmarsh Lane, Harbor Glen', '540 Copper Kettle Road, Stonebridge'];
+  var TYPES = ['Interior estimate', 'Exterior estimate', 'Color consult', 'Cabinet estimate', 'Final walkthrough', 'Touch-up visit'];
+  var TIMES = [['8:00', 'AM'], ['9:30', 'AM'], ['11:00', 'AM'], ['1:00', 'PM'], ['2:30', 'PM'], ['4:00', 'PM']];
+  var DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  var MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var JOBS = [
+    { id: 'j1', name: 'Whitlock interior repaint', who: 'Dana Whitlock', place: PLACES[0], crew: 'Crew Blue', status: 'In progress', tone: '', pct: 60, dates: 'Mon to Thu', value: '$6,240', next: 'Second coat, living room', tasks: ['Mask and cover floors', 'Patch and sand walls', 'Prime patched areas', 'First coat, all rooms', 'Second coat, living room', 'Trim and doors'], done: 4 },
+    { id: 'j2', name: 'Raman kitchen cabinets', who: 'Priya Raman', place: PLACES[1], crew: 'Crew Gold', status: 'Scheduled', tone: 'mute', pct: 0, dates: 'Fri to Tue', value: '$4,880', next: 'Confirm color with customer', tasks: ['Confirm color with customer', 'Remove doors and drawers', 'Degrease and sand', 'Prime', 'Spray two coats', 'Rehang and adjust'], done: 0 },
+    { id: 'j3', name: 'Okafor exterior, front and trim', who: 'Tom Okafor', place: PLACES[2], crew: 'Crew Blue', status: 'Punch list', tone: 'warn', pct: 90, dates: 'Last week', value: '$9,150', next: 'Touch up garage door frame', tasks: ['Pressure wash', 'Scrape and prime bare wood', 'Caulk gaps', 'Body, two coats', 'Trim and fascia', 'Touch up garage door frame'], done: 5 },
+    { id: 'j4', name: 'Marsh nursery and hallway', who: 'Elena Marsh', place: PLACES[3], crew: 'Crew Green', status: 'Ready to invoice', tone: 'good', pct: 100, dates: 'Done', value: '$1,960', next: 'Send final invoice', tasks: ['Cover furniture', 'Walls, two coats', 'Ceiling', 'Final walkthrough'], done: 4 },
+    { id: 'j5', name: 'Hollander deck stain', who: 'Gus Hollander', place: PLACES[4], crew: 'Crew Gold', status: 'Scheduled', tone: 'mute', pct: 0, dates: 'Next week', value: '$2,430', next: 'Check the forecast the day before', tasks: ['Check the forecast the day before', 'Clean and brighten', 'Sand rough boards', 'Stain, two coats'], done: 0 }
+  ];
+  var THREADS = [
+    { id: 't1', who: 'Priya Raman', via: 'Text', time: '9:12 AM', unread: true, msgs: [['in', 'Hi, quick question about the cabinet color.'], ['in', 'Could we see the green one next to the white before you start?'], ['me', 'Of course. I can bring both sample doors on Thursday.'], ['in', 'Perfect. Morning works best for us.']] },
+    { id: 't2', who: 'Tom Okafor', via: 'Text', time: '8:40 AM', unread: true, msgs: [['in', 'Front looks great. One spot by the garage door frame got missed.'], ['me', 'Thanks for the heads up. The crew will touch it up today.'], ['in', 'Appreciate it.']] },
+    { id: 't3', who: 'Dana Whitlock', via: 'Email', time: 'Yesterday', unread: false, msgs: [['me', 'We start tomorrow at 8. The crew will cover the floors first.'], ['in', 'Sounds good. The side door will be unlocked.']] },
+    { id: 't4', who: 'Gus Hollander', via: 'Text', time: 'Yesterday', unread: false, msgs: [['in', 'Is the deck stain still on for next week?'], ['me', 'Yes, as long as it stays dry. I will confirm the day before.']] },
+    { id: 't5', who: 'Elena Marsh', via: 'Email', time: 'Fri', unread: false, msgs: [['in', 'The nursery turned out lovely. Thank you!'], ['me', 'So glad you like it. The final invoice is on its way.']] }
+  ];
+  var FIELDS = [['len', 'Length'], ['wid', 'Width'], ['hgt', 'Height']];
+  var SURF = [['walls', 'Walls', 1.85, 'sq ft'], ['ceil', 'Ceiling', 1.3, 'sq ft'], ['trim', 'Trim', 2.4, 'ft']];
+
+  /* ---------- state: one owner for each task, above any layout ---------- */
+  var S = {
+    scene: pick(qs.get('scene'), ['appts', 'estimate', 'jobs', 'inbox'], 'appts'),
+    cfg: pick(qs.get('cfg'), Object.keys(CFG), 'outerP'),
+    view: pick(qs.get('view'), ['fold', 'both'], 'fold'),
+    theme: pick(qs.get('theme'), ['light', 'dark'], (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'),
+    cal: { sel: new Date(NOW), month: new Date(NOW.getFullYear(), NOW.getMonth(), 1) },
+    est: { room: 2, field: 'len', rooms: [
+      { name: 'Living room', len: '18', wid: '14', hgt: '9', on: { walls: true, ceil: true, trim: true } },
+      { name: 'Primary bedroom', len: '15', wid: '13', hgt: '8', on: { walls: true, ceil: false, trim: true } },
+      { name: 'Kitchen', len: '12.', wid: '11', hgt: '9', on: { walls: true, ceil: true, trim: false } },
+      { name: 'Hallway', len: '20', wid: '4', hgt: '8', on: { walls: true, ceil: false, trim: false } }] },
+    jobs: { sel: 'j1', cover: 'a', done: {} },
+    inbox: { sel: 't1', cover: 'a', draft: {}, sent: {} }
+  };
+  JOBS.forEach(function (j) { S.jobs.done[j.id] = j.tasks.map(function (_, i) { return i < j.done; }); });
+  function pick(v, list, d) { return list.indexOf(v) >= 0 ? v : d; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function same(a, b) { return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate(); }
+  function key(d) { return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  function fromKey(k) { var p = k.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function dayName(d) { return DOW[d.getDay()] + ', ' + MON[d.getMonth()].slice(0, 3) + ' ' + d.getDate(); }
+  function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+  function initials(n) { return n.split(' ').map(function (p) { return p[0]; }).join(''); }
+  function num(raw) { var n = parseFloat(raw); return isFinite(n) && n > 0 ? n : 0; }
+
+  function appts(d) {
+    var n = same(d, NOW) ? 4 : [3, 0, 2, 5, 1, 4, 2, 3, 1, 0, 4][(d.getDate() * d.getDate() + d.getDate() * 3 + d.getMonth()) % 11], out = [];
+    for (var i = 0; i < n; i++) {
+      var k = (d.getDate() * 5 + i * 5) % PEOPLE.length;
+      out.push({ time: TIMES[i], who: PEOPLE[k], place: PLACES[k], type: TYPES[(d.getDate() + i) % TYPES.length] });
+    }
+    return out;
+  }
+
+  /* ---------- scenes: each returns panes a and b plus how to arrange them for the space ---------- */
+  function sceneAppts(c) {
+    var sel = S.cal.sel, list = appts(sel), isToday = same(sel, NOW);
+    var m = S.cal.month, first = new Date(m.getFullYear(), m.getMonth(), 1 - m.getDay()), cells = '';
+    DOW.forEach(function (d) { cells += '<div class="dow">' + (c.W < 500 ? d[0] : d) + '</div>'; });
+    for (var i = 0; i < 42; i++) {
+      var d = new Date(first.getFullYear(), first.getMonth(), first.getDate() + i);
+      if (i === 35 && d.getMonth() !== m.getMonth()) break;
+      var n = appts(d).length, dots = '';
+      for (var x = 0; x < Math.min(n, 3); x++) dots += '<i></i>';
+      cells += '<button class="day' + (d.getMonth() !== m.getMonth() ? ' out' : '') + (same(d, NOW) ? ' today' : '') + '" data-act="day" data-k="' + key(d) + '" aria-pressed="' + same(d, sel) + '" aria-label="' + dayName(d) + ', ' + n + ' appointments"><b>' + d.getDate() + '</b><span class="dots">' + dots + (n > 3 ? '+' + (n - 3) : '') + '</span></button>';
+    }
+    var layout, cell = 72;
+    if (c.fold === 'v') { layout = 'fold'; cell = 68; }
+    else if (c.fold === 'h') { layout = 'fold'; cell = 44; }
+    else if (c.W >= 900) { layout = 'side'; cell = 70; }
+    else if (c.W >= 640) { layout = 'stack'; cell = 48; }
+    else if (c.H < 450) layout = 'weekside';
+    else layout = 'one';
+    var monthHead = '<h3>' + MON[m.getMonth()] + ' ' + m.getFullYear() + '<small>My appointments</small></h3><button class="iconbtn" data-act="mon" data-d="-1" aria-label="Previous month">' + I.back + '</button><button class="iconbtn" data-act="mon" data-d="1" aria-label="Next month">' + I.fwd + '</button>';
+    var a = { head: monthHead, body: '<div class="month" style="--cell:' + cell + 'px">' + cells + '</div>' };
+    function weekHtml(col) {
+      var ws = new Date(sel.getFullYear(), sel.getMonth(), sel.getDate() - sel.getDay()), out = '';
+      for (var w = 0; w < 7; w++) {
+        var wd = new Date(ws.getFullYear(), ws.getMonth(), ws.getDate() + w);
+        out += '<button class="wd' + (same(wd, NOW) ? ' today' : '') + '" data-act="day" data-k="' + key(wd) + '" aria-pressed="' + same(wd, sel) + '"><span>' + DOW[wd.getDay()] + '</span><b>' + wd.getDate() + '</b></button>';
+      }
+      return '<div class="week' + (col ? ' col' : '') + '">' + out + '</div>';
+    }
+    if (layout === 'weekside') a = { body: weekHtml(true) };
+    var rows = list.map(function (p, i) {
+      var next = isToday && i === 1;
+      return '<div class="card appt' + (next ? ' next' : '') + '"><div class="time">' + p.time[0] + '<em>' + p.time[1] + '</em></div><div class="grow"><div class="t">' + p.who + '</div><div class="s">' + p.place + '</div><div style="margin-top:7px"><span class="chip' + (next ? '' : ' mute') + '">' + (next ? 'Up next' : p.type) + '</span>' + (next ? ' <span class="chip mute">' + p.type + '</span>' : '') + '</div>' +
+        (next ? '<div class="acts"><button class="btn sm" data-act="noop">' + I.car + 'On my way</button><button class="btn ghost sm" data-act="noop">Directions</button></div>' : '') + '</div></div>';
+    }).join('');
+    var b = {
+      head: '<h3>' + (isToday ? 'Today' : dayName(sel)) + '<small>' + (isToday ? dayName(sel) + ' · ' : '') + list.length + ' appointment' + (list.length === 1 ? '' : 's') + '</small></h3>' + (!isToday ? '<button class="btn ghost sm" data-act="today">Today</button>' : ''),
+      body: (layout === 'one' ? weekHtml(false) + (c.split ? '' : '<div class="hint">' + I.open + 'Open the phone for the month</div>') : '') + (rows || '<div class="card"><div class="t">Nothing booked</div><div class="s">No appointments on this day.</div></div>')
+    };
+    var out = { a: a, b: b, cover: 'b' };
+    if (layout === 'side') { out.mode = 'side'; out.aSize = 548; }
+    else if (layout === 'stack') { out.mode = 'stack'; out.aSize = 424; }
+    else if (layout === 'weekside') { out.mode = 'side'; out.aSize = 138; }
+    else if (layout === 'fold') out.mode = 'fold';
+    else out.mode = 'one';
+    return out;
+  }
+
+  function estCalc() {
+    var o = {}, total = 0;
+    S.est.rooms.forEach(function (r, i) {
+      var L = num(r.len), W = num(r.wid), H = num(r.hgt);
+      var q = { walls: 2 * (L + W) * H, ceil: L * W, trim: 2 * (L + W) }, sum = 0;
+      SURF.forEach(function (s) { if (r.on[s[0]]) sum += q[s[0]] * s[2]; });
+      o['room' + i] = money(sum); total += sum;
+      if (i === S.est.room) { SURF.forEach(function (s) { o[s[0]] = Math.round(q[s[0]]).toLocaleString('en-US') + ' ' + s[3]; }); o.roomTotal = money(sum); }
+    });
+    o.total = money(total);
+    return o;
+  }
+  function sceneEstimate(c) {
+    var E = S.est, r = E.rooms[E.room], o = estCalc();
+    var title = '<h3>' + r.name + '<small>Room ' + (E.room + 1) + ' of ' + E.rooms.length + ' · Raman interior estimate</small></h3>';
+    var stepper = '<button class="iconbtn" data-act="room-step" data-d="-1" aria-label="Previous room">' + I.back + '</button><button class="iconbtn" data-act="room-step" data-d="1" aria-label="Next room">' + I.fwd + '</button>';
+    var dims = '<div class="dims">' + FIELDS.map(function (f) { return '<label class="dim' + (E.field === f[0] ? ' active' : '') + '"><span>' + f[1] + '</span><div><input inputmode="decimal" autocomplete="off" data-field="' + f[0] + '" aria-label="' + f[1] + ' in feet" value="' + esc(r[f[0]]) + '"><em>ft</em></div></label>'; }).join('') + '</div>';
+    var surfaces = SURF.map(function (s) { return '<button class="room" data-act="surf" data-k="' + s[0] + '" aria-pressed="' + r.on[s[0]] + '"><i class="sw"></i><span class="grow t">' + s[1] + '</span><span class="price" data-out="' + s[0] + '">' + o[s[0]] + '</span></button>'; }).join('');
+    var roomTotal = '<div class="card" style="margin-top:10px"><div class="li sum"><span>' + r.name + '</span><b data-out="roomTotal">' + o.roomTotal + '</b></div></div>';
+    var dock = '<div class="total"><span>Estimate so far</span><b data-out="total">' + o.total + '</b></div><button class="btn" data-act="room-step" data-d="1">Next room' + I.fwd + '</button>';
+    var strip = '<div class="strip-rooms">' + E.rooms.map(function (x, i) { return '<button class="rchip" data-act="room" data-i="' + i + '" aria-current="' + (i === E.room) + '"><b>' + x.name + '</b><span data-out="room' + i + '">' + o['room' + i] + '</span></button>'; }).join('') + '</div>';
+    var navList = E.rooms.map(function (x, i) { return '<button class="row" data-act="room" data-i="' + i + '" aria-current="' + (i === E.room) + '"><div class="grow"><div class="t">' + x.name + '</div><div class="s" data-out="dims' + i + '">' + esc(x.len || '0') + ' x ' + esc(x.wid || '0') + ' x ' + esc(x.hgt || '0') + ' ft</div></div><b data-out="room' + i + '">' + o['room' + i] + '</b></button>'; }).join('');
+    var one = '<div class="label">Measurements</div>' + dims + '<div class="label">Surfaces</div>' + surfaces + roomTotal;
+    var two = '<div class="cols"><div><div class="label">Measurements</div>' + dims + roomTotal + '</div><div><div class="label">Surfaces</div>' + surfaces + '</div></div>';
+    if (c.fold === 'h') {
+      var tabs = '<div class="dims">' + FIELDS.map(function (f) { return '<button class="dim' + (E.field === f[0] ? ' active' : '') + '" data-act="field" data-k="' + f[0] + '"><span>' + f[1] + '</span><b>' + esc(r[f[0]] || '') + '</b> <em>ft</em></button>'; }).join('') + '</div>';
+      var keys = '<div class="keys">' + ['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', 'del'].map(function (k) { return '<button class="key" data-act="key" data-k="' + k + '" aria-label="' + (k === 'del' ? 'Delete' : k) + '">' + (k === 'del' ? I.del : k) + '</button>'; }).join('') + '</div>';
+      return { mode: 'fold', cover: 'b',
+        a: { head: title + stepper, body: strip + '<div class="label">Surfaces</div>' + surfaces + roomTotal },
+        b: { body: '<div class="label">Type the measurement</div>' + tabs + keys, dock: dock } };
+    }
+    if (c.fold === 'v') return { mode: 'fold', cover: 'b', a: { head: '<h3>Rooms<small>Raman interior estimate</small></h3>', body: navList + '<div class="card" style="margin-top:10px"><div class="li sum"><span>Estimate so far</span><b data-out="total">' + o.total + '</b></div></div>' }, b: { head: title, body: one, dock: dock } };
+    if (c.W >= 900) return { mode: 'side', aSize: 280, cover: 'b', a: { head: '<h3>Rooms<small>Raman interior estimate</small></h3>', body: navList }, b: { head: title, body: two, dock: dock } };
+    if (c.W >= 640) return { mode: 'stack', aSize: 84, cover: 'b', a: { body: strip }, b: { head: title, body: two, dock: dock } };
+    return { mode: 'one', cover: 'b', a: { body: '' }, b: { head: title + stepper, body: c.W >= 560 ? two : one, dock: dock } };
+  }
+
+  function listDetail(c, a, b, cover, sideA, sideAnarrow) {
+    if (c.fold) return { mode: 'fold', a: a, b: b, cover: cover };
+    if (c.W >= 900) return { mode: 'side', aSize: sideA, a: a, b: b, cover: cover };
+    if (c.W >= 640) return { mode: 'side', aSize: sideAnarrow, a: a, b: b, cover: cover };
+    return { mode: 'one', a: a, b: b, cover: cover };
+  }
+  function sceneJobs(c) {
+    var j = JOBS.filter(function (x) { return x.id === S.jobs.sel; })[0], done = S.jobs.done[j.id], narrow = !c.fold && c.W < 640;
+    var listRows = JOBS.map(function (x) {
+      return '<button class="row" data-act="job" data-id="' + x.id + '" aria-current="' + (!narrow && x.id === j.id) + '"><div class="grow"><div class="t">' + x.name + '</div><div class="s">' + x.crew + ' · ' + x.dates + '</div><div class="bar2"><i style="width:' + x.pct + '%"></i></div></div>' + (c.W >= 640 && c.W < 900 && !c.fold ? '' : '<span class="chip ' + x.tone + '">' + x.status + '</span>') + '</button>';
+    }).join('');
+    var checks = j.tasks.map(function (t, i) { return '<button class="check" data-act="task" data-i="' + i + '" aria-pressed="' + done[i] + '"><i class="box"></i><span>' + t + '</span></button>'; }).join('');
+    return listDetail(c, { head: '<h3>Jobs<small>' + JOBS.length + ' active</small></h3>', body: listRows }, {
+      head: (narrow ? '<button class="iconbtn" data-act="cover-a" aria-label="Back to jobs">' + I.back + '</button>' : '') + '<h3>' + j.name + '<small>' + j.who + ' · ' + j.place + '</small></h3>',
+      body: '<div style="margin-bottom:10px"><span class="chip ' + j.tone + '">' + j.status + '</span> <span class="chip mute">' + j.crew + '</span></div><div class="facts"><div class="fact"><span>Dates</span><b>' + j.dates + '</b></div><div class="fact"><span>Job total</span><b>' + j.value + '</b></div><div class="fact"><span>Done</span><b>' + done.filter(Boolean).length + ' of ' + done.length + '</b></div></div><div class="label">Up next</div><div class="card"><div class="t">' + j.next + '</div><div class="s">Assigned to ' + j.crew + '</div></div><div class="label">Checklist</div><div class="card" style="padding:4px 14px">' + checks + '</div>',
+      dock: '<button class="btn ghost" data-act="noop" style="flex:1">Message crew</button><button class="btn" data-act="noop" style="flex:1">Work order</button>'
+    }, S.jobs.cover, 350, 250);
+  }
+  function sceneInbox(c) {
+    var X = S.inbox, t = THREADS.filter(function (x) { return x.id === X.sel; })[0], narrow = !c.fold && c.W < 640;
+    var rows = THREADS.map(function (x) {
+      var all = x.msgs.concat(X.sent[x.id] || []), last = all[all.length - 1];
+      return '<button class="row" data-act="thread" data-id="' + x.id + '" aria-current="' + (!narrow && x.id === t.id) + '"><span class="av">' + initials(x.who) + '</span><div class="grow"><div class="t">' + x.who + '</div><div class="s">' + (last[0] === 'me' ? 'You: ' : '') + esc(last[1]) + '</div></div><div style="text-align:right;flex:none"><div class="s">' + x.time + '</div>' + (x.unread ? '<i class="unread"></i>' : '') + '</div></button>';
+    }).join('');
+    var msgs = t.msgs.concat(X.sent[t.id] || []).map(function (m) { return '<div class="msg' + (m[0] === 'me' ? ' mine' : '') + '">' + esc(m[1]) + '</div>'; }).join('');
+    return listDetail(c, { head: '<h3>Inbox<small>' + THREADS.filter(function (x) { return x.unread; }).length + ' unread</small></h3>', body: rows }, {
+      head: (narrow ? '<button class="iconbtn" data-act="cover-a" aria-label="Back to inbox">' + I.back + '</button>' : '') + '<span class="av">' + initials(t.who) + '</span><h3>' + t.who + '<small>' + t.via + ' · ' + t.time + '</small></h3>',
+      body: '<div class="thread"><div class="stamp">' + t.time + '</div>' + msgs + '</div>',
+      dock: '<input class="composer" data-draft="' + t.id + '" placeholder="Write a reply" aria-label="Write a reply" value="' + esc(X.draft[t.id] || '') + '"><button class="btn" data-act="send" aria-label="Send">' + I.send + '</button>'
+    }, X.cover, 340, 250);
+  }
+  var SCENES = { appts: sceneAppts, estimate: sceneEstimate, jobs: sceneJobs, inbox: sceneInbox };
+
+  /* ---------- devices ---------- */
+  var stage = document.getElementById('stage'), devices = [];
+  function makeDevice(cfg) {
+    var slot = document.createElement('div'); slot.className = 'slot';
+    slot.innerHTML = '<div class="slot-label"></div><div class="slot-box"><div class="duo"><div class="screen">' +
+      '<div class="chrome topbar"><span>9:41</span><i class="island h"></i><i class="batt"></i></div>' +
+      '<div class="chrome strip s1"><i class="island"></i><span>9:41</span><i class="batt"></i><i class="dotbtn"></i><i class="dotbtn"></i></div>' +
+      '<div class="chrome botbar b1"><span>SnapCoat</span></div>' +
+      '<div class="chrome other"><span>Another app,<br>for example Maps</span></div>' +
+      '<div class="chrome strip s2"><i class="dotbtn"></i><i class="dotbtn"></i></div>' +
+      '<div class="vp"><section class="pane" data-p="a"></section><section class="pane" data-p="b"></section></div><div class="foldfx"></div></div></div></div>';
+    stage.appendChild(slot);
+    var q = function (s) { return slot.querySelector(s); };
+    var d = { cfg: cfg, slot: slot, label: q('.slot-label'), box: q('.slot-box'), duo: q('.duo'), vp: q('.vp'), fx: q('.foldfx'), top: q('.topbar'), s1: q('.s1'), s2: q('.s2'), b1: q('.b1'), other: q('.other'), panes: { a: q('[data-p=a]'), b: q('[data-p=b]') }, cache: {} };
+    devices.push(d); return d;
+  }
+  function build() {
+    stage.innerHTML = ''; devices = []; stage.dataset.view = S.view;
+    if (S.view === 'both') { makeDevice('outerP'); makeDevice('innerL'); } else { makeDevice(S.cfg); }
+    render(); fit();
+  }
+  function box(el, l, t, w, h, vis) { el.style.left = l + 'px'; el.style.top = t + 'px'; el.style.width = w + 'px'; el.style.height = h + 'px'; el.style.opacity = vis ? 1 : 0; el.inert = !vis; }
+  function paneHtml(p) { return (p.head ? '<header class="pane-head">' + p.head + '</header>' : '') + '<div class="pane-body">' + p.body + '</div>' + (p.dock ? '<footer class="dock">' + p.dock + '</footer>' : ''); }
+  function render() {
+    document.documentElement.dataset.theme = S.theme;
+    devices.forEach(function (d) {
+      var C = CFG[d.cfg], W = C.vp[0], H = C.vp[1], sw = C.scr[0], sh = C.scr[1], top = C.bar === 't' ? sh - H : 0;
+      var sc = SCENES[S.scene]({ key: d.cfg, W: W, H: H, fold: C.fold, split: C.split });
+      ['a', 'b'].forEach(function (k) {
+        var html = paneHtml(sc[k]), el = d.panes[k];
+        if (d.cache[k] !== html) {
+          var body = el.querySelector('.pane-body'), st = body ? body.scrollTop : 0, keep = d.cache[k + 'id'] === S.scene + d.cfg;
+          var act = document.activeElement, fk = act && el.contains(act) ? (act.dataset.draft ? '[data-draft]' : act.dataset.field ? '[data-field=' + act.dataset.field + ']' : null) : null, caret = fk ? act.selectionStart : 0;
+          el.innerHTML = html; d.cache[k] = html; d.cache[k + 'id'] = S.scene + d.cfg;
+          var nb = el.querySelector('.pane-body');
+          if (nb) nb.scrollTop = keep ? st : 0;
+          if (k === 'b' && S.scene === 'inbox' && nb) nb.scrollTop = nb.scrollHeight;
+          if (fk) { var inp = el.querySelector(fk); if (inp) { inp.focus(); try { inp.setSelectionRange(caret, caret); } catch (e) {} } }
+        }
+      });
+      /* system areas (drawn as Safari gives them) */
+      box(d.vp, 0, top, W, H, 1);
+      box(d.top, 0, 0, sw, sh - H, C.bar === 't');
+      box(d.s1, W, 0, STRIP, C.strip ? H : sh, !!C.strip);
+      box(d.b1, 0, H, sw, sh - H, C.bar === 'b');
+      box(d.other, W + STRIP + DIV, 0, C.split ? W : 0, H, !!C.split);
+      box(d.s2, W + STRIP + DIV + W, 0, STRIP, H, !!C.split);
+      /* panes */
+      var A = d.panes.a, B = d.panes.b; A.dataset.edge = ''; B.dataset.edge = '';
+      if (sc.mode === 'fold' && C.fold === 'v') { var x = sw / 2; box(A, 0, 0, x - GAP / 2, H, 1); box(B, x + GAP / 2, 0, W - x - GAP / 2, H, 1); }
+      else if (sc.mode === 'fold') { var y = sh / 2 - top; box(A, 0, 0, W, y - GAP / 2, 1); box(B, 0, y + GAP / 2, W, H - y - GAP / 2, 1); }
+      else if (sc.mode === 'side') { box(A, 0, 0, sc.aSize, H, 1); box(B, sc.aSize, 0, W - sc.aSize, H, 1); B.dataset.edge = 'l'; }
+      else if (sc.mode === 'stack') { box(A, 0, 0, W, sc.aSize, 1); box(B, 0, sc.aSize, W, H - sc.aSize, 1); B.dataset.edge = 't'; }
+      else if (sc.cover === 'a') { box(A, 0, 0, W, H, 1); box(B, W, 0, W, H, 0); }
+      else { box(A, -W, 0, W, H, 0); box(B, 0, 0, W, H, 1); }
+      d.fx.dataset.fold = C.fold || '';
+      d.duo.dataset.closed = !!C.closed;
+      d.label.innerHTML = '<b>' + C.name + '</b><br>web area ' + W + ' x ' + H + ' (Safari 27.1, per WebKit) · screen ' + sw + ' x ' + sh + ' pt (assumed)';
+    });
+    seg('segScene', 'scene', S.scene); seg('segView', 'view', S.view); seg('segTheme', 'themeSet', S.theme); seg('segCfg', 'cfg', S.cfg);
+    var fb = document.getElementById('foldBtn'); fb.hidden = S.view === 'both'; document.getElementById('segCfg').hidden = S.view === 'both';
+    fb.innerHTML = CFG[S.cfg].closed ? I.open + 'Open the phone' : I.close + 'Close the phone';
+    document.getElementById('kept').innerHTML = keptText();
+  }
+  function seg(id, attr, val) { document.getElementById(id).querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset[attr] === val); }); }
+  function keptText() {
+    var what;
+    if (S.scene === 'appts') what = 'the chosen day, <b>' + (same(S.cal.sel, NOW) ? 'today' : dayName(S.cal.sel)) + '</b>';
+    else if (S.scene === 'estimate') { var r = S.est.rooms[S.est.room], f = FIELDS.filter(function (x) { return x[0] === S.est.field; })[0]; what = 'the room, <b>' + r.name + '</b>, the field, <b>' + f[1] + '</b>, and what is typed in it, <b>"' + esc(r[S.est.field]) + '"</b>'; }
+    else if (S.scene === 'jobs') what = S.jobs.cover === 'b' ? 'the open job, <b>' + JOBS.filter(function (x) { return x.id === S.jobs.sel; })[0].name + '</b>' : 'your place in the <b>job list</b>';
+    else what = S.inbox.cover === 'b' ? 'the open conversation with <b>' + THREADS.filter(function (x) { return x.id === S.inbox.sel; })[0].who + '</b>' + (S.inbox.draft[S.inbox.sel] ? ' and your half-typed reply' : '') : 'your place in the <b>inbox</b>';
+    if (S.view === 'both') return 'Both screens draw the same task: ' + what + '. Change it on either one and the other follows.';
+    return 'Kept across the fold: ' + what + '. Nothing is saved, sent or reloaded by folding.';
+  }
+  function fit() {
+    var both = S.view === 'both', total = stage.clientWidth, row = both && total >= 900, sumW = 0;
+    devices.forEach(function (d) { sumW += CFG[d.cfg].scr[0] + BEZ * 2; });
+    devices.forEach(function (d) {
+      var sz = CFG[d.cfg].scr, ow = sz[0] + BEZ * 2, oh = sz[1] + BEZ * 2, avail = total;
+      if (row) { avail = (ow / sumW) * (total - 22); d.slot.style.width = avail + 'px'; } else { d.slot.style.width = '100%'; }
+      var s = Math.min(1, avail / ow, 820 / oh);
+      d.duo.style.width = ow + 'px'; d.duo.style.height = oh + 'px';
+      d.duo.style.transform = 'translateX(-50%) scale(' + s + ')';
+      d.box.style.height = Math.ceil(oh * s) + 'px';
+    });
+  }
+  function setCfg(k) {
+    if (S.view === 'both' || k === S.cfg) return;
+    S.cfg = k; var d = devices[0]; d.cfg = k;
+    /* a month that was only being browsed is not a choice: closing goes back to the chosen day's month */
+    if (CFG[k].closed || CFG[k].split) S.cal.month = new Date(S.cal.sel.getFullYear(), S.cal.sel.getMonth(), 1);
+    d.fx.classList.remove('flash'); void d.fx.offsetWidth; d.fx.classList.add('flash');
+    var kb = document.getElementById('kept'); kb.classList.remove('flash'); void kb.offsetWidth; kb.classList.add('flash');
+    render(); fit();
+  }
+  function estSync(src) {
+    var o = estCalc();
+    S.est.rooms.forEach(function (x, i) { o['dims' + i] = (x.len || '0') + ' x ' + (x.wid || '0') + ' x ' + (x.hgt || '0') + ' ft'; });
+    document.querySelectorAll('[data-out]').forEach(function (el) { if (o[el.dataset.out] != null) el.textContent = o[el.dataset.out]; });
+    document.querySelectorAll('input[data-field]').forEach(function (i) { if (i !== src) i.value = S.est.rooms[S.est.room][i.dataset.field]; });
+    devices.forEach(function (d) { d.cache.a = d.cache.b = null; });
+    document.getElementById('kept').innerHTML = keptText();
+  }
+  function clean(v) { v = String(v).replace(/[^0-9.]/g, ''); var i = v.indexOf('.'); if (i >= 0) v = v.slice(0, i + 1) + v.slice(i + 1).replace(/\./g, ''); return v.slice(0, 6); }
+
+  /* ---------- events ---------- */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.id === 'foldBtn') return setCfg(CFG[S.cfg].closed ? 'innerL' : 'outerP');
+    if (b.dataset.cfg) return setCfg(b.dataset.cfg);
+    if (b.dataset.scene) { S.scene = b.dataset.scene; return render(); }
+    if (b.dataset.view) { S.view = b.dataset.view; return build(); }
+    if (b.dataset.themeSet) { S.theme = b.dataset.themeSet; return render(); }
+    var act = b.dataset.act, E = S.est; if (!act) return;
+    if (act === 'day') { S.cal.sel = fromKey(b.dataset.k); S.cal.month = new Date(S.cal.sel.getFullYear(), S.cal.sel.getMonth(), 1); }
+    else if (act === 'mon') { S.cal.month = new Date(S.cal.month.getFullYear(), S.cal.month.getMonth() + (+b.dataset.d), 1); }
+    else if (act === 'today') { S.cal.sel = new Date(NOW); S.cal.month = new Date(NOW.getFullYear(), NOW.getMonth(), 1); }
+    else if (act === 'room') { E.room = +b.dataset.i; }
+    else if (act === 'room-step') { E.room = (E.room + (+b.dataset.d) + E.rooms.length) % E.rooms.length; }
+    else if (act === 'surf') { var on = E.rooms[E.room].on; on[b.dataset.k] = !on[b.dataset.k]; }
+    else if (act === 'field') { E.field = b.dataset.k; }
+    else if (act === 'key') { var r = E.rooms[E.room], k = b.dataset.k; r[E.field] = k === 'del' ? r[E.field].slice(0, -1) : clean(r[E.field] + k); }
+    else if (act === 'job') { S.jobs.sel = b.dataset.id; S.jobs.cover = 'b'; }
+    else if (act === 'task') { var arr = S.jobs.done[S.jobs.sel]; arr[+b.dataset.i] = !arr[+b.dataset.i]; S.jobs.cover = 'b'; }
+    else if (act === 'thread') { S.inbox.sel = b.dataset.id; S.inbox.cover = 'b'; THREADS.forEach(function (t) { if (t.id === b.dataset.id) t.unread = false; }); }
+    else if (act === 'send') { sendDraft(); }
+    else if (act === 'cover-a') { if (S.scene === 'jobs') S.jobs.cover = 'a'; else if (S.scene === 'inbox') S.inbox.cover = 'a'; }
+    render();
+  });
+  function sendDraft() {
+    var id = S.inbox.sel, text = (S.inbox.draft[id] || '').trim(); if (!text) return;
+    (S.inbox.sent[id] = S.inbox.sent[id] || []).push(['me', text]); S.inbox.draft[id] = '';
+  }
+  document.addEventListener('input', function (e) {
+    var ds = e.target.dataset || {};
+    if (ds.draft) {
+      S.inbox.draft[ds.draft] = e.target.value; S.inbox.cover = 'b';
+      document.querySelectorAll('[data-draft]').forEach(function (i) { if (i !== e.target) i.value = e.target.value; });
+      devices.forEach(function (d) { d.cache.b = null; });
+      document.getElementById('kept').innerHTML = keptText();
+    } else if (ds.field) {
+      var v = clean(e.target.value); if (v !== e.target.value) e.target.value = v;
+      S.est.rooms[S.est.room][ds.field] = v; estSync(e.target);
+    }
+  });
+  document.addEventListener('focusin', function (e) {
+    var f = e.target.dataset && e.target.dataset.field; if (!f || S.est.field === f) return;
+    S.est.field = f;
+    document.querySelectorAll('.dim').forEach(function (l) { var i = l.querySelector('input'); if (i) l.classList.toggle('active', i.dataset.field === f); });
+    devices.forEach(function (d) { d.cache.a = d.cache.b = null; });
+    document.getElementById('kept').innerHTML = keptText();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && e.target.dataset && e.target.dataset.draft) { sendDraft(); render(); }
+    else if ((e.key === 'f' || e.key === 'F') && !/INPUT|TEXTAREA/.test(e.target.tagName)) setCfg(CFG[S.cfg].closed ? 'innerL' : 'outerP');
+  });
+  window.addEventListener('resize', fit);
+  build();
+})();
+</script>
+</body>
+</html>
