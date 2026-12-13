@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Roofline exterior estimate: design preview</title>
+<style>
+  body {
+    --bg:#eef1fa; --ink:#141824; --muted:#5d6577; --card:#ffffff; --line:#dfe3ee; --soft:#f4f6fc; --pri:#2f5bea; --pri-ink:#ffffff;
+    --amber:#b45309; --amber-bg:#fff7e6; --amber-line:#f2c063;
+    --green:#047857; --green-bg:#e8f8f0; --green-line:#7fd3ad;
+    --one:#0e9aa7; --two:#7c3aed; --one-bg:#e3f6f8; --two-bg:#f1eaff;
+    --lawn:#6f9a5b; --lawn2:#5f8a4e; --tree:#33603a; --tree2:#274c2e; --road:#8a8f99; --drive:#c9c4b8; --roof:#b79a86; --roof2:#a58873; --roofhi:#c9ad98; --pool:#58b7d8;
+    margin:0; background:var(--bg); color:var(--ink);
+    font:16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  body[data-theme=dark] {
+    --bg:#0c0f19; --ink:#edf0f7; --muted:#98a1b5; --card:#171b29; --line:#2b3145; --soft:#1e2333; --pri:#6f93ff; --pri-ink:#0b1020;
+    --amber:#fbbf24; --amber-bg:#35270a; --amber-line:#8a6411;
+    --green:#6ee7b7; --green-bg:#0d3326; --green-line:#1f7a57;
+    --one:#4fd1dc; --two:#b79bff; --one-bg:#0f3237; --two-bg:#2a1f4a;
+    --lawn:#3f5f37; --lawn2:#36532f; --tree:#1f4027; --tree2:#18331f; --road:#4a4f5a; --drive:#77736a; --roof:#8a7263; --roof2:#7a6456; --roofhi:#9a8272; --pool:#2f86a6;
+  }
+  * { box-sizing:border-box; }
+  main { max-width:1080px; margin:0 auto; padding:20px 14px 80px; }
+  h1 { font-size:26px; line-height:1.2; margin:6px 0 8px; }
+  h2 { font-size:20px; margin:44px 0 6px; }
+  h3 { font-size:15px; margin:0 0 8px; }
+  p { margin:0 0 10px; color:var(--muted); }
+  .lead { color:var(--ink); }
+  .tag { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; padding:3px 9px; border-radius:999px; background:var(--amber-bg); color:var(--amber); border:1px solid var(--amber-line); }
+  .note { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
+  .note p:last-child { margin-bottom:0; }
+  .bar { position:sticky; top:0; z-index:20; background:var(--bg); padding:10px 0; border-bottom:1px solid var(--line); display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; }
+  .ctl { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--muted); font-weight:600; }
+  .seg { display:inline-flex; border:1px solid var(--line); border-radius:999px; overflow:hidden; background:var(--card); }
+  .seg button { font:inherit; font-size:13px; font-weight:700; border:0; background:transparent; color:var(--muted); padding:7px 13px; cursor:pointer; min-height:36px; }
+  .seg button[aria-pressed=true] { background:var(--pri); color:var(--pri-ink); }
+  button:focus-visible, input:focus-visible { outline:3px solid var(--pri); outline-offset:2px; }
+
+  .steps { display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; margin-top:14px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 14px; }
+  .step b { display:block; font-size:14px; }
+  .step span { font-size:13px; color:var(--muted); }
+  .step i { font-style:normal; display:inline-grid; place-items:center; width:24px; height:24px; border-radius:50%; background:var(--pri); color:var(--pri-ink); font-size:13px; font-weight:800; margin-bottom:6px; }
+
+  .frame { background:var(--soft); border:1px solid var(--line); border-radius:18px; padding:14px; margin-top:12px; }
+  .work { display:grid; grid-template-columns:minmax(0, 1.25fr) minmax(0, 1fr); gap:14px; align-items:start; }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; }
+  .addr { display:flex; gap:8px; margin-bottom:10px; }
+  .addr input { flex:1; min-width:0; font:inherit; font-size:15px; padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:var(--soft); color:var(--ink); }
+  .btn { font:inherit; font-size:14px; font-weight:700; border:0; border-radius:10px; padding:10px 14px; background:var(--pri); color:var(--pri-ink); cursor:pointer; min-height:44px; }
+  .btn.ghost { background:transparent; color:var(--pri); border:1px solid var(--line); }
+  .map { width:100%; height:auto; display:block; border-radius:12px; border:1px solid var(--line); }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+  .chip { font-size:12px; font-weight:700; padding:4px 9px; border-radius:999px; border:1px solid var(--line); background:var(--soft); color:var(--muted); }
+  .chip.ok { background:var(--green-bg); color:var(--green); border-color:var(--green-line); }
+  .chip.warn { background:var(--amber-bg); color:var(--amber); border-color:var(--amber-line); }
+  .legend { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:13px; color:var(--muted); margin-top:10px; }
+  .legend i { display:inline-block; width:18px; height:4px; border-radius:2px; vertical-align:middle; margin-right:6px; }
+  .cap { font-size:13px; color:var(--muted); margin:8px 2px 0; }
+
+  .kpis { display:grid; grid-template-columns:repeat(2, 1fr); gap:8px; }
+  .kpi { background:var(--soft); border:1px solid var(--line); border-radius:12px; padding:10px 12px; }
+  .kpi small { display:block; font-size:12px; color:var(--muted); font-weight:600; }
+  .kpi b { font-size:20px; font-variant-numeric:tabular-nums; }
+  .kpi em { font-style:normal; font-size:12px; color:var(--muted); }
+  .confirm { margin-top:12px; border-top:1px solid var(--line); padding-top:12px; }
+  .confirm .row { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:6px 0; font-size:14px; }
+  .confirm .row > span { color:var(--ink); font-weight:600; }
+  .confirm .row small { display:block; color:var(--muted); font-weight:500; font-size:12px; }
+  .dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; }
+  table.est { width:100%; border-collapse:collapse; margin-top:12px; font-size:14px; }
+  table.est td { padding:7px 0; border-top:1px solid var(--line); vertical-align:top; }
+  table.est td:last-child { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; font-weight:600; }
+  table.est small { color:var(--muted); display:block; font-size:12px; }
+  .total { display:flex; justify-content:space-between; align-items:baseline; margin-top:10px; padding-top:10px; border-top:2px solid var(--ink); }
+  .total b { font-size:26px; font-variant-numeric:tabular-nums; }
+  .range { font-size:13px; color:var(--muted); text-align:right; }
+  .actions { display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; }
+
+  .phone { width:320px; max-width:100%; margin:0 auto; background:var(--card); border:1px solid var(--line); border-radius:28px; padding:16px; }
+  .phone h3 { font-size:18px; margin-bottom:4px; }
+  .big { font-size:30px; font-weight:800; line-height:1.15; margin:10px 0 2px; font-variant-numeric:tabular-nums; }
+  .two { display:grid; grid-template-columns:minmax(0, 320px) minmax(0, 1fr); gap:18px; align-items:start; }
+  ul.plain { margin:0; padding-left:18px; color:var(--muted); }
+  ul.plain li { margin-bottom:6px; }
+  body[data-view=rep] [data-show=lead], body[data-view=lead] [data-show=rep] { display:none; }
+
+  @media (max-width:820px) {
+    .work, .two { grid-template-columns:minmax(0, 1fr); }
+    .steps { grid-template-columns:repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body data-theme="light" data-view="rep">
+<main>
+  <span class="tag">Design preview. Invented data only. Nothing is built.</span>
+  <h1>Roofline exterior estimate</h1>
+  <p class="lead">Type an address, the roof is outlined from an overhead image, the wall height is read by comparing the roof edge with the ground just outside it, and the company's own production rates turn that into an exterior price. The estimator checks the outline and confirms before anything is sent.</p>
+  <p>Every address, measurement, rate and price on this page is made up for the mockup. The overhead view is a drawing, not a photo of a real home.</p>
+
+  <div class="bar">
+    <div class="ctl">Screen
+      <div class="seg" role="group" aria-label="Screen">
+        <button type="button" data-view-btn="rep" aria-pressed="true">Estimator</button>
+        <button type="button" data-view-btn="lead">Website visitor</button>
+      </div>
+    </div>
+    <div class="ctl">Theme
+      <div class="seg" role="group" aria-label="Theme">
+        <button type="button" data-theme-btn="light" aria-pressed="true">Light</button>
+        <button type="button" data-theme-btn="dark">Dark</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="steps" data-show="rep">
+    <div class="step"><i>1</i><b>Address in</b><span>One field. The building nearest the pin is selected.</span></div>
+    <div class="step"><i>2</i><b>Roof outlined</b><span>The outline is highlighted on the overhead image. Drag a corner if it is off.</span></div>
+    <div class="step"><i>3</i><b>Height read</b><span>Roof edge compared with the ground just outside the outline, run by run.</span></div>
+    <div class="step"><i>4</i><b>Priced and confirmed</b><span>Wall square feet go through the company's rates. The estimator confirms.</span></div>
+  </div>
+
+  <h2 data-show="rep">Estimator screen</h2>
+  <div class="frame" data-show="rep">
+    <div class="work">
+      <div class="panel">
+        <div class="addr">
+          <input type="text" value="1482 Example Harbor Way" aria-label="Property address">
+          <button class="btn" type="button">Measure</button>
+        </div>
+        <svg class="map" viewBox="0 0 640 500" role="img" aria-label="Drawn overhead view of a house with the roof outline highlighted">
+          <rect width="640" height="500" fill="var(--lawn)"/>
+          <rect y="0" width="640" height="52" fill="var(--road)"/>
+          <path d="M0 26 H640" stroke="#e9e4c8" stroke-width="2" stroke-dasharray="18 14" opacity=".7"/>
+          <rect x="356" y="52" width="150" height="62" fill="var(--drive)"/>
+          <rect x="40" y="330" width="96" height="120" rx="10" fill="var(--lawn2)"/>
+          <rect x="396" y="340" width="168" height="100" rx="16" fill="var(--drive)"/>
+          <rect x="420" y="358" width="120" height="64" rx="22" fill="var(--pool)"/>
+          <!-- roof: one-story part -->
+          <path d="M170 110 H314 V422 H170 Z" fill="var(--roof)"/>
+          <path d="M170 110 L242 182 L314 110 M242 182 V350 L170 422 M242 350 L314 422" stroke="var(--roof2)" stroke-width="2" fill="none"/>
+          <!-- roof: two-story part -->
+          <path d="M314 110 H530 V302 H314 Z" fill="var(--roofhi)"/>
+          <path d="M314 110 L410 206 L314 302 M410 206 H434 M530 110 L434 206 L530 302" stroke="var(--roof2)" stroke-width="2" fill="none"/>
+          <!-- ground ring -->
+          <path d="M150 90 H550 V322 H334 V442 H150 Z" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 6" opacity=".75"/>
+          <!-- outline by height -->
+          <path d="M314 110 H170 V422 H314 V302" fill="none" stroke="var(--one)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M314 110 H530 V302 H314" fill="none" stroke="var(--two)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+          <path id="lanai" d="M314 322 V402" stroke="var(--amber)" stroke-width="7" stroke-dasharray="3 7" stroke-linecap="round"/>
+          <g fill="#ffffff" stroke="#141824" stroke-width="1.5">
+            <circle cx="170" cy="110" r="5"/><circle cx="314" cy="110" r="5"/><circle cx="530" cy="110" r="5"/>
+            <circle cx="530" cy="302" r="5"/><circle cx="314" cy="302" r="5"/><circle cx="314" cy="422" r="5"/><circle cx="170" cy="422" r="5"/>
+          </g>
+          <!-- trees -->
+          <circle cx="92" cy="150" r="46" fill="var(--tree)"/><circle cx="74" cy="134" r="26" fill="var(--tree2)"/>
+          <circle cx="588" cy="236" r="40" fill="var(--tree)"/><circle cx="600" cy="220" r="20" fill="var(--tree2)"/>
+          <circle cx="104" cy="468" r="30" fill="var(--tree)"/>
+          <g font-size="13" font-weight="700" fill="#ffffff" stroke="#141824" stroke-width="3" paint-order="stroke" text-anchor="middle">
+            <text x="242" y="100">24 ft</text><text x="422" y="100">36 ft</text><text x="560" y="212">32 ft</text>
+            <text x="422" y="322">36 ft</text><text x="346" y="368">20 ft</text><text x="242" y="444">24 ft</text><text x="140" y="270">52 ft</text>
+          </g>
+        </svg>
+        <div class="legend">
+          <span><i style="background:var(--one)"></i>One-story run</span>
+          <span><i style="background:var(--two)"></i>Two-story run</span>
+          <span><i style="background:var(--amber)"></i>Needs a look</span>
+          <span><i style="background:transparent;border-top:2px dashed var(--muted);height:0"></i>Ground used for height</span>
+        </div>
+        <div class="chips">
+          <span class="chip ok">Image from March 2025</span>
+          <span class="chip ok">High detail</span>
+          <span class="chip ok">Ground visible on all sides</span>
+          <span class="chip warn">1 run to confirm</span>
+        </div>
+
+        <h3 style="margin-top:16px">Roof edge above the ground, walking the outline</h3>
+        <svg class="map" viewBox="0 0 640 170" role="img" aria-label="Height of the roof edge above the ground along the outline">
+          <rect width="640" height="170" fill="var(--soft)"/>
+          <g stroke="var(--line)" stroke-width="1"><path d="M48 30 H624 M48 80 H624 M48 130 H624"/></g>
+          <g font-size="11" fill="var(--muted)"><text x="8" y="34">20 ft</text><text x="8" y="84">10 ft</text><text x="14" y="134">0 ft</text>
+            <text x="48" y="160">Start</text><text x="560" y="160">224 ft</text></g>
+          <path d="M48 85 H110 " stroke="var(--one)" stroke-width="4" fill="none"/>
+          <path d="M110 85 V35 H377 V85" stroke="var(--two)" stroke-width="4" fill="none" stroke-linejoin="round"/>
+          <path d="M377 85 H624" stroke="var(--one)" stroke-width="4" fill="none"/>
+          <path d="M377 85 H428" stroke="var(--amber)" stroke-width="4" stroke-dasharray="3 6" fill="none"/>
+        </svg>
+        <p class="cap">Two clear levels: about 9 ft and about 19 ft. That is how the one-story and two-story runs are told apart.</p>
+      </div>
+
+      <div class="panel">
+        <h3>Measured from the image</h3>
+        <div class="kpis">
+          <div class="kpi"><small>Perimeter</small><b>224 ft</b> <em>7 runs</em></div>
+          <div class="kpi"><small>Stories</small><b>1 and 2</b> <em>mixed</em></div>
+          <div class="kpi"><small>Wall area</small><b id="k-area">3,056</b> <em>sq ft</em></div>
+          <div class="kpi"><small>Soffit and fascia</small><b>224 ft</b></div>
+        </div>
+
+        <div class="confirm">
+          <h3>Estimator confirms</h3>
+          <div class="row"><span><i class="dot" style="background:var(--one)"></i>One-story wall height<small>120 ft of the outline</small></span>
+            <div class="seg" role="group" aria-label="One-story wall height"><button type="button" data-h1="8">8</button><button type="button" data-h1="9" aria-pressed="true">9</button><button type="button" data-h1="10">10</button></div></div>
+          <div class="row"><span><i class="dot" style="background:var(--two)"></i>Two-story wall height<small>104 ft of the outline</small></span>
+            <div class="seg" role="group" aria-label="Two-story wall height"><button type="button" data-h2="18">18</button><button type="button" data-h2="19" aria-pressed="true">19</button><button type="button" data-h2="20">20</button></div></div>
+          <div class="row"><span><i class="dot" style="background:var(--amber)"></i>Covered patio on the 20 ft run<small>Roof with no wall under it?</small></span>
+            <div class="seg" role="group" aria-label="Covered patio"><button type="button" data-lanai="wall" aria-pressed="true">Wall</button><button type="button" data-lanai="open">Open</button></div></div>
+          <div class="row"><span>Upper wall above the lower roof<small>32 ft where the second story rises</small></span>
+            <div class="seg" role="group" aria-label="Upper wall"><button type="button" data-step="yes" aria-pressed="true">Include</button><button type="button" data-step="no">Skip</button></div></div>
+        </div>
+
+        <table class="est" aria-label="Estimate lines">
+          <tr><td>Exterior walls, 2 coats<small id="l-walls">3,056 sq ft at $1.35</small></td><td id="p-walls">$4,126</td></tr>
+          <tr id="r-step"><td>Upper wall above lower roof<small id="l-step">320 sq ft at $1.35</small></td><td id="p-step">$432</td></tr>
+          <tr><td>Soffit and fascia<small>224 ft at $3.10</small></td><td>$694</td></tr>
+          <tr><td>Pressure wash<small>From perimeter</small></td><td>$590</td></tr>
+          <tr><td>Doors and garage door<small>Added by the estimator</small></td><td>$650</td></tr>
+          <tr><td>Package markup<small>20 percent</small></td><td id="p-mark">$1,298</td></tr>
+        </table>
+        <div class="total"><span>Exterior price</span><b id="p-total">$7,790</b></div>
+        <div class="range" id="p-range">Before you confirmed, the range shown was $6,900 to $8,700</div>
+        <div class="actions">
+          <button class="btn" type="button">Add to proposal</button>
+          <button class="btn ghost" type="button">Edit outline</button>
+        </div>
+        <p class="cap">The rates and markup come from the company's existing production rates. Nothing here changes how a proposal is priced: it fills in the same perimeter and height the estimator types today.</p>
+      </div>
+    </div>
+  </div>
+
+  <h2 data-show="lead">Website visitor screen</h2>
+  <div class="frame" data-show="lead">
+    <div class="two">
+      <div class="phone">
+        <h3>Get a ballpark for your exterior</h3>
+        <p>We measure your home from an overhead image. Takes a few seconds.</p>
+        <div class="addr"><input type="text" value="1482 Example Harbor Way" aria-label="Your address"></div>
+        <svg class="map" viewBox="130 70 440 390" role="img" aria-label="Drawn overhead view with the roof outlined">
+          <rect x="130" y="70" width="440" height="390" fill="var(--lawn)"/>
+          <path d="M170 110 H314 V422 H170 Z" fill="var(--roof)"/>
+          <path d="M314 110 H530 V302 H314 Z" fill="var(--roofhi)"/>
+          <path d="M170 110 H530 V302 H314 V422 H170 Z" fill="none" stroke="var(--pri)" stroke-width="6" stroke-linejoin="round"/>
+        </svg>
+        <p class="cap">Is this your home? <b style="color:var(--pri)">Yes</b> / Not quite</p>
+        <div class="big">$6,900 to $8,700</div>
+        <p>Typical full exterior repaint for a home this size, two coats. Your exact price is confirmed on a free visit.</p>
+        <button class="btn" type="button" style="width:100%">Book my free exact quote</button>
+      </div>
+      <div class="note">
+        <h3>How the visitor version differs</h3>
+        <ul class="plain">
+          <li>It shows a range, never a single number. Scope the image cannot see (surface texture, number of coats, doors, repairs) moves the price more than the measuring does.</li>
+          <li>The visitor confirms the outline is their home. If the image is old, tree cover hides the ground, or no building is found, it skips the range and goes straight to booking.</li>
+          <li>The lead arrives with the outline, the measurements and the range already attached, so the estimator starts from them instead of from zero.</li>
+          <li>The range width and wording are the company's to set.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h2>What the estimator is asked to check</h2>
+  <div class="note">
+    <ul class="plain">
+      <li><b style="color:var(--ink)">The outline.</b> Trees over the roof and attached structures are where an outline goes wrong. Corners can be dragged.</li>
+      <li><b style="color:var(--ink)">Roof with no wall under it.</b> Covered patios and entries count as perimeter from above. One tap removes them.</li>
+      <li><b style="color:var(--ink)">Wall height.</b> The reading is snapped to the nearest usual height and can be changed with one tap.</li>
+      <li><b style="color:var(--ink)">Image date.</b> Shown on every result. A home built or added onto after the image was taken is flagged instead of measured.</li>
+    </ul>
+  </div>
+</main>
+<script>
+(function () {
+  var s = { h1: 9, h2: 19, lanai: "wall", step: "yes" };
+  var RATE = 1.35, FIXED = 694 + 590 + 650, MARK = 0.20;
+  function money(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
+  function press(sel, attr, val) {
+    document.querySelectorAll(sel).forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute(attr) === String(val))); });
+  }
+  function render() {
+    var one = 120 - (s.lanai === "open" ? 20 : 0);
+    var walls = one * s.h1 + 104 * s.h2;
+    var step = s.step === "yes" ? 32 * (s.h2 - s.h1) : 0;
+    var sub = (walls + step) * RATE + FIXED;
+    document.getElementById("k-area").textContent = (walls + step).toLocaleString("en-US");
+    document.getElementById("l-walls").textContent = walls.toLocaleString("en-US") + " sq ft at $1.35";
+    document.getElementById("p-walls").textContent = money(walls * RATE);
+    document.getElementById("r-step").style.display = step ? "" : "none";
+    document.getElementById("l-step").textContent = step.toLocaleString("en-US") + " sq ft at $1.35";
+    document.getElementById("p-step").textContent = money(step * RATE);
+    document.getElementById("p-mark").textContent = money(sub * MARK);
+    document.getElementById("p-total").textContent = money(sub * (1 + MARK));
+    document.getElementById("lanai").style.display = s.lanai === "open" ? "none" : "";
+    press("[data-h1]", "data-h1", s.h1); press("[data-h2]", "data-h2", s.h2);
+    press("[data-lanai]", "data-lanai", s.lanai); press("[data-step]", "data-step", s.step);
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.h1) s.h1 = +b.dataset.h1;
+    else if (b.dataset.h2) s.h2 = +b.dataset.h2;
+    else if (b.dataset.lanai) s.lanai = b.dataset.lanai;
+    else if (b.dataset.step) s.step = b.dataset.step;
+    else if (b.dataset.themeBtn) { document.body.dataset.theme = b.dataset.themeBtn; press("[data-theme-btn]", "data-theme-btn", b.dataset.themeBtn); return; }
+    else if (b.dataset.viewBtn) { document.body.dataset.view = b.dataset.viewBtn; press("[data-view-btn]", "data-view-btn", b.dataset.viewBtn); return; }
+    else return;
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>
