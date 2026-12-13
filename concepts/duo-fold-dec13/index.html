@@ -538,12 +538,14 @@
         }
       });
       /* system areas (drawn as Safari gives them) */
-      box(d.vp, 0, top, W, H, 1);
+      /* two apps side by side: each keeps its controls on its outer edge, so ours are on the left */
+      var vx = C.split ? STRIP : 0;
+      box(d.vp, vx, top, W, H, 1);
       box(d.top, 0, 0, sw, sh - H, C.bar === 't');
-      box(d.s1, W, 0, STRIP, C.strip ? H : sh, !!C.strip);
+      box(d.s1, C.split ? 0 : W, 0, STRIP, C.strip ? H : sh, !!C.strip);
       box(d.b1, 0, H, sw, sh - H, C.bar === 'b');
-      box(d.other, W + STRIP + DIV, 0, C.split ? W : 0, H, !!C.split);
-      box(d.s2, W + STRIP + DIV + W, 0, STRIP, H, !!C.split);
+      box(d.other, vx + W + DIV, 0, C.split ? W : 0, H, !!C.split);
+      box(d.s2, vx + W + DIV + W, 0, STRIP, H, !!C.split);
       /* panes */
       var A = d.panes.a, B = d.panes.b; A.dataset.edge = ''; B.dataset.edge = '';
       if (sc.mode === 'fold' && C.fold === 'v') { var x = sw / 2; box(A, 0, 0, x - GAP / 2, H, 1); box(B, x + GAP / 2, 0, W - x - GAP / 2, H, 1); }
