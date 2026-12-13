@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
 <title>SnapCoat on iPhone Duo: concept preview</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -224,7 +225,15 @@
   .v.a { background:var(--warn-soft); color:var(--warn); }
   .wrap { overflow-x:auto; }
   footer { margin-top:40px; font-size:13.5px; color:var(--ink3); border-top:1px solid var(--hair); padding-top:14px; }
-  @media (max-width:700px) { .turn { display:block; } .foldbtn { margin-left:0; width:100%; justify-content:center; order:-1; } .tbl td:first-child { width:32%; } }
+  @media (max-width:700px) {
+    .turn { display:block; } .tbl td:first-child { width:32%; }
+    /* on a phone the controls scroll away and only the fold button stays, at the thumb */
+    .bar { position:static; }
+    .seg { flex-wrap:nowrap; overflow-x:auto; max-width:100%; scrollbar-width:none; }
+    .seg::-webkit-scrollbar { display:none; }
+    .seg button { flex:none; white-space:nowrap; }
+    .foldbtn { position:fixed; left:14px; right:14px; bottom:max(14px, env(safe-area-inset-bottom)); margin:0; justify-content:center; z-index:40; box-shadow:0 10px 30px rgb(10 20 50 / .35); }
+  }
   @media (prefers-reduced-motion:reduce) { :root { --fold:1ms; } .foldfx.flash, .kept.flash, button.dim.active b::after { animation:none; } }
 </style>
 </head>
