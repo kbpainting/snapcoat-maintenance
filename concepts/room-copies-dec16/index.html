@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Duplicate a room: Number of copies</title>
+<style>
+  :root { --ink: #14171f; --soft: #5a6172; --line: #e3e6ee; --page: #f5f6fa; --card: #ffffff; --blue: #2563eb; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width: 520px; margin: 0 auto; padding: 28px 10px 56px; }
+  h1, .lead, .note, h2 { padding: 0 6px; }
+  h1 { font-size: 27px; line-height: 1.2; margin: 0 0 10px; letter-spacing: -0.01em; text-wrap: balance; }
+  .lead { margin: 0 0 6px; color: var(--soft); }
+  .note { margin: 0 0 26px; color: var(--soft); font-size: 14px; }
+  h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--soft); margin: 40px 0 14px; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px 10px 10px; margin: 0 0 18px; }
+  .step h3, .step p { padding: 0 6px; }
+  .step .n { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 700; font-size: 15px; margin-right: 10px; flex: none; }
+  .step h3 { display: flex; align-items: center; font-size: 19px; line-height: 1.25; margin: 0 0 8px; }
+  .step p { margin: 0 0 14px; }
+  .step b { font-weight: 650; }
+  .shot { display: block; width: 100%; max-width: 390px; height: auto; margin: 0 auto; border: 1px solid var(--line); border-radius: 22px; background: #eef0f5; }
+  .shot.wide { max-width: 100%; border-radius: 14px; }
+  ul { margin: 0; padding-left: 20px; }
+  li { margin: 0 0 8px; }
+  .facts { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 16px 10px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Duplicate a room: Number of copies</h1>
+  <p class="lead">Copy one room up to 20 times in one go, from the Rooms step of the proposal builder.</p>
+  <p class="note">Pictures are from the test site with test data only. Phone size, light theme, unless a picture says otherwise.</p>
+
+  <section class="step">
+    <h3><span class="n">1</span>Open the room and tap More</h3>
+    <p>On the Rooms step, open the room you want to copy and scroll to the bottom of it. Tap <b>More</b>, next to Photos.</p>
+    <img class="shot" src="01-room-more.png" width="780" height="1688" alt="The bottom of an open room card in the proposal builder, with the buttons Add Surface, Photos, More and delete.">
+  </section>
+
+  <section class="step">
+    <h3><span class="n">2</span>Tap Duplicate</h3>
+    <p>A short menu opens. Tap <b>Duplicate</b>.</p>
+    <img class="shot" src="02-menu-duplicate.png" width="780" height="1688" loading="lazy" alt="The room menu listing Edit Room, Change Materials, Duplicate, Move Up and Move Down. Duplicate is outlined.">
+  </section>
+
+  <section class="step">
+    <h3><span class="n">3</span>Find Number of copies</h3>
+    <p>The Duplicate box now has <b>Number of copies</b>, with a minus and a plus. It starts at 1, which works exactly like Duplicate did before.</p>
+    <img class="shot" src="03-dialog-one-copy.png" width="780" height="1688" loading="lazy" alt="The Duplicate Master Bedroom box. Number of copies shows 1 between a minus and a plus button. Below it: Makes one copy. Up to 20 at a time.">
+  </section>
+
+  <section class="step">
+    <h3><span class="n">4</span>Tap plus to set how many</h3>
+    <p>Tap <b>+</b> until you reach the number you want, or type it. The line under it tells you what you will get: <b>Makes 5 copies, named "Master Bedroom (2)" to "Master Bedroom (6)".</b> Then tap <b>Copy with surfaces</b> (or <b>Room only</b> for empty copies).</p>
+    <img class="shot" src="04-dialog-five-copies.png" width="780" height="1688" loading="lazy" alt="The same box with Number of copies set to 5. Below it: Makes 5 copies, named Master Bedroom (2) to Master Bedroom (6).">
+  </section>
+
+  <section class="step">
+    <h3><span class="n">5</span>The copies are made</h3>
+    <p>A message confirms it: <b>5 copies created</b>. The first copy opens so you can check it. The total at the bottom updates right away.</p>
+    <img class="shot" src="05-copies-created.png" width="780" height="1688" loading="lazy" alt="The Rooms step after copying. A message at the top reads: 5 copies created, Master Bedroom (2) to Master Bedroom (6), each with 11 surfaces.">
+  </section>
+
+  <section class="step">
+    <h3><span class="n">6</span>All the rooms are in the proposal</h3>
+    <p>The copies sit right under the original, in order: Master Bedroom, then (2), (3), (4), and on down to (6). Each one is its own room with its own price, so you can still edit or delete any of them.</p>
+    <img class="shot" src="06-rooms-after.png" width="780" height="1688" loading="lazy" alt="The room list showing Master Bedroom, Master Bedroom (2), Master Bedroom (3) and Master Bedroom (4), each at the same price, with the list continuing below.">
+  </section>
+
+  <h2>Good to know</h2>
+  <div class="facts">
+    <ul>
+      <li>1 to 20 copies at a time. Zero, a blank or letters are not accepted, and the Copy buttons wait until the number is fixed.</li>
+      <li>If you type a new name first, the copies follow it: "Guest Room", "Guest Room (2)", and so on.</li>
+      <li>If you change the size in the box, every copy gets that size.</li>
+      <li>A room with no surfaces skips this box and makes one copy straight away, as it always did.</li>
+    </ul>
+  </div>
+
+  <h2>Dark theme</h2>
+  <section class="step">
+    <p>The same box in the dark theme.</p>
+    <img class="shot" src="07-dark-dialog.png" width="780" height="1688" loading="lazy" alt="The Duplicate box in the dark theme with Number of copies set to 5.">
+  </section>
+
+  <h2>iPad</h2>
+  <section class="step">
+    <p>The same box on an iPad.</p>
+    <img class="shot wide" src="08-ipad-dialog.png" width="1640" height="2360" loading="lazy" alt="The Duplicate box on an iPad with Number of copies set to 5.">
+  </section>
+</main>
+</body>
+</html>
