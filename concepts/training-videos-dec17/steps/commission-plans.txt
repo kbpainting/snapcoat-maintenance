@@ -1,0 +1,19 @@
+# Build a Commission Plan
+
+Build a pay structure once, then assign it to whoever is on it. People without a plan keep the standard settings on their profile.
+
+**Where:** Settings > Commission Plans
+
+## Steps
+
+1. Open **Settings**, then **Commission Plans**.
+2. Give the plan a **name** your team will recognize.
+3. Pick **how the rate is chosen**: one flat rate, or a rate that goes up with how much they sold, their closing rate, job profit, or a count.
+4. Pick **what it pays on**: the sale amount, the project value, gross profit, profit above a floor, or a flat amount each.
+5. Type the **rate**.
+6. Check **What this pays on a sample job** before you save. Change the job total to test the numbers.
+7. Click **Create plan**. Then assign it to a person under **Settings > Users > Commission**.
+
+## Good to know
+
+- Use **Add another component** when a plan pays more than one way, for example a percent of the sale plus a flat amount per appointment set.

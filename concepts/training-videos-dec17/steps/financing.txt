@@ -1,0 +1,20 @@
+# Set Up 3rd Party Financing
+
+Show customers an estimated monthly payment and a link to apply with your financing provider, right on the proposal. It is display only. Payments still run through your normal process.
+
+**Where:** Settings > 3rd Party Financing
+
+## Steps
+
+1. Open **Settings**, then **3rd Party Financing**. It sits under Payments & plan.
+2. Turn on **Enable financing display**.
+3. Type your **Provider name** and paste your **Apply link**. Customers open that link to apply directly with your provider.
+4. Under **Financing plans**, click **Add plan** for each promo you are enrolled in. Enter the months and the minimum job total it applies to.
+5. Check the **Customer preview** to see what a customer will see on a sample proposal.
+6. Click **Save financing settings**.
+
+## Good to know
+
+- The estimated payment is the total divided by the months. It is an estimate for equal-payment promos.
+- Replace the disclosure line with your provider's approved wording if they give you one.
+- SnapCoat never collects the application. The customer applies on your provider's site.

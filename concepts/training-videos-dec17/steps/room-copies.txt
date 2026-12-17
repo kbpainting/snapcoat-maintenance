@@ -1,0 +1,19 @@
+# Duplicate a Room in One Step
+
+Bidding a house with five bedrooms the same size? Build one room, then make up to 20 copies at once, surfaces and prices included.
+
+**Where:** Proposal Builder > Rooms step
+
+## Steps
+
+1. Open your proposal and go to the **Rooms** step. Build one room the way you want it first: size, surfaces, coats.
+2. On that room, click **More**, then **Duplicate**.
+3. Set the **Number of copies** with the plus and minus buttons. The line under it shows the names the copies will get.
+4. If the other rooms are a different size, change the dimensions for the copies. Leave them alone to keep the same size.
+5. Click **Copy with surfaces** to bring the walls and ceiling too. **Room only** makes empty copies you fill in later.
+6. The copies land right under the original, already priced. Open any copy to adjust it.
+
+## Good to know
+
+- You can type your own name for the copies. The first copy gets that name and the rest are numbered after it.
+- The copy screen only opens for a room that already has surfaces. An empty room is copied once, right away.

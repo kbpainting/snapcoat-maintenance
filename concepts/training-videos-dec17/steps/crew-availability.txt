@@ -1,0 +1,20 @@
+# Set Up Crew Availability
+
+Let customers see your real openings on their proposal. You tell SnapCoat which weeks you have crews open and how many jobs you can start.
+
+**Where:** Settings > Crew Availability
+
+## Steps
+
+1. Open **Settings**, then **Crew Availability**.
+2. Look at **Scheduled work**. It shows what is already booked each week, straight from your project calendar.
+3. Under **Add window**, pick the category (Interiors, Exteriors or Cabinets) and the start date.
+4. Set **Total slots**: how many jobs you can start that week. Add a short note if it helps your team.
+5. Click **Add window**.
+6. The window now shows under its category with the open slots. As jobs book into that week, the open count goes down.
+7. Same openings next week? Click **Repeat last week**.
+
+## Good to know
+
+- At the bottom of the page, pick who gets the Monday reminder to update availability.
+- A job counts in the week it starts, the same as the project calendar.

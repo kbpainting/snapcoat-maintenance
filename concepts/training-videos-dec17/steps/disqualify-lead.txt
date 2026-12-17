@@ -1,0 +1,23 @@
+# Disqualify, Requalify or Delete a Lead
+
+Not every lead is a fit. Disqualify the ones that are not so they leave your pipeline and your numbers stay honest. You can bring one back any time, and admins can delete the junk for good.
+
+**Where:** Sales > Lead Manager, and Lost Leads under Sales > Sales Pipeline > Tools
+
+## Steps
+
+1. Open **Sales**, then **Lead Manager**.
+2. Find the lead. Search by name, email or phone.
+3. Open the menu on the lead (the three dots) and click **Disqualify**.
+4. Pick the reason. Add a note if it helps. The reasons feed your Lost Lead Analytics, so pick the real one.
+5. Click **Disqualify Lead**. It leaves your active pipeline.
+6. To see disqualified leads again, go to **Sales Pipeline**, click **Tools**, then **Lost Leads**.
+7. Changed your mind? Click **Requalify** on the lead and it goes back in the pipeline.
+8. Admins only: to remove a junk lead for good, click **Delete** on the lead.
+9. Confirm with **Delete Permanently**. This cannot be undone.
+
+## Good to know
+
+- A lead that has proposals, appointments or notes attached is kept. Delete is for junk and duplicates.
+- Only company admins and owners see the Delete button.
+- On a wide screen, Requalify and Delete show when you hover over the lead.

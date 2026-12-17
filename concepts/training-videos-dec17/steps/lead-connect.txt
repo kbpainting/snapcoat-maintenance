@@ -1,0 +1,22 @@
+# Set Up Lead Connect
+
+Lead Connect calls a new lead back in seconds. It rings your office first, tells you who the lead is, and connects you to the customer when a person on your side presses 1.
+
+**Where:** Settings > Lead Connect
+
+## Steps
+
+1. Open **Settings**, then **Lead Connect**.
+2. Read the four steps at the top so you know what your office will hear. The customer is only called after a person on your side presses 1.
+3. Under **Office line to ring**, type the phone number and give the line a name. Most companies use the one business line that rings the whole team.
+4. Save, then click **Send test call to this line** and answer it. The line has to pass a test call before real leads ring it.
+5. More than one line? Pick **Ring them all at once** or **Ring one at a time**.
+6. Set your **calling hours** and turn off the days you are closed. The office is only rung inside those hours.
+7. Click **Save changes**.
+8. After the test call passes, switch **Lead Connect** on.
+
+## Good to know
+
+- A voicemail box or a phone menu picking up does not count. Only a person pressing 1 connects the call.
+- Whatever hours you set, a customer is never called before 8:00 AM or after 8:00 PM.
+- Keep the ring time shorter than your voicemail pickup so voicemail does not answer.

@@ -1,0 +1,21 @@
+# Connect Your AI Assistant
+
+Connect Claude, ChatGPT or your own AI agent to your SnapCoat data and ask it questions about your leads, proposals and jobs. It is read-only and only sees your company.
+
+**Where:** Settings > AI Connection
+
+## Steps
+
+1. Open **Settings**, then **AI Connection**.
+2. Under **Connect your AI**, click the assistant you use (Claude, ChatGPT or Grok).
+3. Your **server URL** is already copied for you. That address is the only thing you paste. No key, no client ID, no secret.
+4. Click **Open Claude connectors**, then choose **Add custom connector** in Claude.
+5. Name it **SnapCoat**, paste the URL and press **Connect**. Then sign in to SnapCoat and approve read-only access.
+6. Back in SnapCoat, **Connected apps** shows what is linked. Click a permission to turn it off, or disconnect at any time.
+7. Read **What your AI can and cannot do**. It can read and report. It cannot change, delete or create anything.
+8. Using another tool? Click **Create key** and name it after the tool. Make one key per tool, so you can revoke one without breaking the rest.
+
+## Good to know
+
+- Good first question: which lead sources closed the most last quarter?
+- The AI never sees another company's data, passwords, keys or payment details.

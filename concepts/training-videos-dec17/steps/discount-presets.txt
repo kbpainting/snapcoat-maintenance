@@ -1,0 +1,21 @@
+# Set Up Discount Presets
+
+Give your reps named discounts they can apply in one click, like a military or neighbor discount. The name shows on the proposal, so the customer sees exactly what they got.
+
+**Where:** Settings > Override Code Settings > Discount Presets
+
+## Steps
+
+1. Open **Settings**, then **Override Code Settings**. **Discount Presets** is the first card.
+2. Type the **name** the customer will see. It shows on the proposal, the portal and the PDF.
+3. Pick **$** or **%** and type the **amount**.
+4. Leave **Pre-approved** on so any rep can apply it without an override code. Turn it off and the preset follows your override rules.
+5. Click **Add**.
+6. In the proposal builder, click **Discount** on the Rooms step.
+7. Pick your preset by name. The amount fills in for you.
+8. Click **Apply**. The discount shows on the proposal under that name.
+
+## Good to know
+
+- Custom amounts typed by hand still follow your override code rules.
+- Discount Reporting on the same page shows what your discounts cost you on accepted proposals.

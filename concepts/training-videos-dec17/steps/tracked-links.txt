@@ -1,0 +1,20 @@
+# Tracked Links and the Website Snippet
+
+Know where every lead came from. Make one link for each place you advertise, and paste one piece of code on your website so leads from ads keep their ad tags.
+
+**Where:** Growth > Lead Form Builder
+
+## Steps
+
+1. Open **Growth**, then **Lead Form Builder**.
+2. Under **Tracked Links**, type where the link will be used. Example: Facebook Ad, Google profile, yard sign, missed call text.
+3. Click **Create**.
+4. Click **Copy** next to the new link and use that link for that source only. Every lead that comes in through it is tagged with the source.
+5. Running ads to your own website? Scroll down to **Website Snippet**.
+6. Click **Copy Code** and paste it once in your website footer or custom code area, so it loads on every page.
+
+## Good to know
+
+- Make one link per source. If two places share a link you cannot tell them apart later.
+- The snippet only changes links that point to your SnapCoat form. A visitor who did not come from an ad gets the same link as before.
+- Keep linking to your form the way you do now. Tracked links work with the snippet too.

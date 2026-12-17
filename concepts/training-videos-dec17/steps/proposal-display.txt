@@ -1,0 +1,22 @@
+# Choose What Shows on Your Proposal
+
+Control how your proposal looks to the customer: the size of your logo over the banner (or no logo at all) and whether the estimated job length shows.
+
+**Where:** Settings > Proposal Templates
+
+## Steps
+
+1. Open **Settings**, then **Proposal Templates**. Each template controls how its proposals look to the customer.
+2. Click **Edit** on the template you use.
+3. Under **Header & Branding**, open **Logo Size**. It sets the large logo at the top of the customer proposal.
+4. Pick **Small**, **Medium** or **Large**. The Live Preview shows the change.
+5. Pick **Hidden** to take the big logo off the top, so nothing covers your banner. Your logo still shows in the proposal header further down.
+6. Scroll to **Display Options** and find **Show estimated duration**. That is the Estimated Duration line under Investment on the proposal.
+7. Uncheck it to leave the job length off new proposals.
+8. Click **Update Template**. New proposals made from this template use these settings.
+
+## Good to know
+
+- These are set per template. If you use more than one template, set each one.
+- Prices are not affected by any of this. It only changes what the customer sees.
+- A rep can still turn the estimated duration on or off on a single proposal.
