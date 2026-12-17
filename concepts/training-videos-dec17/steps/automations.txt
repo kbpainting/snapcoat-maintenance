@@ -1,0 +1,23 @@
+# Automations and SMS Templates
+
+Automations send a text or email on their own when something happens: a new lead, a booked appointment, a sent proposal, a payment. You write the message once.
+
+**Where:** Growth > Automations
+
+## Steps
+
+1. Open **Growth**, then **Automations**. Texts and emails that send on their own when something happens.
+2. **Customer Automations** go to your customer. **Company Automations** go to your team. Each one has its own ON and OFF switch.
+3. Click **SMS Templates** to see your text messages. Every template shows when it sends and a preview of the message.
+4. Click **Create SMS Template**. Start a new automatic text.
+5. Name it and pick the **Trigger Event**. The trigger is what sets it off: a new lead, a booked appointment, a sent proposal, a payment.
+6. Set the **Timing**. Send right away, or a set time before or after the event.
+7. Write the message. Click a variable to drop in the name, date or link. Variables fill in for each customer when the text sends.
+8. Save it. New templates start **OFF**. Flip the switch on the template when you are ready for it to send.
+9. Turn a template on with its switch. **Execution History** shows what was sent. Every automatic message is logged with its time and result.
+
+## Good to know
+
+- New templates start OFF. Nothing sends until you flip the switch.
+- Use variables for the name, date and links so every message reads personal.
+- Keep timing friendly. Avoid texts that would land late at night.

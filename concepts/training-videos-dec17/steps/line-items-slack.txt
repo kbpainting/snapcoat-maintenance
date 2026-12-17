@@ -1,0 +1,21 @@
+# Line Item Templates and Slack Alerts
+
+Save the extra items you sell again and again as templates, and send company alerts to the Slack channels your team already watches.
+
+**Where:** Settings > Line Item Templates, and Settings > Slack Integration
+
+## Steps
+
+1. Open **Settings**, then **Line Item Templates**. Templates are the extra items you sell again and again.
+2. Pick the service, then click **Add Template**. Each service keeps its own list: interior, exterior, cabinets.
+3. Name it and write the **description** your customer will read. The description prints on the proposal, so write it for the homeowner.
+4. Set the **Unit Price** and the default quantity. Your rep can still change both on the proposal.
+5. Click **Create Template**. It now shows in the proposal builder, ready to add in one click.
+6. Next, open **Slack Integration** in Settings. Connect your Slack workspace once. An admin does this.
+7. Under **Notification Routing**, pick a channel for each event. New lead, appointment booked, proposal sent, job sold, payment received and more.
+8. Flip **Active** on, and use **Test** to send a sample. Mention can tag a group, so the right people get pinged.
+
+## Good to know
+
+- Name templates the way your reps talk, so they are easy to find in the builder.
+- Send only the alerts a channel needs. Too many alerts get ignored.

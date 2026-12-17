@@ -1,0 +1,21 @@
+# The Customer Portal: What Your Customer Sees
+
+Your customer opens one link to see the proposal, accept it, pay, and follow the job. This video shows the portal from their side.
+
+**Where:** The link your customer gets by text or email
+
+## Steps
+
+1. This is what your customer sees when they open your proposal link. Your logo, your banner and your colors, from Company Details.
+2. The menu on the left holds their **proposals**, **invoices** and your documents. Insurance, warranty and your contact details are always one click away.
+3. The tabs walk them through the proposal, one part at a time. Overview, Packages, Scope, Terms, then Sign.
+4. On **Packages**, they compare your options and pick one. Each package shows its price, what is included and the warranty.
+5. **Scope** lists the rooms and the work, in plain words. So there is no question about what is being painted.
+6. **Terms** shows your terms and conditions. The same terms you set in your proposal template.
+7. On **Sign**, they sign on screen and pay the deposit. You are notified the moment they accept.
+8. **Approve & Pay** stays at the top the whole time. They can also print the proposal, switch to Spanish, or call you.
+
+## Good to know
+
+- Your logo, banner and brand colors come from Company Details.
+- Documents you mark visible in Company Details show in the portal.

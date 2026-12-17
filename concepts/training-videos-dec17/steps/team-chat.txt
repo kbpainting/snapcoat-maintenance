@@ -1,0 +1,20 @@
+# Team Chat
+
+Message your office and crews inside SnapCoat: text, photos, video and walkie talk, one to one or in groups.
+
+**Where:** Inbox > Team Chat
+
+## Steps
+
+1. Open **Inbox**, then **Team Chat**. Message your office and crews without leaving SnapCoat.
+2. Click a teammate to open your chat with them. The dot shows if they are in the app right now. If not, they get a notification.
+3. Type your message and press **Enter** to send. It lands on their phone and in their SnapCoat inbox.
+4. Use the **paperclip** to send a photo or video. Handy for a color question or a problem on the job.
+5. Tap the **mic** for walkie mode. Hold to talk. They hear you right away if they have the app open.
+6. Click **New Group Broadcast** to talk to several people at once. Name the group and pick who is in it. One group per crew works well.
+7. Your groups stay at the top of the list. Click one to message or talk to the whole group.
+
+## Good to know
+
+- Make one group per crew so job updates reach the right people.
+- Walkie mode is heard right away only when the other person has the app open. Otherwise they get a notification.

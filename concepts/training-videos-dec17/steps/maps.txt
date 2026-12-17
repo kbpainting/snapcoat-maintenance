@@ -1,0 +1,20 @@
+# Sales Map and Project Map
+
+See your leads, appointments and jobs on a map, so you can plan routes and spot where your work is.
+
+**Where:** Sales > Sales Map, and Projects > Project Map
+
+## Steps
+
+1. Open **Sales**, then **Sales Map**. Today's sales appointments and your reps, on one map.
+2. The top row counts your day. Reps live on GPS, appointments today, on the way now, and completed.
+3. Use the **arrows** to look at another day. Click Today to come back.
+4. **Routes** draws each rep's stops in order. **Legend** explains the pins. Satellite switches between the photo map and the road map.
+5. Next, open **Projects**, then **Project Map**. Every scheduled job is a pin. The top row shows the week.
+6. The list shows each job and when a project manager last **visited**. Red means no visit yet this week.
+7. Filter by **project manager** or status. Handy when you want to see one person's jobs for the week.
+
+## Good to know
+
+- Use the filters to show only what you need for the day.
+- Click a pin to open the lead or the job.

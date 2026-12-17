@@ -1,0 +1,20 @@
+# Payment Settings: Processor, Tax, Card Fee and Offline Payments
+
+Choose how you get paid: your card processor, your sales tax, the card fee and the offline methods you accept, such as check or cash.
+
+**Where:** Settings > Payment Settings
+
+## Steps
+
+1. Open **Settings**, then **Payment Settings**. This is where you choose how customers pay you.
+2. The cards at the top show your setup at a glance. Your active processor, your sales tax and your offline methods.
+3. Pick one card processor: **Stripe** or **Helcim**. Open its tab and connect your account. Only one can be active at a time.
+4. On the **Tax** tab, turn on sales tax and type your rate. The rate is added to new proposals and invoices.
+5. **Card Fee** passes your card cost to customers who pay by card. Surcharge rules differ by state. Read the note on this tab before you turn it on.
+6. On **Offline**, add the other ways you get paid. Check, cash, bank transfer. Type one and click Add.
+7. Click **Save** on each tab you change. Each tab saves on its own.
+
+## Good to know
+
+- Only one card processor can be active at a time.
+- Set sales tax once here. It applies to new proposals.

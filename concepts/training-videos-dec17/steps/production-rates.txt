@@ -1,0 +1,22 @@
+# Set Up Your Production Rates (Quick Tour)
+
+Production rates are the numbers behind every price: how fast your crew works per coat, what the paint costs, your labor cost and your markup.
+
+**Where:** Settings > Production Rates
+
+## Steps
+
+1. Open **Settings**, then **Production Rates**. Every proposal price is built from the numbers on this page.
+2. Go to **Rate Categories**. New here? Click **Load Default Rates**. It gives you a starter set for interior, exterior and cabinets that you can edit.
+3. Open a category to see its rates. Rates are grouped by surface: walls, ceilings, trim, doors.
+4. Click a rate to open it. Each rate holds how fast your crew works per coat, the paint it uses, and its unit.
+5. Open **Paint Products**. List the paints you use with cost per gallon and coverage, so material cost is right.
+6. Open **Labor and Materials**. Set your hourly labor cost, average crew size and labor markup.
+7. Set the **condition modifiers**. Poor walls take longer. These add or remove labor time by surface condition.
+8. Changed a number? Click **Save Labor Settings**. New proposals use the new numbers. Proposals you already built keep theirs.
+
+## Good to know
+
+- Start with Load Default Rates, then adjust the numbers to match your own crews.
+- Check labor cost and markup first. They affect every proposal.
+- Changes apply to new proposals. Proposals you already built keep their numbers.

@@ -1,0 +1,20 @@
+# Google Calendar Sync
+
+Connect Google Calendar so appointments show on your phone calendar, and so busy times on Google block booking times in SnapCoat.
+
+**Where:** Settings > Company Details > Google Calendar Integration
+
+## Steps
+
+1. Open **Settings**, then **Company Details**. Scroll down to Google Calendar Integration.
+2. **Company Calendar** puts every appointment on one shared calendar. An admin connects it once with a Google account.
+3. **My Personal Calendar** shows only your own appointments. Each person connects their own Google account.
+4. Choose which calendar the appointments go **into**. A calendar made just for jobs keeps them apart from personal events.
+5. **Scheduling Availability** blocks the times you are busy in Google. Customers are not offered those times. SnapCoat sees busy or free, never your event details.
+6. **Two-way sync** brings changes from Google back into SnapCoat. Move the event in Google and the appointment moves here. Delete it there and the appointment is cancelled.
+7. Appointments sync on their own. **Sync Now** pushes them right away. Use it after you connect for the first time.
+
+## Good to know
+
+- Pick a dedicated calendar for jobs if you do not want them mixed with personal events.
+- Two-way sync means a time you block in Google also blocks that time for booking.

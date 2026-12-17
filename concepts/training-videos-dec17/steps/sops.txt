@@ -1,0 +1,20 @@
+# Standard Operating Procedures
+
+Put your rules in writing by role, send them to the people in that role, and see who has signed.
+
+**Where:** Learn > Standard Operating Procedures
+
+## Steps
+
+1. Open **Learn**, then **Standard Operating Procedures**. Written rules for each job, read and signed by your team.
+2. Click **Create Job Category**. A category is a role: painters, crew leads, office, sales.
+3. Click **Add Users** to put people in the category. Everyone in it gets the policies for that role.
+4. Click **Create Policy** to write a procedure. Give it a clear title, like Jobsite Cleanup or Daily Start Checklist.
+5. Write it yourself, or click **Generate with AI** for a first draft. Read the draft and edit it so it matches how your company really works.
+6. Click **Create** to save the policy to that category. Each person in the category is asked to read it and sign.
+7. Click **Compliance** to see who has signed. Resend sends a reminder to anyone who has not signed yet.
+
+## Good to know
+
+- Keep each policy to one topic so it is easy to read and sign.
+- If you use the AI draft, read it and edit it so it matches how your company really works.

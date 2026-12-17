@@ -1,0 +1,22 @@
+# Build and Send a Proposal, Start to Finish
+
+From customer to rooms to price to send. This is the full path through the proposal builder.
+
+**Where:** Sales > Proposals > Create Proposal
+
+## Steps
+
+1. Every proposal starts with the **customer**. Open it from the lead, or from Sales, Proposals. Check the name and address.
+2. Pick the **service** you are quoting. Interior, exterior or cabinets. Each one uses its own rates.
+3. Choose a **template**, or build from scratch. A template fills in your wording, packages and terms.
+4. On **Rooms**, click **Add Room** and pick the room type. The usual size is filled in. Change it to match the real room.
+5. Click **Add Surface** and tick what you are painting. Walls, ceilings, trim, doors. Pick as many as you need.
+6. The price is worked out for you from your **production rates**. Square feet, coats and paint are all on the line. Click Edit to adjust.
+7. **Summary** shows the total and your packages. Pick the package to lead with, or let the customer choose.
+8. On **Send**, choose how to deliver it. Present it together, send it by email and text, or sign in person.
+9. Check the preview, then click **Send email**. Your customer gets a link to view, choose a package, sign and pay.
+
+## Good to know
+
+- Build one room well, then duplicate it.
+- Preview the proposal the way your customer sees it before you send.

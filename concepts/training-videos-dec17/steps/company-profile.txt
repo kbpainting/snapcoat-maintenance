@@ -1,0 +1,23 @@
+# Set Up Your Company Profile and Branding
+
+Your logo, banner, colors, documents and contact details in one place. Everything here shows on your proposals, invoices, emails and customer portal.
+
+**Where:** Settings > Company Details
+
+## Steps
+
+1. Open **Settings**, then **Company Details**. Everything customers see about your company starts here.
+2. Click **Edit Details**. The page switches from view to edit.
+3. Upload your **Company Logo**. Keep its original shape, or crop it square or round. A PNG with a clear background looks best.
+4. Add a **Customer Portal Banner**. A wide picture, 1200 by 400. It shows across the portal your customers use.
+5. Pick up to three **Brand Colors**. They color the buttons, headers and highlights on your proposals. The preview updates as you pick.
+6. Turn on the **Social Proof Banner** if you want it. Your rating, review count and project count show next to the proposal total.
+7. Add your **Company Documents**. Insurance, warranty, workers comp and W-9. Customers can open them from the portal.
+8. Check your name, email, phone, website and address. These print on proposals, invoices and emails.
+9. Scroll to the bottom and click **Save Changes**. Your new look shows on the next proposal you send.
+
+## Good to know
+
+- A PNG logo with a clear background sits cleanly on top of your banner.
+- Pick brand colors from your logo so proposals look like the rest of your company.
+- Insurance and workers comp documents can show an expiration warning, so keep the dates current.

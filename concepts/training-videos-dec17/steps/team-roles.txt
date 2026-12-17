@@ -1,0 +1,20 @@
+# Add Your Team and Set Roles
+
+Give each person their own login and pick the role that fits their job. The role decides which parts of SnapCoat they can open.
+
+**Where:** People > Users & Access
+
+## Steps
+
+1. Open **People**, then **Users & Access**. Everyone who can sign in to your company is listed here.
+2. Click **Add User**. One account per person. Never share a login.
+3. Type their name, email and a username. They sign in with the username and password you set here.
+4. Pick the **Role**. The role decides which parts of SnapCoat this person can open.
+5. Click **Create User**. Give them the username and password. They use them to sign in on the web or in the app.
+6. Use **All Roles** to filter the list. Quick way to see only your salespeople, painters or project managers.
+7. Someone left? Click **Suspend user** on their row. Their login stops working. Their leads, proposals and history stay.
+
+## Good to know
+
+- One login per person. Shared logins make it impossible to see who did what.
+- When someone leaves, suspend the user instead of deleting. Their work history stays.

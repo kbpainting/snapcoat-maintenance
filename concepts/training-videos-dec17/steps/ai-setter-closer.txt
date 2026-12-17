@@ -1,0 +1,23 @@
+# AI Setter and AI Closer Settings
+
+The AI Setter texts new leads within seconds and books estimates on your calendar. The AI Closer follows up on sent proposals. This video walks through the settings for both.
+
+**Where:** Growth > AI Setter Settings, and Growth > AI Closer Settings
+
+## Steps
+
+1. Open **Growth**, then **AI Setter Settings**. The setter texts new leads in seconds and books estimates on your calendar.
+2. Fill in the **Persona**: a name, how it sounds, and what it should know. Paste your services, service area and common questions into Business knowledge.
+3. Under **Engagement**, set how fast the first text goes out. Keep it under two minutes. Respect working hours holds night leads until morning.
+4. Set the **Follow-ups** for leads that go quiet. Use your own schedule, or let the AI pick the timing. It stops when they reply, book or opt out.
+5. The **guardrails** are always on. It never quotes prices, only offers real openings, honors STOP, and hands tricky chats to your team.
+6. Open **Test Drive** to chat with it before it talks to a real lead. When you like how it answers, turn the switch at the top to ON.
+7. Next, open **AI Closer Settings**. The closer follows up on every sent proposal by text, as the salesperson, from their own line.
+8. Set **Discount Authority** and the **Follow-up Timeline**. Decide if it may offer a one-time discount up to your cap, and on which days each text goes out.
+9. Click **Save AI Closer Settings**. It stands down on its own after a real phone call, or when the rep texts the customer.
+
+## Good to know
+
+- Use Test Drive before you switch the setter on.
+- The setter never quotes prices and only offers real openings from your calendar.
+- The closer stands down after a real phone call or when the rep texts the customer.

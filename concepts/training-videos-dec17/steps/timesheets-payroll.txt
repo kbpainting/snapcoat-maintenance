@@ -1,0 +1,22 @@
+# Time Sheets, Tracked Labor and Payroll
+
+See each employee week, review the hours tracked on jobs, and get the totals ready for payroll.
+
+**Where:** Today > Time Sheets, Money > Tracked Labor Review, Money > Payroll
+
+## Steps
+
+1. Open **Today**, then **Time Sheets**. One week at a time for each employee.
+2. Pick the **employee** and the week. Saved periods lists the weeks that already have time on them.
+3. The top row shows **worked hours**, breaks and overtime. Below it, each day of the week has its own total.
+4. Each time card shows clock in, clock out and **where** it happened. GPS captured and On site tell you the person was at the job.
+5. Use **Adjust** to fix a time card. **Audit history** shows every change. Nothing is edited silently. Each fix keeps who made it and why.
+6. Next, open **Money**, then **Payroll**. Pick the week. You get a preview of wages from approved time sheets.
+7. **Generate payroll run** locks the numbers for that week. Type a short reason first. Then approve the run and record each payment.
+8. Open a run under **Run history** to see wages and payments. Recording a payment documents it. It does not move money.
+9. **Tracked Labor Review** holds approved time before it becomes job cost. Approve it here and the labor posts to the project numbers.
+
+## Good to know
+
+- Review tracked labor before you approve a pay period.
+- Approved periods are locked, so fix time cards first.
