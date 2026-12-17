@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Trial welcome email: Free Onboarding Success Call</title>
+<style>
+  :root { --ink: #14171f; --soft: #5a6172; --line: #e3e6ee; --page: #f5f6fa; --card: #ffffff; --blue: #2563eb; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width: 1520px; margin: 0 auto; padding: 28px 10px 56px; }
+  header { max-width: 760px; margin: 0 auto; padding: 0 6px; }
+  h1 { font-size: 27px; line-height: 1.2; margin: 0 0 10px; letter-spacing: -0.01em; text-wrap: balance; }
+  .lead { margin: 0 0 6px; color: var(--soft); }
+  .note { margin: 0 0 18px; color: var(--soft); font-size: 14px; }
+  .sizes { display: inline-flex; gap: 4px; padding: 4px; margin: 0 0 22px; background: #e9ecf3; border-radius: 12px; }
+  .sizes button { appearance: none; border: 0; background: transparent; color: var(--soft); font: inherit; font-size: 15px; font-weight: 600; min-height: 44px; padding: 0 18px; border-radius: 9px; cursor: pointer; }
+  .sizes button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(20, 23, 31, 0.14); }
+  .sizes button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .pair { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; align-items: flex-start; }
+  .mail { flex: 0 1 auto; width: min-content; min-width: 0; max-width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px 10px 10px; }
+  .mail h2 { font-size: 19px; line-height: 1.25; margin: 0 0 6px; padding: 0 6px; }
+  .mail p { margin: 0 0 6px; padding: 0 6px; }
+  .mail .meta { color: var(--soft); font-size: 14px; }
+  .mail .open { margin-bottom: 12px; font-size: 15px; }
+  .mail a { color: var(--blue); }
+  .screen { overflow-x: auto; border-radius: 14px; border: 1px solid var(--line); background: #05070b; }
+  iframe { display: block; border: 0; width: 390px; max-width: none; height: 2600px; background: #05070b; }
+  body.wide iframe { width: 720px; }
+  @media (max-width: 430px) {
+    /* On a phone the email gets the full screen width, the same as in a mail app. */
+    main { padding-left: 0; padding-right: 0; }
+    header { padding: 0 16px; }
+    .mail { width: 100%; border-left: 0; border-right: 0; border-radius: 0; padding: 16px 0 0; }
+    .mail h2, .mail p { padding: 0 16px; }
+    .screen { border: 0; border-radius: 0; }
+    body:not(.wide) iframe { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Trial welcome email: Free Onboarding Success Call</h1>
+    <p class="lead">The same welcome email, shown both ways. The only thing that changes is where the booking button sits and the line above it.</p>
+    <p class="note">Preview only. Nothing was sent. The name, email and company are made up.</p>
+    <div class="sizes" role="group" aria-label="Preview size">
+      <button type="button" data-size="phone" aria-pressed="true">Phone</button>
+      <button type="button" data-size="wide" aria-pressed="false">Computer</button>
+    </div>
+  </header>
+
+  <div class="pair">
+    <section class="mail">
+      <h2>Free call ticked at signup</h2>
+      <p>The booking button is at the top, above the checklist.</p>
+      <p class="meta">Subject: 🚀 Your trial is live: here's what to do first</p>
+      <p class="open"><a href="welcome-ticked.html">Open this email on its own</a></p>
+      <div class="screen">
+        <iframe src="welcome-ticked.html" title="Welcome email when the free call was ticked at signup"></iframe>
+      </div>
+    </section>
+
+    <section class="mail">
+      <h2>Not ticked</h2>
+      <p>The booking button is lower down, after the checklist and tip.</p>
+      <p class="meta">Subject: 🚀 Your trial is live: here's what to do first</p>
+      <p class="open"><a href="welcome-unticked.html">Open this email on its own</a></p>
+      <div class="screen">
+        <iframe src="welcome-unticked.html" title="Welcome email when the free call was not ticked at signup"></iframe>
+      </div>
+    </section>
+  </div>
+</main>
+<script>
+  (function () {
+    var frames = Array.prototype.slice.call(document.querySelectorAll('iframe'));
+    var buttons = Array.prototype.slice.call(document.querySelectorAll('.sizes button'));
+
+    function fit(frame) {
+      try {
+        var doc = frame.contentDocument;
+        if (!doc || !doc.body) return;
+        /* The frame is sized to the email, so it never needs its own scroll bars. */
+        doc.documentElement.style.overflowX = 'hidden';
+        frame.style.height = '200px';
+        frame.style.height = Math.max(doc.documentElement.scrollHeight, doc.body.scrollHeight) + 'px';
+      } catch (e) { /* keep the default height */ }
+    }
+    function fitAll() { frames.forEach(fit); }
+
+    frames.forEach(function (frame) {
+      frame.addEventListener('load', function () {
+        fit(frame);
+        var imgs = frame.contentDocument ? frame.contentDocument.images : [];
+        Array.prototype.forEach.call(imgs, function (img) {
+          if (!img.complete) img.addEventListener('load', function () { fit(frame); });
+        });
+      });
+      if (frame.contentDocument && frame.contentDocument.readyState === 'complete') fit(frame);
+    });
+
+    buttons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        var wide = button.getAttribute('data-size') === 'wide';
+        document.body.classList.toggle('wide', wide);
+        buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === button)); });
+        fitAll();
+      });
+    });
+
+    window.addEventListener('resize', fitAll);
+  })();
+</script>
+</body>
+</html>
